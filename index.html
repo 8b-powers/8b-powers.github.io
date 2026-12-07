@@ -48,7 +48,21 @@ html.ldg .wrap{visibility:hidden}
 #fx{position:absolute;left:0;top:0;z-index:2;image-rendering:pixelated;pointer-events:none}
 .stage[data-s=idle],.stage[data-s=charging],.stage[data-s=omen],.stage[data-s=sealed],.stage[data-s=opening]{touch-action:none}
 .ov{position:relative;z-index:1;display:none;min-height:640px;padding:40px 16px 72px;gap:32px 40px;justify-content:center;align-items:center;flex-wrap:wrap}
-[data-s=sealed] .ov,[data-s=opening] .ov,[data-s=reveal] .ov,[data-s=done] .ov{display:flex}
+[data-s=sealed] .ov,[data-s=opening] .ov,[data-s=reveal] .ov,[data-s=done] .ov,[data-s=ten] .ov{display:flex}
+.tenv{display:none;width:min(980px,100%);text-align:center}
+[data-s=ten] .tenv{display:block}
+[data-s=ten] .cw,[data-s=ten] .sheet,[data-s=ten] .prof{display:none!important}
+.tenv .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0 24px;text-align:left}
+.tenv .mc{opacity:0}
+.tenv .mc.in{opacity:1;animation:pop .25s steps(3)}
+.tenv .mc .new{justify-self:start;margin:4px 0 0}
+#tenSum{font:var(--sm);color:var(--mute);margin:0}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+@media(max-width:600px){.tenv .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ten{display:none}
+.m-rand #ten{display:inline-block}
+#back10{display:none}
+.from10 #back10{display:inline-block}
 [data-s=done] .ov,[data-s=reveal] .ov{padding-bottom:40px}
 .cw{position:relative;transform-origin:50% 50%;display:none}
 [data-s=sealed] .cw,[data-s=opening] .cw,[data-s=reveal] .cw,[data-s=done] .cw{display:block}
@@ -130,7 +144,24 @@ html.ldg .wrap{visibility:hidden}
 .inp{font:20px/30px var(--f10);padding:3px 10px;margin:4px;width:9em;background:#0b0818;color:var(--ink);border:0;box-shadow:0 -4px 0 0 #4a3a8a,0 4px 0 0 #4a3a8a,-4px 0 0 0 #4a3a8a,4px 0 0 0 #4a3a8a;color-scheme:dark}
 .msg{position:absolute;bottom:24px;left:0;right:0;z-index:2;display:none;text-align:center;font:24px/36px var(--f12);text-shadow:4px 4px 0 var(--b);margin:0;padding:0 12px;pointer-events:none}
 [data-s=sealed] .msg{display:block}
+[hidden]{display:none!important}
 .dex{margin:36px 4px 48px}
+.dtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.dtab{justify-content:flex-start;margin:8px 0}
+.cats{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 16px}
+.cats button{font:var(--sm);padding:6px 10px;margin:4px;background:#221a42;color:var(--mute);min-height:36px}
+.cats button[aria-pressed=true]{background:#4a3a8a;color:var(--ink)}
+.cats b{font-weight:normal;color:var(--gold);margin-left:8px}
+.clist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 12px;font:var(--sm)}
+.clist.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.clist li.cnone{background:none;padding:0}
+.clist li{display:flex;gap:8px;justify-content:space-between;padding:4px 10px;background:var(--card)}
+.cmap{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 16px}
+.cmap i{width:9px;height:9px;background:#2c2350}
+.cmap i.on{background:var(--gold)}
+.cnone{font:var(--sm);color:var(--mute);margin:0}
+.clist li i{font-style:normal;color:var(--mute);white-space:nowrap}
+.new{display:inline-block;color:#2a1a00;background:var(--gold);padding:0 6px;margin-left:8px;font:var(--sm)}
 h2{font:24px/36px var(--f12);margin:0;color:var(--gold)}
 .sum{font:var(--sm);color:var(--mute);margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
@@ -182,19 +213,27 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
             <div class="foot" id="foot"></div>
           </article>
         </div>
+        <div class="tenv" id="tenv">
+          <p class="say" data-t="tenH">十连召唤</p>
+          <div class="grid" id="tenGrid"></div>
+          <p id="tenSum"></p>
+          <div class="acts" style="visibility:visible"><button type="button" class="btn" id="tenAgain" data-t="again">再次觉醒</button></div>
+        </div>
         <div class="sheet" id="sheet">
           <div class="radar" id="rad"><canvas id="radar" width="100" height="100"></canvas></div>
           <div class="odds"><div class="n" id="odds">1 in 1</div><p id="ppl"></p></div>
           <div class="acts">
             <button type="button" class="btn" id="again" data-t="again">再次觉醒</button>
             <button type="button" class="btn alt" id="share" data-t="share">复制分享</button>
+            <button type="button" class="btn alt" id="back10" data-t="tenBack">回到十连</button>
           </div>
           <textarea id="ta" rows="8" readonly aria-label="分享文字" data-tl="shareTxt"></textarea>
         </div>
       </div>
-      <div class="ctl" id="ctl">
+      <div class="ctl m-rand" id="ctl">
         <p class="say" id="say">按住法阵，随机召唤一位地球人</p>
         <button type="button" class="btn hold" id="hold"><span data-t="hold">按住</span><i></i></button>
+        <button type="button" class="snd" id="ten" aria-pressed="false"></button>
         <div class="seg" role="group" aria-label="觉醒方式" data-tl="modes">
           <button type="button" class="pb" data-m="rand" aria-pressed="true" data-t="mRand">随机地球人</button>
           <button type="button" class="pb" data-m="self" aria-pressed="false" data-t="mSelf">查看我的能力</button>
@@ -213,9 +252,21 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
   </section>
 
   <section class="dex">
-    <h2 data-t="dex">能力者图鉴</h2>
+    <div class="dtop">
+      <h2 data-t="dex">能力者图鉴</h2>
+      <div class="hbtn">
+        <button type="button" class="snd" id="exp" data-t="exp">导出存档</button>
+        <button type="button" class="snd" id="imp" data-t="imp">导入存档</button>
+        <input type="file" id="impf" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <div class="seg dtab" role="group" aria-label="图鉴" data-tl="dex">
+      <button type="button" class="pb" data-v="hist" aria-pressed="true" data-t="tabHist">召唤记录</button>
+      <button type="button" class="pb" data-v="col" aria-pressed="false" data-t="tabCol">收集册</button>
+    </div>
     <p class="sum" id="sum">还没有召唤过任何能力者</p>
     <div class="grid" id="grid"></div>
+    <div id="colv" hidden><div class="cats" id="cats"></div><div class="cmap" id="cmap" aria-hidden="true"></div><ul class="clist" id="clist"></ul></div>
   </section>
 </div>
 
@@ -461,6 +512,10 @@ const ZH = {
   needName: '先写下名字', badCode: '这个觉醒码好像不对', holdOn: '别松手……', fading: '力量正在消散……',
   tapSeal: '点击卡牌，打破封印', oneMore: '再来一下！', loosening: '封印在松动',
   dex: '能力者图鉴', dexNone: '还没有召唤过任何能力者', locked: '未召唤', dexSum: '已召唤 {n} 次 · 最稀有：{who} 的「{name}」{k}',
+  tabHist: '召唤记录', tabCol: '收集册', colSum: '核心能力 {a}/{b} · 词条 {c}/{d}', colNone: '这一类还没有收集到', newTag: 'NEW',
+  exp: '导出存档', imp: '导入存档', impOk: '已导入并合并', impBad: '不是有效的存档文件',
+  tenOn: '十连：开', tenOff: '十连：关', tenLock: '十连：再召唤 {n} 次解锁', tenSay: '按住法阵，一次召唤十位地球人', tenNew: '十连召唤已解锁！',
+  tenH: '十连召唤', tenSum: '新收集 {n} 项 · 最稀有：「{name}」{k}', tenBack: '回到十连',
   tiers: ['普通', '稀有', '史诗', '传说', '神话', '奇迹'], stamp: null, ct: ['零阶', '一阶', '二阶', '三阶', '四阶', '五阶'],
   axes: ['破坏力', '速度', '射程', '持续力', '精密度', '成长性'],
   q: '「{}」', tb: '【{}】', boosted: '真·{}', colon: '：', list: ' · ',
@@ -572,7 +627,7 @@ async function setLang(l, user) {
   if (l !== 'zh-CN' && !TRC[l]) l = 'zh-CN';
   lang = l; TR = TRC[l] || null; T = TR ? TR.ui : ZH;
   if (user) try { localStorage.setItem('pg-lang', l); } catch (e) {}
-  applyUI(); setSnd(); renderDex();
+  applyUI(); setSnd(); renderDex(); updTen(); if (lastTen && state === 'ten') renderTen(false);
   if (state === 'idle') sayMode();
   if (cur && (state === 'done' || state === 'reveal')) showInstant(cur);
 }
@@ -632,6 +687,9 @@ const runeG = (() => { const r = rngK('00c0ffee12345678'); return Array.from({le
 const LV = TIERS.map(t => t.c);
 let state = 'idle', charge = 0, holding = false, lvl = 0, a0 = 0, flashA = 0, flashC = '#fff', shakeB = 0, shock = -1;
 let parts = [], motes = [], pending = null, cur = null, skip = false, mode = 'rand', runes = [];
+// 十连：累计召唤 TEN_AT 次后解锁，只用于随机地球人。tenP 是蓄力中的十张，lastTen 是上一次十连的结果
+const TEN_AT = 100;
+let tenOn = false, tenP = null, lastTen = null, tenJust = false;
 function setState(s) { state = s; stage.dataset.s = s; }
 
 function layout() {
@@ -660,7 +718,7 @@ function drawScene(tm, dt) {
   sx.drawImage(bg, 0, 0);
   const stm = state === 'omen' && cine && cine.freeze ? cine.ft : tm;
   for (const s of stars) { const v = Math.sin(stm * s.f + s.p); if (v < -.3) continue; sx.fillStyle = v > .7 ? '#fff' : '#8b80c0'; sx.fillRect(s.x, s.y, 1, 1); if (s.big && v > .6) { sx.fillRect(s.x - 1, s.y, 3, 1); sx.fillRect(s.x, s.y - 1, 1, 3); } }
-  const done = state === 'reveal' || state === 'done', om = state === 'omen' && cine;
+  const done = state === 'reveal' || state === 'done' || state === 'ten', om = state === 'omen' && cine;
   if (!(om && cine.freeze)) a0 += dt * (done ? .08 : om ? .6 : .25 + charge * charge * 6);
   cineBack(tm, dt, col);
   const pw = state === 'charging' ? Math.max(0, charge - .3) / .7 : om ? cine.pw : (state === 'sealed' || state === 'opening') ? .8 : 0;
@@ -759,11 +817,13 @@ function stepCine() {
 }
 function endCine() {
   const c = cine.c; cine = null; lvl = Math.min(c.ti, 5);
+  if (tenP) { showTen(); return; }
   prepBack(c); toSealed();
 }
 function skipCine() {
   if (!cine) return;
   const c = cine.c; cine = null; lvl = Math.min(c.ti, 5); flashA = .8; flashC = c.ti >= 5 ? '#fff' : LV[c.ti];
+  if (tenP) { showTen(); return; }
   prepBack(c); toSealed();
 }
 const ease = (v, to, dt, k = 6) => v + (to - v) * Math.min(1, dt * k);
@@ -1122,10 +1182,20 @@ requestAnimationFrame(frame);
 
 /* ================= 仪式流程 ================= */
 const say = (t, err) => { $('say').textContent = t; $('say').classList.toggle('err', !!err); };
-const sayMode = () => say(mode === 'code' && shared && $('cdin').value.trim().toUpperCase() === shared.code ? T.sayShared : {rand: T.sayRand, self: T.saySelf, code: T.sayCode}[mode]);
+const tenOK = () => st.total >= TEN_AT, tenMode = () => mode === 'rand' && tenOn && tenOK();
+const sayMode = () => { updTen(); say(mode === 'code' && shared && $('cdin').value.trim().toUpperCase() === shared.code ? T.sayShared : tenMode() ? T.tenSay : {rand: T.sayRand, self: T.saySelf, code: T.sayCode}[mode]); };
+function updTen() {
+  const b = $('ten'), ok = tenOK();
+  b.disabled = !ok; b.setAttribute('aria-pressed', tenMode());
+  b.textContent = ok ? (tenOn ? T.tenOn : T.tenOff) : fmt(T.tenLock, {n: TEN_AT - st.total});
+}
+const randH = () => cardH(Math.min(Math.floor((rand32() / 4294967296 + rand32() / 18446744073709552e3) * HUMANS), HUMANS - 1));
+// 十张里最稀有的一张，决定蓄力爆发后的演出
+const bestOf = cs => cs.reduce((a, c) => c.ti > a.ti || (c.ti === a.ti && c.N > a.N) ? c : a);
 function prepare() {
   if (mode === 'rand') {
-    if (!pending || pending.who.m !== 'h') { const i = Math.floor((rand32() / 4294967296 + rand32() / 18446744073709552e3) * HUMANS); pending = cardH(Math.min(i, HUMANS - 1)); }
+    if (tenMode()) { if (!tenP) tenP = Array.from({length: 10}, randH); pending = bestOf(tenP); }
+    else { tenP = null; if (!pending || pending.who.m !== 'h') pending = randH(); }
   } else if (mode === 'self') {
     const nm = $('nmin').value.trim();
     if (!nm) { say(T.needName, true); $('nmin').focus(); return false; }
@@ -1153,7 +1223,9 @@ function burst() {
   noise(.6, .15); tone(110, .5, 'triangle', .1, 40);
   stage.classList.toggle('hasP', c.who.m === 'h');
   if (c.ti >= 2 && !reduce) { startCine(c); return; }
-  lvl = Math.min(c.ti, 5); prepBack(c); toSealed();
+  lvl = Math.min(c.ti, 5);
+  if (tenP) { showTen(); return; }
+  prepBack(c); toSealed();
 }
 function prepBack(c) { const col = c.ti >= 5 ? '#ffffff' : LV[c.ti]; stage.style.setProperty('--lc', col); drawBack(col); }
 // 人物档案：揭晓时和卡牌一起出现，头像快速逐像素浮现
@@ -1218,7 +1290,7 @@ async function finishOpen() {
   flashA = [.5, .6, .8, 1, 1.2, 1.4][c.ti]; flashC = c.ti >= 5 ? '#fff' : LV[c.ti]; shakeB = 2 + c.ti;
   if (c.ti >= 2) shock = 0;
   noise(.2, .1);
-  fill(c); setState('reveal');
+  c.nw = newOf(c); fill(c); setState('reveal');
   if (c.who.m === 'h') fillPerson(c, true);
   cw.classList.remove('drop'); void cw.offsetWidth; cw.classList.add('pop-in');
   save(c);
@@ -1231,12 +1303,13 @@ function fill(c) {
   $('front').classList.toggle('rx', c.tier.k === 'X');
   const L = txt(c), nw = vw(L.name) + 1.1;
   $('rb').innerHTML = `${c.tier.k}<small>${esc(T.tiers[c.ti])}</small>`;
-  $('chip').textContent = `${L.theme} · ${T.ct[c.t]}`;
+  const newT = (k, i) => c.nw && c.nw.has(k + i) ? `<span class="new">${esc(T.newTag)}</span>` : '', P = pieces(c);
+  $('chip').innerHTML = `${esc(L.theme)} · ${esc(T.ct[c.t])}${newT('cores', P.cores[0])}`;
   $('pur').textContent = fmt(T.pur, {p: (c.pur / 10).toFixed(1)});
   $('nm').classList.toggle('long', nw > 8 && nw <= 13); $('nm').classList.toggle('xl', nw > 13);
   $('meta').innerHTML = (L.title ? `<span class="ttl">${esc(L.title)}</span>` : '') + `<span>${esc(T.holder + T.colon)}${holderParts(c).map(x => `<span class="nw">${esc(x)}</span>`).join(esc(T.list))}</span>`;
-  const li = (cls, tag, t) => `<li><span class="tag ${cls}">${esc(tag)}</span><span>${esc(t)}</span></li>`;
-  $('afx').innerHTML = (L.trig ? li('t-trig', T.trig, L.trig) : li('t-boost', T.trig, T.noTrig)) + (L.cost ? li('t-cost', T.cost, L.cost) : li('t-boost', T.cost, T.noCost)) + L.boosts.map(b => li('t-boost', T.boost, b)).join('') + (L.quirk ? li('t-fx', T.fx, L.quirk) : '') + (L.omen ? li('t-omen', T.omen, L.omen) : '');
+  const li = (cls, tag, t, n = '') => `<li><span class="tag ${cls}">${esc(tag)}</span><span>${esc(t)}${n}</span></li>`;
+  $('afx').innerHTML = (L.trig ? li('t-trig', T.trig, L.trig, newT('trig', P.trig[0])) : li('t-boost', T.trig, T.noTrig)) + (L.cost ? li('t-cost', T.cost, L.cost, newT('cost', P.cost[0])) : li('t-boost', T.cost, T.noCost)) + L.boosts.map((b, i) => li('t-boost', T.boost, b, newT('boost', P.boost[i]))).join('') + (L.quirk ? li('t-fx', T.fx, L.quirk, newT('quirk', P.quirk[0])) : '') + (L.omen ? li('t-omen', T.omen, L.omen, newT('omens', P.omens[0])) : '');
   $('flav').textContent = L.fl;
   $('foot').textContent = T.code + ' ' + c.code;
   const ppl = HUMANS / c.N;
@@ -1282,6 +1355,36 @@ async function reveal(c) {
   AXES.forEach((_, i) => $('g' + i).classList.add('in'));
   setState('done'); skip = false;
 }
+// 十连结果：十张小卡依次翻开，点开任意一张看完整卡面
+async function showTen() {
+  const cs = tenP; tenP = null; pending = null; seal = null; fxp = [];
+  stage.classList.remove('hasP'); stage.classList.remove('from10');
+  let nNew = 0;
+  for (const c of cs) { c.nw = newOf(c); nNew += c.nw.size; save(c); }
+  lastTen = cs; renderTen(true); setState('ten');
+  const b = bestOf(cs);
+  $('tenSum').textContent = fmt(T.tenSum, {n: nNew, name: txt(b).name, k: b.tier.k});
+  const els = [...$('tenGrid').children];
+  for (let i = 0; i < els.length; i++) {
+    if (state !== 'ten') return;
+    if (!reduce) await wait(110);
+    els[i].classList.add('in'); const c = cs[i];
+    if (c.ti >= 2) { flashA = .35; flashC = c.ti >= 5 ? '#fff' : LV[c.ti]; shakeB = c.ti; }
+    tone(NOTE(60 + c.ti * 4 + i % 3), .1, 'square', .05);
+  }
+  jingle(b.ti);
+  $('tenAgain').focus({preventScroll: true});
+}
+function renderTen(fresh) {
+  $('tenGrid').innerHTML = lastTen.map((c, i) => `<button type="button" class="mc${fresh ? '' : ' in'}" style="--c:${c.tier.k === 'X' ? '#fff' : c.tier.c}" data-t10="${i}"><span class="k">${c.tier.k}</span><span class="n">${esc(txt(c).name)}</span><span class="o">1 in ${fmtN(c.N)}</span>${c.nw && c.nw.size ? `<span class="new">${esc(T.newTag)}</span>` : ''}</button>`).join('');
+}
+$('tenGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-t10]'); if (!b || state !== 'ten') return;
+  const c = lastTen[+b.dataset.t10]; showInstant(c); stage.classList.add('from10');
+});
+$('back10').onclick = () => { if (!lastTen || state !== 'done') return; stage.classList.remove('from10', 'hasP'); renderTen(false); setState('ten'); };
+$('tenAgain').onclick = () => again();
+$('ten').onclick = () => { if (state !== 'idle' || !tenOK()) return; tenOn = !tenOn; tenP = null; pending = null; sayMode(); };
 function showInstant(c) {
   $('cw').classList.remove('drop', 'pop-in'); $('prof').classList.remove('drop');
   seal = null; pending = null; fxp = [];
@@ -1290,7 +1393,8 @@ function showInstant(c) {
   setState('reveal'); skip = true; reveal(c);
 }
 function again() {
-  setState('idle'); lvl = 0; cine = null; charge = 0; seal = null; pending = null; fxp = []; sayMode();
+  setState('idle'); lvl = 0; cine = null; charge = 0; seal = null; pending = null; tenP = null; lastTen = null; fxp = []; stage.classList.remove('from10'); sayMode();
+  if (tenJust) { tenJust = false; say(T.tenNew); }
   stage.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
   $('hold').focus({preventScroll: true});
 }
@@ -1318,19 +1422,19 @@ document.addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA|BUTTON|CANVAS/.test(e.target.tagName)) return;
   if (e.code === 'Space' || e.key === 'Enter') {
     e.preventDefault(); if (e.repeat) return;
-    if (state === 'idle' || state === 'charging') holdStart(); else if (state === 'done') again(); else advance();
+    if (state === 'idle' || state === 'charging') holdStart(); else if (state === 'done' || state === 'ten') again(); else advance();
   }
 });
 document.addEventListener('keyup', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)) holdEnd(); });
 function setMode(m, focus) {
   if (state !== 'idle') return;
-  mode = m; pending = null;
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  mode = m; pending = null; tenP = null;
+  document.querySelectorAll('.ctl .seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
   $('ctl').className = 'ctl m-' + m; sayMode(); updRunes();
   if (focus === false) return;
   if (m === 'self') $('nmin').focus(); else if (m === 'code') $('cdin').focus();
 }
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+document.querySelectorAll('.ctl .seg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
 function updRunes() { runes = mode === 'self' ? [...$('nmin').value.trim()] : mode === 'code' ? [...$('cdin').value.trim().toUpperCase()] : []; }
 for (const id of ['nmin', 'cdin']) {
   $(id).addEventListener('input', () => { updRunes(); sayMode(); });
@@ -1346,18 +1450,88 @@ $('share').onclick = () => {
   try { navigator.clipboard.writeText(out).then(() => done(T.copied), fb); } catch (e) { fb(); }
 };
 
-/* ================= 图鉴与存档 ================= */
-const KEY = 'power-gacha-v3';
-let st = {hist: [], total: 0, best: null};
+/* ================= 图鉴与存档 =================
+   存档：hist 最近 60 次召唤；total 召唤总次数；best 最稀有的一张；
+   col 收集册，记录抽到过的核心能力和各类词条，{编号: 次数}，编号就是 powers.js 里列表的顺序（只追加，所以永远有效） */
+const KEY = 'power-gacha-v3', COLK = ['cores', 'trig', 'cost', 'boost', 'quirk', 'omens'];
+let st = {hist: [], total: 0, best: null, col: null}, dexV = 'hist', colCat = 'c0';
+const emptyCol = () => Object.fromEntries(COLK.map(k => [k, {}]));
+// 一张卡里的核心能力和词条在各列表里的编号
+function pieces(c) {
+  const D = c.X.D, ix = (k, a) => a ? [D[k].indexOf(a)] : [];
+  return {cores: [D.cores.indexOf(c.core)], trig: ix('trig', c.ta), cost: ix('cost', c.ca), boost: c.ba.map(b => D.boost.indexOf(b)), quirk: ix('quirk', c.qa), omens: c.oi >= 0 ? [c.oi] : []};
+}
+const newOf = c => { const P = pieces(c), n = new Set(); for (const k of COLK) for (const i of P[k]) if (i >= 0 && !(st.col && st.col[k][i])) n.add(k + i); return n; };
+function record(c, col = st.col) { const P = pieces(c); for (const k of COLK) for (const i of P[k]) if (i >= 0) col[k][i] = (col[k][i] || 0) + 1; }
+const better = (a, b) => { if (!a) return b; if (!b) return a; const x = fromHist(a), y = fromHist(b); return y.ti > x.ti || (y.ti === x.ti && y.N > x.N) ? b : a; };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 function save(c) {
   const h = toHist(c), same = x => JSON.stringify(x) === JSON.stringify(h);
   st.hist = [h, ...st.hist.filter(x => !same(x))].slice(0, 60);
-  st.total++;
-  if (!st.best || (b => b.ti < c.ti || (b.ti === c.ti && b.N < c.N))(fromHist(st.best))) st.best = h;
-  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
-  renderDex();
+  st.total++; if (st.total === TEN_AT) tenJust = true;
+  st.best = better(st.best, h);
+  record(c); persist(); renderDex();
+}
+// 旧存档没有收集册：用召唤记录补出来
+function colFromHist(hist) { const col = emptyCol(); for (const h of hist) { try { record(fromHist(h), col); } catch (e) {} } return col; }
+
+/* 导出 / 导入：导入时和当前存档合并（取并集、取较大的次数），重复导入同一个文件不会多算 */
+function cleanHist(h) {
+  if (!h || typeof h !== 'object') return null;
+  const v = Number.isInteger(h.v) && h.v > 0 ? h.v : 1;
+  if (h.m === 'h' && Number.isInteger(h.i) && h.i >= 0 && h.i < HUMANS) return {m: 'h', i: h.i, v};
+  if (h.m === 's' && /^[0-9a-f]{16}$/.test(h.k)) return {m: 's', k: h.k, nm: String(h.nm || '').slice(0, 16), v};
+  if (h.m === 'c' && /^[0-9a-f]{16}$/.test(h.k)) return {m: 'c', k: h.k, v};
+  return null;
+}
+function mergeSave(o) {
+  const s = o && o.app === '8b-powers' && o.st;
+  if (!s || !Array.isArray(s.hist)) return false;
+  const hist = s.hist.map(cleanHist).filter(Boolean), seen = new Set();
+  st.hist = [...hist, ...st.hist].filter(h => { const k = JSON.stringify(h); return !seen.has(k) && seen.add(k); }).slice(0, 60);
+  st.total = Math.max(st.total, Number.isInteger(s.total) && s.total > 0 ? s.total : 0, hist.length);
+  st.best = better(st.best, cleanHist(s.best));
+  const inc = s.col && typeof s.col === 'object' ? s.col : colFromHist(hist);
+  for (const k of COLK) for (const [i, n] of Object.entries(inc[k] || {})) {
+    const j = +i, m = Math.floor(+n);
+    if (Number.isInteger(j) && j >= 0 && j < D[k].length && m > 0) st.col[k][j] = Math.max(st.col[k][j] || 0, m);
+  }
+  persist(); renderDex(); return true;
+}
+$('exp').onclick = () => {
+  const day = new Date().toISOString().slice(0, 10), a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app: '8b-powers', v: 1, at: day, st})], {type: 'application/json'}));
+  a.download = '8b-powers-' + day + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('imp').onclick = () => $('impf').click();
+$('impf').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let ok = false; try { ok = mergeSave(JSON.parse(await f.text())); } catch (x) {}
+  const b = $('imp'); b.textContent = ok ? T.impOk : T.impBad; setTimeout(() => b.textContent = T.imp, 2000);
+};
+
+/* 图鉴：召唤记录 / 收集册两个页签 */
+document.querySelectorAll('.dtab button').forEach(b => b.onclick = () => { dexV = b.dataset.v; renderDex(); });
+$('cats').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) { colCat = b.dataset.c; renderDex(); } });
+// 收集册的分类：核心能力按阶分，词条按种类分；只算当前版本抽得到的
+function colCats() {
+  const X = ctxOf(CUR_V), all = n => Array.from({length: n}, (_, i) => i);
+  return [...X.byTier.map((p, t) => ({id: 'c' + t, k: 'cores', label: T.ct[t], idx: p.map(c => X.D.cores.indexOf(c))})),
+    {id: 'trig', k: 'trig', label: T.trig, idx: all(X.D.trig.length)}, {id: 'cost', k: 'cost', label: T.cost, idx: all(X.D.cost.length)},
+    {id: 'boost', k: 'boost', label: T.boost, idx: all(X.D.boost.length)}, {id: 'quirk', k: 'quirk', label: T.fx, idx: all(X.D.quirk.length)},
+    {id: 'omens', k: 'omens', label: T.omen, idx: all(X.D.omens.length)}];
+}
+// 列表里一条的文字（当前语言，取第一种写法）
+function colName(k, i) {
+  if (k === 'cores') return TR && TR.cores[i] && TR.cores[i][0] || D.cores[i].n;
+  if (k === 'omens') return TR && TR.omens[i] || D.omens[i];
+  return TR && TR[k][i] && TR[k][i][0] || D[k][i].v[0];
 }
 function renderDex() {
+  document.querySelectorAll('.dtab button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === dexV));
+  $('grid').hidden = dexV !== 'hist'; $('colv').hidden = dexV !== 'col';
+  if (dexV === 'col') { renderCol(); return; }
   const items = st.hist.map((h, i) => {
     const c = fromHist(h), on = cur && cur.code === c.code;
     return `<button type="button" class="mc${on ? ' on' : ''}" style="--c:${c.tier.k === 'X' ? '#fff' : c.tier.c}" data-i="${i}"><span class="k">${c.tier.k}</span><span class="n">${esc(txt(c).name)}</span><span class="o">${esc(holderName(c))}</span><span class="o">1 in ${fmtN(c.N)}</span></button>`;
@@ -1366,6 +1540,18 @@ function renderDex() {
   $('grid').innerHTML = items.join('');
   if (st.total && st.best) { const b = fromHist(st.best); $('sum').textContent = fmt(T.dexSum, {n: st.total, who: holderName(b), name: txt(b).name, k: b.tier.k}); }
   else $('sum').textContent = T.dexNone;
+}
+function renderCol() {
+  const cats = colCats(), got = c => c.idx.filter(i => st.col[c.k][i]).length;
+  const cs = cats.filter(c => c.k === 'cores'), as = cats.filter(c => c.k !== 'cores'), sum = (l, f) => l.reduce((a, c) => a + f(c), 0);
+  $('sum').textContent = fmt(T.colSum, {a: sum(cs, got), b: sum(cs, c => c.idx.length), c: sum(as, got), d: sum(as, c => c.idx.length)});
+  $('cats').innerHTML = cats.map(c => `<button type="button" class="pb" data-c="${c.id}" aria-pressed="${c.id === colCat}">${esc(c.label)}<b>${got(c)}/${c.idx.length}</b></button>`).join('');
+  const c = cats.find(x => x.id === colCat) || cats[0];
+  $('clist').className = 'clist' + (c.k === 'cores' ? '' : ' wide');
+  // 进度图：每个条目一个方块；下面只列出收集到的
+  $('cmap').innerHTML = c.idx.map(i => st.col[c.k][i] ? '<i class="on"></i>' : '<i></i>').join('');
+  const have = c.idx.filter(i => st.col[c.k][i]);
+  $('clist').innerHTML = have.length ? have.map(i => `<li><span>${esc(colName(c.k, i))}</span><i>×${st.col[c.k][i]}</i></li>`).join('') : `<li class="cnone">${esc(T.colNone)}</li>`;
 }
 $('grid').addEventListener('click', e => {
   const b = e.target.closest('.mc[data-i]'); if (!b || !['idle', 'done'].includes(state)) return;
@@ -1377,6 +1563,7 @@ function start(data) {
   let saved = data && data.st;
   if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
   if (saved && Array.isArray(saved.hist)) st = saved;
+  if (!st.col) st.col = colFromHist(st.hist);
   drawRadar(null, 0);
   $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('lang').onchange = e => setLang(e.target.value, true);
