@@ -14,3 +14,5 @@ jobs:
         run: node tools/i18n.js tw && git diff --exit-code i18n/zh-TW.js
       - name: 译文和原文对齐
         run: node tools/i18n.js check
+      - name: 致敬出处登记表有效
+        run: node tools/homage.js

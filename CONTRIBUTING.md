@@ -29,6 +29,7 @@
 格式见 `powers.js` 开头的注释。几条约定：
 
 - **致敬能力要忠于原作**：可以不用原作的能力名，但能力本身不要削弱或改动；想做弱化版或搞笑版，另写一条放在低阶。
+- **致敬内容要登记出处**：在 `tools/homage.txt` 里对应作品下写上能力名或词条文字（格式见文件开头），然后运行 `node tools/homage.js` 检查。登记表只给维护者看，页面不加载，玩家看不到。`node tools/homage.js 作品名` 可以列出某部作品已经收录了什么，写之前查一下能避免重复。
 - 阶级大致对应强度：零阶是有天分的普通人也做得到的小本事或戏法，一阶是生活里的小便利，五阶是改写世界的级别。六维要和描述相符。
 - 写之前先在文件里搜一下，避免和已有能力重复。
 - 条件、代价、强化、特效、异象每条开头要标 1-3 级（含义见 `powers.js` 开头），等级会影响稀有度：条件越宽松、代价越轻、强化越强、特效和异象越帅，卡就越稀有。
@@ -46,9 +47,10 @@
 node tools/version.js check
 node tools/i18n.js tw
 node tools/i18n.js check
+node tools/homage.js
 ```
 
-三条都通过再提交。GitHub Actions 会在 PR 上自动跑同样的检查。
+四条都通过再提交。GitHub Actions 会在 PR 上自动跑同样的检查。
 
 ---
 
@@ -68,8 +70,8 @@ Thanks for spending time on 8 Billion Superpowers.
 
 Triggers, costs, boosts, effects, and omens start with a grade from 1 to 3 (see the comments at the top of `powers.js`). Grades feed into rarity: easier triggers, lighter costs, stronger boosts, and cooler effects and omens make a card rarer.
 
-**Homage powers** should stay faithful to the original power. Weakened or joke versions go in as separate, lower-tier entries. Tiers run from 0 (a knack a gifted ordinary person could have, or a cantrip-level trick) through 1 (small everyday conveniences) up to 5 (rewriting the world).
+**Homage powers** should stay faithful to the original power. Weakened or joke versions go in as separate, lower-tier entries. Record the source work of every homage entry in `tools/homage.txt` (format at the top of the file) and run `node tools/homage.js` to check it. The registry is for maintainers only; the page never loads it. Tiers run from 0 (a knack a gifted ordinary person could have, or a cantrip-level trick) through 1 (small everyday conveniences) up to 5 (rewriting the world).
 
 **Translations** live in `i18n/en.js`, `i18n/ja.js`, `i18n/ko.js`, one line per source entry in the same order. Leave a blank line if you can't translate an entry. Never edit `i18n/zh-TW.js` by hand; run `node tools/i18n.js tw`.
 
-**Before submitting**, run `node tools/version.js check`, `node tools/i18n.js tw`, and `node tools/i18n.js check`. GitHub Actions runs the same checks on every PR.
+**Before submitting**, run `node tools/version.js check`, `node tools/i18n.js tw`, `node tools/i18n.js check`, and `node tools/homage.js`. GitHub Actions runs the same checks on every PR.

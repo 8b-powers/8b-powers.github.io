@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="八十亿种超能力 · 8 Billion Superpowers">
 <meta property="og:title" content="八十亿种超能力 · 8 Billion Superpowers">
-<meta property="og:description" content="Summon one random person out of the 8 billion on Earth and see what superpower they awakened. 1,336 powers, free in your browser. 简中 / 繁中 / English / 日本語 / 한국어">
+<meta property="og:description" content="Summon one random person out of the 8 billion on Earth and see what superpower they awakened. 1,460 powers, free in your browser. 简中 / 繁中 / English / 日本語 / 한국어">
 <meta property="og:url" content="https://8b-powers.github.io/">
 <meta property="og:image" content="https://8b-powers.github.io/media/og.png">
 <meta property="og:image:width" content="1095">
@@ -321,8 +321,8 @@ const XC = {};
 function ctxOf(v) {
   if (XC[v]) return XC[v];
   const V = VERS[v - 1], d = V ? lensView(D, V.d) : D, pp = V ? lensView(PP, V.p) : PP;
-  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need])};
-  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
+  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT};
+  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
 }
 // 新抽的卡用最新的已发布版本；还没生成任何版本时（开发中）用完整数据当版本 1
 const CUR_V = Math.max(1, VERS.length);
@@ -331,15 +331,21 @@ const CUR_V = Math.max(1, VERS.length);
 // 稀有度档：1 in N 达到 min，且核心能力的阶（t：0=零阶 … 5=五阶）达到 need，才能进这一档。零阶永远是普通，稀有起保底一阶
 const TIERS = [
   {k:'C',n:'普通',min:0,need:0,c:'#c9c3db'},
-  {k:'R',n:'稀有',min:4,need:1,c:'#4fb3ff'},
-  {k:'SR',n:'史诗',min:45,need:2,c:'#c46bff'},
-  {k:'SSR',n:'传说',min:600,need:3,c:'#ffcd38'},
-  {k:'UR',n:'神话',min:4000,need:4,c:'#ff4d6d'},
-  {k:'X',n:'奇迹',min:3.5e5,need:5,c:'#ffffff'},
+  {k:'R',n:'稀有',min:4.5,need:1,c:'#4fb3ff'},
+  {k:'SR',n:'史诗',min:55,need:2,c:'#c46bff'},
+  {k:'SSR',n:'传说',min:750,need:3,c:'#ffcd38'},
+  {k:'UR',n:'神话',min:5000,need:4,c:'#ff4d6d'},
+  {k:'X',n:'奇迹',min:5e5,need:5,c:'#ffffff'},
 ];
 // 各阶出现的概率，零阶到五阶
 const CT = [.25,.4,.25,.085,.0145,.0005];
 const P = {trig:.8,cost:.85,b1:.055,b2:.005,perfect:.001,omen:.03};
+// 版本 2 起，条件和代价跟着核心能力的阶走：越强的能力，条件越苛刻、代价越沉重（低阶的轻词条留作偶尔的反差）。
+// p：零阶到五阶各自带这一栏的概率；g：带的话，等级 1/2/3（宽松/一般/苛刻，轻微/一般/沉重）的概率。版本 1 不用这张表，见 gen
+const AT = {
+  trig: {p: [.65, .75, .8, .85, .88, .9], g: [[.75, .22, .03], [.6, .32, .08], [.42, .42, .16], [.25, .45, .3], [.12, .4, .48], [.06, .3, .64]]},
+  cost: {p: [.7, .8, .85, .9, .92, .95], g: [[.8, .18, .02], [.65, .3, .05], [.45, .4, .15], [.25, .45, .3], [.12, .38, .5], [.05, .3, .65]]},
+};
 const AXES = ['破坏力','速度','射程','持续力','精密度','成长性'];
 const GI = 'EDCBAS';
 // 按修正串调整六维：. 不变，+ 升，- 降，大写 = 至少，小写 = 最多。无害能力（破坏力 E）不会被抬高。
@@ -362,6 +368,14 @@ function sh(X, k, th) {
   list.forEach(a => o[a.s] += w(a)); const sum = o[1] + o[2] + o[3];
   return C[id] = o.map(x => x / sum);
 }
+// 版本 2 起的条件/代价：先按阶抽有没有、抽等级，再在这个等级里按主题亲和抽具体词条。f 是这一栏的稀有度因子
+function pickG(X, r, k, t, th) {
+  const a = X.A[k], ps = [1 - a.p[t], ...a.g[t].map(x => a.p[t] * x)];
+  if (r() >= a.p[t]) return {e: null, f: ps[0]};
+  let x = r(), s = 1; while (s < 3 && x >= a.g[t][s - 1]) { x -= a.g[t][s - 1]; s++; }
+  const L = X.bs || (X.bs = {}), list = L[k + s] || (L[k + s] = X.D[k].filter(e => e.s === s));
+  return {e: pickW(r, list, aff(th)), f: tail(ps, s)};
+}
 
 function gen(key, v = CUR_V) {
   const X = ctxOf(v), {CT, P} = X, D = X.D, r = rngK(key);
@@ -369,10 +383,16 @@ function gen(key, v = CUR_V) {
   while (t < CT.length - 1 && x >= CT[t]) { x -= CT[t]; t++; }
   const pool = X.byTier[t], core = pool[Math.floor(r() * pool.length)], th = core.th;
   const f = [tail(CT.slice(t), CT.length)]; // 抽到这一阶或更高阶的概率
-  const ta = r() < P.trig ? pickW(r, D.trig, aff(th)) : null, tk = ta ? vi(r, ta) : 0, trig = ta && ta.v[tk];
-  { const q = sh(X, 'trig', th); f.push(tail([1 - P.trig, P.trig * q[1], P.trig * q[2], P.trig * q[3]], ta ? ta.s : 0)); }
-  const ca = r() < P.cost ? pickW(r, D.cost, aff(th)) : null, ck = ca ? vi(r, ca) : 0, cost = ca && ca.v[ck];
-  { const q = sh(X, 'cost', th); f.push(tail([1 - P.cost, P.cost * q[1], P.cost * q[2], P.cost * q[3]], ca ? ca.s : 0)); }
+  // 条件和代价：版本 1 和阶无关，只看主题；版本 2 起见 AT 和 pickG
+  const pickTC = (k, pk) => {
+    if (X.A) return pickG(X, r, k, t, th);
+    const e = r() < P[pk] ? pickW(r, D[k], aff(th)) : null, q = sh(X, k, th);
+    return {e, f: tail([1 - P[pk], P[pk] * q[1], P[pk] * q[2], P[pk] * q[3]], e ? e.s : 0)};
+  };
+  const tg = pickTC('trig', 'trig'), ta = tg.e, tk = ta ? vi(r, ta) : 0, trig = ta && ta.v[tk];
+  f.push(tg.f);
+  const cg = pickTC('cost', 'cost'), ca = cg.e, ck = ca ? vi(r, ca) : 0, cost = ca && ca.v[ck];
+  f.push(cg.f);
   const bx = r(), nb = bx < P.b2 ? 2 : bx < P.b2 + P.b1 ? 1 : 0;
   const boosts = [], ba = [], bk = []; let bp = D.boost.slice();
   for (let i = 0; i < nb; i++) { const b = pickW(r, bp, aff(th)); bp = bp.filter(z => z !== b); ba.push(b); const k = vi(r, b); bk.push(k); boosts.push(b.v[k]); }

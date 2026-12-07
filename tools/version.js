@@ -13,7 +13,7 @@ function load() {
   const h = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const a = h.indexOf('const D = window.POWERS'), b = h.indexOf('/* ================= 语言');
   if (a < 0 || b < 0) throw new Error('index.html 里找不到逻辑段的起止标记');
-  return new Function(h.slice(a, b) + '; return {gen, cardH, cardS, ctxOf, key64, VERS, CT, P, TIERS, D, PP};')();
+  return new Function(h.slice(a, b) + '; return {gen, cardH, cardS, ctxOf, key64, VERS, CT, P, TIERS, AT: typeof AT === "undefined" ? null : AT, D, PP};')();
 }
 // 记录每个数组的长度（嵌套数组也记）
 function lens(x) {
@@ -22,7 +22,7 @@ function lens(x) {
   return null;
 }
 // 内容指纹：忽略能力名、描述、词缀和故事的文字（允许改错字），其余（阶、主题、六维、修正串、权重、人名地名……）都算
-const fpOf = (L, X) => L.key64(JSON.stringify({d: X.D, p: X.PP, r: [X.CT, X.P, X.T]}, (k, v) => k === 'n' || k === 'x' || k === 't' && typeof v === 'string' ? '' : k === 'v' && Array.isArray(v) ? v.length : typeof v === 'string' && v.length > 12 ? '' : v));
+const fpOf = (L, X) => L.key64(JSON.stringify({d: X.D, p: X.PP, r: X.A ? [X.CT, X.P, X.T, X.A] : [X.CT, X.P, X.T]}, (k, v) => k === 'n' || k === 'x' || k === 't' && typeof v === 'string' ? '' : k === 'v' && Array.isArray(v) ? v.length : typeof v === 'string' && v.length > 12 ? '' : v));
 // 结果指纹：300 个随机地球人 + 50 个名字在这个版本下生成的完整结果
 function goldOf(L, v) {
   const X = L.ctxOf(v), id = (list, o) => o ? list.indexOf(o) : -1, rows = [];
@@ -49,7 +49,7 @@ if (cmd === 'check') {
   process.exit(bad ? 1 : 0);
 } else if (cmd === 'new') {
   const vers = L.VERS.slice(), v = vers.length + 1;
-  vers.push({d: lens(L.D), p: lens(L.PP), r: {CT: L.CT, P: L.P, T: L.TIERS.map(z => [z.min, z.need])}});
+  vers.push({d: lens(L.D), p: lens(L.PP), r: {CT: L.CT, P: L.P, T: L.TIERS.map(z => [z.min, z.need]), ...(L.AT ? {A: L.AT} : {})}});
   fs.writeFileSync(VF, '// 由 tools/version.js new 生成，不要手改。每一项是一个已发布的版本，觉醒码靠它保持不变。\nwindow.VERSIONS = [\n' + vers.map(x => JSON.stringify(x)).join(',\n') + '\n];\n');
   const L2 = load(), X = L2.ctxOf(v);
   gold[v] = {fp: fpOf(L2, X), ...goldOf(L2, v), cores: X.D.cores.length, date: new Date().toISOString().slice(0, 10)};

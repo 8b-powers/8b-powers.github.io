@@ -1483,6 +1483,130 @@ Rules Horror|Rules you write take effect throughout an entire building, and anyo
 True or False Rules|One look at a list of rules tells you which one has been tampered with.
 Safe Room|No horror can enter the room you're in.
 Don't Look Back|As long as you don't look back, nothing behind you can hurt you.
+Summoner's Flash|You can instantly blink four meters in any direction, walls or no walls, but only once every five minutes.
+Eight-Second Recall|Stand still for eight seconds and you're home. If anyone touches you midway, you have to start over.
+Four-Second Rewind|You can snap back to where you were four seconds ago. Any wounds from those four seconds vanish, and your landing hurts everyone nearby.
+Two-Second Stasis|You can turn yourself into a golden statue. For those two seconds nothing can hurt you, and you can't move at all.
+Revival Armor|When you die, you stand back up right where you fell. It can't be used again for five minutes.
+Wind Wall|You can raise a wall of wind in front of you that stops everything flying your way.
+Destiny|You can see where everyone in the city who stands against you is, then teleport next to any one of them.
+Requiem|Chant for three seconds, and everyone in the city who stands against you takes a heavy blow at once. You can sing it even after you're dead.
+Super Mega Death Rocket|You can fire a rocket in any direction. It flies until it hits the first person in its path, and the farther it goes, the harder it hits.
+Guerrilla Warfare|Stand still for a second and a half and you turn completely invisible. Move, and you reappear.
+Noxious Trap|You can plant an invisible little mushroom. Whoever steps on it gets poisoned, and somehow hates you for the rest of their life.
+Demacia!|Shout once, and you can charge forward spinning at high speed. Once you're spinning, no one can stop you.
+While the Tower Stands|As long as the building you're guarding still stands, you won't fall.
+Last Hit|Whenever people work on something together, the final finishing touch always falls to you, and so does the credit.
+Stay Calm, We Can Win|When you say "Stay calm, we can win," your teammates really do stay calm. Winning is another matter.
+Alpha Strike|You can become a blur that slashes back and forth between four people nearby. While it lasts, no one can touch you.
+Lamppost Master|Pull up any lamppost and it becomes the handiest weapon you've ever held.
+Dragon's Rage|Even with your eyes closed, you can kick someone ten meters away, and they knock down everyone behind them.
+Chronoshift|You can wrap someone in time. If they die within the next few seconds, they rewind to how they were and come back to life.
+Pick a Card|The card in your hand keeps cycling between red, blue and gold. Throw it on gold, and whoever it hits freezes for two seconds.
+Daily Draw|Every morning you wake up holding a new card with a random power written on it. Once you use it, it's gone.
+Taunt|You can force everyone nearby who wants to start a fight to come at you first.
+Divine Shield|A golden shield surrounds you and blocks the first hit you take. Once it breaks, it doesn't come back until the next morning.
+Windfury|Every time you strike, you strike twice.
+Deathrattle|At the moment you die, you can make one thing happen instantly.
+Battlecry|Every time you walk into a room, you can't help letting out a roar. Then nothing happens.
+Polymorph|Point at someone and you can turn them into a sheep for an hour.
+Ice Block|The moment you take a fatal blow, you're automatically frozen inside a block of ice where nothing can hurt you.
+Secret|You can set a condition that only you know. The moment it's met, the effect you prepared goes off on its own.
+Discover|Once a day, when you need something, three things appear before you and you get to take one.
+Random Spells|Cast once and you unleash a long string of random spells. They might save everyone, or blow you sky-high.
+No Duplicates|As long as you're not carrying any two identical things, you can instantly heal every wound.
+One Damage|Once a day you can spend two coins to flick someone from a distance, just enough to make them go "ow."
+Life Tap|You can trade two drops of blood for a new idea.
+Silver Recruit|Once a day you can spend two coins to summon a recruit with a little shield who stands guard for you for a while.
+Firelord|Every evening a blast of fire hurls itself at a random enemy of yours, but you yourself can never attack.
+Well Played|When you say "Well played," no one can ever tell whether you're praising them or mocking them.
+Golden Card|Any card you touch turns into a shiny golden version, but it does exactly the same thing.
+Recall|You can jump back to where you were three seconds ago, your wounds rewinding with you, several times a day.
+Triple Blink|You can blink forward three times in a row, several meters each time.
+Dragonblade|You draw a sword, and for the next six seconds it moves too fast for anyone to dodge.
+Dragonstrike|You loose an arrow that becomes two blue dragons, tearing straight through every wall in their path.
+It's High Noon|Take a few seconds to lock onto every enemy in sight, then hit them all with one shot.
+Heroes Never Die|You can bring everyone nearby back to life, as long as they died less than ten seconds ago.
+Guardian Angel|You can fly straight to any ally, no matter which direction they're in.
+Self-Destruct|You can set your mech to self-destruct, flattening everything within twenty meters, and eject just in time.
+Barrier Field|You can raise a huge energy shield that blocks everything coming from the front.
+Earthshatter|Slam your hammer into the ground and everyone in front of you is knocked flat.
+Hack|You can make someone's superpower stop working for five seconds.
+Sleep Dart|You can shoot someone with a dart that puts them to sleep instantly, but a single touch wakes them up.
+Speed Boost|Put on a fast song and everyone around you runs twice as fast, while you can skate along the walls.
+Transcendence|You enter a meditative state. For a few seconds nothing can hurt you, and the wounds of those around you heal rapidly.
+Cryo-Freeze|You can freeze yourself inside a block of ice. Your wounds slowly heal in there, and nothing outside can get in.
+RIP-Tire|You can release a wall-climbing tire bomb and steer it by remote to wherever you want to blow up.
+Graviton Surge|You can launch a tiny black hole that sucks in everyone around it and leaves them floating.
+I Need Healing|Whenever you shout "I need healing," someone hands you a band-aid.
+Doo-Woo|You can only speak in "doo-woo" beeps, but every machine understands you.
+Chain Hook|You can fling a chain hook and yank someone from ten meters away right up to your face.
+Immortality Field|You can drop a device on the ground. No one standing inside it can die, no matter how badly hurt.
+Omni-Directional Gear|Two grappling hooks hang from your waist, letting you swing between buildings as if you're flying.
+Colossal Giant|You can become a sixty-meter giant venting scalding steam from every pore. The blast when you transform can blow open a city gate.
+Armored Giant|You can become a fifteen-meter giant covered head to toe in hard plates. Cannonballs leave nothing but a white scuff.
+Hardening|You can instantly crystallize any part of your body, making it harder than steel.
+Beast Pitcher|You can turn into a giant furry ape and crush rocks into shrapnel to hurl like cannon fire.
+Cart Giant|You can become a four-legged giant that carries cargo on its back and runs for days without changing back.
+Jaw Giant|You can become a small, nimble giant whose teeth can crush anything.
+War Hammer Giant|You can conjure weapons and structures of any shape out of hardened crystal, while your true body hides in a crystal buried far away.
+Future Memories|You can see the memories of those who will inherit your power, which means you can see the future.
+The Coordinate|You can rewrite the memories and bodies of every member of an entire people.
+The Rumbling|You can awaken the tens of millions of giants sleeping inside the walls and have them trample the entire world flat.
+Awakened Bloodline|At some moment of crisis your body suddenly awakens, and from then on your strength and reflexes far surpass ordinary people.
+Spotless Hands|Wherever you've cleaned, not a single speck of dust can be found.
+Potato Thief|You can sneak a potato in the most solemn of settings without a shred of guilt. If you're caught, the worst you get is running laps until dark.
+Dedicate Your Hearts|Shout "Dedicate your hearts!" and the blood of everyone around you boils. They'll charge in right behind you.
+Flame Mark|Flame-like markings appear on your face and your strength and speed skyrocket. The price: you won't live past twenty-five.
+Transparent World|You can see through people's bodies, every muscle and blood vessel in motion, and know what they're about to do.
+Crimson Blade|Grip your sword with everything you have and the blade glows red-hot. Wounds it cuts never grow back.
+Thunderclap and Flash|You only know one move, but it's as fast as lightning.
+Opening Thread|You can smell the openings in your opponent. Follow that thread with your blade and you'll land the hit.
+Skin Sense|When you're shirtless, your skin can feel every movement around you.
+Charge Like a Boar|Once you pick a direction, you charge headlong at it and don't turn back even when you hit a wall.
+Size Shift|You can grow or shrink your body at will. Small as a child, you fit inside a wooden box someone carries on their back.
+Demonization|You never age and never die, and severed limbs grow back at once. But you can never see the sun again.
+Infinity Castle|Pluck your biwa and you can rearrange every room in a castle at will, sending people wherever you want them.
+Progenitor|Your blood can turn people into monsters who obey you, and anyone who speaks your name, you can kill on the spot.
+Train of Dreams|You can put everyone on an entire train to sleep at once, each sinking into the sweet dream they want most.
+Dance of the Fire God|You know an ancestral sacred dance in which every step is a sword form, and you can dance it all night without tiring.
+Rock-Hard Head|Your forehead is as hard as stone. Nobody can take one of your headbutts.
+Messenger Crow|A talking crow is always by your side, relaying all sorts of missions at the top of its lungs.
+Eldest Son|Because you're the eldest son, you can endure any pain. If you were the second son, you couldn't.
+Wisteria Scent|You always carry a faint scent of wisteria, and wicked things don't want to come near you.
+Wind-Wielding Boy|When you read by the river at sunset, a passing literary girl will think you're a boy who controls the wind.
+The Wind Is Restless|Say "The wind is restless today," and a gust really does blow.
+Motionless Shot|After two years of practice, you can shoot a ball while standing perfectly still.
+Rubber Band Hero|Your rubber band shots never miss, and the local kids think you're a hero.
+Pointless Glasses|Your vision is perfect, yet you always wear glasses, and nobody knows why.
+Always Misunderstood|Whenever a girl is anywhere near you, everyone assumes you've got a girlfriend.
+Pure Momentum|You charge through everything on sheer momentum. When you're on a roll, no one has time to say no.
+Apple Cheeks|You're tiny, your cheeks are red as apples, and you lash out when you're angry, but you always get smacked right back.
+Archdemon Past|As a kid you were the "Archdemon" every child in the neighborhood feared. Now you'd rather nobody brought it up.
+Daily Nonsense|Your daily life is utterly ordinary, yet every day brings a few pieces of nonsense that make people laugh out loud.
+Nickname Master|Every nickname you give hits the nail on the head, and once you've said it, it sticks forever.
+Interesting Woman|No matter how outrageous the thing you say, handsome guys just think you're "kind of interesting."
+Pet Microbes|The microbes you culture at home are very obedient and grow into whatever shape you want.
+Poker Face|Your face is always expressionless. No one can tell what you're thinking, not even when you're happy.
+Boy Allergy|You sneeze whenever a boy touches you. Oddly, you also sneeze around one particularly dumb girl in your class.
+Stammering Fortune|Your fortune-telling is frighteningly accurate, but you're so socially anxious you can barely get the results out.
+Makeup Transformation|Once your makeup is on, you're a different person. Even people who've known you since childhood don't recognize you.
+Sealed Right Arm|Your right arm is wrapped in bandages. Whatever is sealed inside, even you can't say.
+Frail Honor Student|Your grades are excellent, but two steps into gym class you faint.
+Low-Income Producer|You teach by day, and at night your songs are sung by a virtual singer. You're a little famous, but the pay is still terrible.
+Cats Over People|Cats adore you, but you keep every human at arm's length.
+Test Summon|You can summon an 80-centimeter mini-you to fight for you. How strong it is depends entirely on your last test score.
+Under Observation|Your summoned mini-you can touch real objects and haul books and desks for you, but you feel every hit it takes.
+400-Point Bracelet|Score over 400 in any subject and you earn a bracelet that fires a searing beam.
+Acceleration Bracelet|You wear a bracelet that lets you trade test points for speed, too fast for anyone to see.
+Double Summon|You can summon two mini-yous at once, but each has only half the strength.
+Proxy Field|You can open a summoning field in a teacher's place, but you yourself can't summon inside it.
+Health Ed Genius|In one particular subject you know far more than the teacher, but the mere thought of practice gives you a nosebleed.
+Lethal Cooking|Your food looks and smells wonderful, but whoever eats it rolls their eyes back and foams at the mouth on the spot.
+Third Gender|On forms, your gender isn't listed as male or female. It's listed as your own name.
+Synonym for Idiot|The whole school agrees your name is a synonym for "idiot," yet your dumb methods always get the job done.
+Heresy Tribunal|Whenever someone near you starts dating, you can summon a mob of hooded companions with scythes to put them on trial.
+365-Degree Pretty Boy|You firmly believe you're a pretty boy from every angle. All 365 degrees of them.
 `,
 trig: `
 Only works on rainy days~Only usable when it's raining
@@ -1746,6 +1870,41 @@ Only works right after you break through a bottleneck
 Only works while you strictly follow the employee handbook
 Only works after 11 p.m., and only if no one knocks on the door
 Only works after you finish chanting a long incantation
+Only works at the stroke of noon
+Only works after you've fainted from fright
+You must first shout "Breath of Something, Form Number Something" to activate it
+Only works when you bite your own hand while holding a clear goal in mind
+Only works after the other side makes the first move
+Only works on a riverbank at sunset
+Only works after you've given the other person a nickname
+Only works after a teacher shouts "Approved!"
+Only works after all your companions have fallen
+Only works when you're trapped in a room with no exit
+Only works in the second a shooting star crosses the sky
+Only works on the day of a solar eclipse
+Only works at the moment you decide to sacrifice yourself
+Only works in the few seconds your heart has stopped
+Only works after you say your own name three times into a mirror
+Only works when you're the only person awake in the whole world
+Only works on a day you get a perfect score on a test
+Only works when you write the person's name while picturing their face
+Only works while you've sworn a vow and keep it
+Only works when you and your opponent expand your domains at the same time
+Only works after you've died once
+Only works at the instant the world line shifts
+Only works the first time you lock eyes with someone, and only once per person
+Only works when you're accused of being the killer during a trial
+Only works when you step into the other person's shadow
+Only works after you've stuffed yourself with meat
+Only works above the gray fog, while you sit at the long bronze table
+Only works when you shout "My turn, draw!" and actually draw the card you wanted
+Only works after you've swallowed something taken from your opponent
+Only works after everyone has forgotten you
+Only works after you've spent a hundred years in secluded cultivation
+Only works after someone calls you an idiot
+Only works on your turn. On the other side's turn, you can't do a thing
+Only works when it's you alone against five
+Only works until the three command seals on the back of your hand are used up
 `,
 cost: `
 You hiccup for an hour after each use
@@ -1993,6 +2152,60 @@ Every time you fail, you fall all the way back to the start
 After each use, you receive a new list of rules, and one of them is fake
 After use, if you see a staff member dressed in red, you must leave immediately
 After each use, a heavenly tribulation bolt chases you down and strikes you once
+After awakening, you have only thirteen years left to live
+After each use, you see a memory that isn't yours
+Use it even once, and you won't live past twenty-five
+After each use, you can't go out in the sun for a whole day
+After each use, you get a notification: "You have been reported."
+After each use, you go AFK for a minute and don't respond to anyone
+Each use costs you a little health, and each time it costs a little more than the last
+After each use, you shout "I need healing!"
+After each use, passing high school girls stare at you like you're an idiot
+After each use, your classmates call you by a nickname all day
+If your score ever hits zero, you're locked in the remedial classroom until you pass a makeup test
+After each use, your desk gets downgraded, from a low table to a mandarin orange crate
+Each use erases one of your most precious memories, and you never know which one
+Each use turns a small patch of your body to stone, and it never turns back
+When you awakened, you lost your sense of taste, and nothing has had any flavor since
+After each use, you come down with a high fever and sleep for three days
+After each use, you go blind for an hour
+After each use, everyone forgets you for a whole day
+After each use, you forget someone you love
+Each use makes a stranger somewhere in the world pay the price for you
+After each use, a piece of your shadow goes missing. The day it's all gone, so are you
+After each use, you lose one color, and the world looks grayer and grayer to you
+After each use, you age one year
+After each use, the person you care about most has nightmares all night
+After each use, one more of you appears in the mirror. When it counts to thirteen, it will step out
+Any damage your power takes is reflected right back onto you
+Your power has a temper of its own, and refuses to help when it's in a bad mood
+Before your first use, you must hand over half of your remaining lifespan
+Anyone who has used this power can go to neither heaven nor hell after death
+Since awakening, you can never learn to swim. Fall in the water and you sink like a stone
+Each use dims your eyesight a little, until in the end you go completely blind
+You have sworn a vow. Break it, and you die on the spot
+When you awakened, you lost part of your body as the price
+Something far stronger than you lives inside you, and each use brings it one step closer to taking your body
+You must never tell anyone about this power. The moment you try, an invisible hand clutches your heart
+After each use, the world line quietly shifts, and only you remember how things were
+You must regularly eat something no ordinary person would ever eat, or you'll go mad with hunger
+This power keeps growing stronger, and one day you'll no longer be able to turn it off
+After each use, you're named a suspect and must prove your innocence in a trial
+After each use, you're locked in a cell on a remote island to await the next trial
+You're trapped in a city where the world ends every ten days, and you start over with your memories intact
+After each use, you hear whispers only you can hear, and the more you hear, the closer you come to madness
+After each use, you must live under a false name for a day, or something will take notice of you
+Your every move is being watched in real time by something you can't see
+If anyone ever finds out, you'll be contained permanently
+After each use, you have to take an amnesiac pill and forget what just happened
+This power came from an experiment, and in one year your body will explode
+After each use, your debt doubles
+Every time you grow stronger, you must survive a heavenly tribulation. Fail, and you're reduced to ash
+Overuse sends your qi astray, and your meridians run backward for three days
+After each use, you're saddled with a huge bill for damages
+Break a single rule and you vanish, and no one remembers you ever existed
+Your soul has been split into pieces, and each use takes you a little further from being human
+You must never say a certain name. Say it, and the bad guys will find you
 `,
 boost: `
 Double the effect~The power's strength is doubled
@@ -2070,6 +2283,21 @@ Once you become a witch, the effect rises to the conceptual level
 Once you digest the potion, you advance to the next Sequence
 Every 90 uses, the effect is guaranteed to double once
 After you break through to a new realm, the effect jumps a whole level
+Each day your power grows a little, up to ten times
+Take down five opponents in a row and the effect peaks
+The effect depends on your latest test score, and multiplies tenfold at a perfect score
+When you grip with all your strength, the wounds you inflict never heal
+After explaining how your power works to your opponent, the effect doubles
+The one blow that lands as a "Black Flash" hits with the power raised to the 2.5th
+When special patterns appear in your eyes, the effect rises sharply
+In your "super" state, your power surges fiftyfold
+After fusing with another person, the effect jumps way up
+Every time you're knocked down and get back up, the effect grows a little stronger
+As you grow, your power evolves into new forms
+The stricter the vow you set for yourself, the stronger the effect
+Spend a command seal, and the effect spikes to its limit for an instant
+When used above the gray fog, the effect is ten times stronger
+After checking in seven days in a row, the effect doubles
 `,
 quirk: `
 When activated, your eyes glow purple
@@ -2317,6 +2545,45 @@ When activated, your legs spin into a whirlwind blur before you dash off
 When activated, a sheet full of rules appears before you, with one line written in red
 When activated, a vortex of spiritual energy appears around you
 When activated, a voice rings in your head: "Notice: Power activated."
+When activated, an excited voice booms from the sky: "Legendary!"
+When activated, a distant voice calls out: "First Blood!"
+When activated, a glowing card flips over in front of you
+When activated, a hearty laugh rings out beside you: "Pull up a chair by the hearth!"
+When activated, the words "Play of the Game" flash before your eyes, and a replay of what you just did begins
+When activated, you shout something in Japanese nobody understands: "Ryūjin no ken wo kurae!"
+When activated, a bolt of golden lightning strikes from the sky and you emerge from it
+When activated, waves like an ink painting surge up behind you
+When activated, the blade in your hand turns the color that suits you best
+When activated, a crow screams above your head: "Caw! Mission! Mission!"
+When activated, a breeze from who-knows-where lifts your bangs
+When activated, a voice in your head says: "Interesting woman."
+When activated, you shout: "Test Summon Beast, summon!"
+When activated, your eyes turn purple with rippling rings
+When activated, a giant skeletal warrior rises behind you
+When activated, you can't help yelling: "Muda muda muda muda!"
+When activated, you throw back your head and howl: "WRYYYYY!"
+When activated, you declare "You're already dead," but nothing actually happens
+When activated, a shrine made of countless hands unfolds behind you
+When activated, a flash of black sparks crackles across your fist
+When activated, you hear someone munching an apple right by your ear
+When activated, your hair turns white and your nails turn black
+When activated, you crack a knuckle with a loud "click"
+When activated, a red bird-shaped sigil appears in your left eye
+When activated, a little white creature appears beside you and asks if you'd like to make a contract
+When activated, a translucent stats panel pops up before your eyes
+When activated, you can't help reciting a cringey incantation that ends with a shout of "Wicked Eye!"
+When activated, the sky splits open and a gigantic eye peers out at you
+When activated, an enormous gate appears behind you, and countless black hands reach out through the gap
+When activated, a drumbeat thunders from your chest: "Doom-da-da-doom"
+When activated, you whip out an old flip phone and pretend to report to "the Organization"
+When activated, a voice cackles in your ear: "Upupupu!"
+When activated, a dragon's roar echoes down from the ninth heaven
+When activated, a pale golden aura of protective qi forms around your body
+When activated, you flop in place once, like a fish out of water
+When activated, a question block appears over your head. Bump it and a coin pops out
+When activated, blocks flicker into view all around you, as if the world is reloading
+When activated, an orange flame lights up on your forehead
+When activated, a transformation sound plays from your waist: "Standing by..."
 `,
 omens: `
 On the day you awakened, every cat in the city looked up at the sky at once.
@@ -2411,6 +2678,24 @@ On the day you awakened, you found a sheet of paper under your door: "Residents'
 On the day you awakened, a pillar of golden light shot out of your wok.
 On the day you awakened, nine heavenly tribulation bolts struck the roof of your building.
 On the day you awakened, a truck hit you, and you woke up as a slime, then quickly turned back.
+On the day you awakened, a voice from the sky said: "Welcome to Summoner's Rift."
+On the day you awakened, you walked into a warm, cozy inn, and the innkeeper laughed and invited you to sit down for a game of cards.
+On the day you awakened, your TV suddenly started replaying what you'd just done, with "Play of the Game" across the screen.
+On the day you awakened, a girl in an orange jacket blinked past you, calling out: "The cavalry's here!"
+On the day you awakened, a sixty-meter face rose above the city wall and silently looked down at you.
+On the day you awakened, an old man in a tengu mask stood at your door and said he would teach you how to breathe.
+On the day you awakened, while reading by the river, you couldn't help murmuring: "The wind is restless today."
+On the day you awakened, an old elementary school classmate gave you a nickname, and nobody has called you by your real name since.
+On the day you awakened, the school posted class assignments: you were placed in Class F, where the classroom had nothing but low tables and floor cushions.
+On the day you awakened, an enormous gate appeared in the sky, and countless eyes behind it watched you.
+On the day you awakened, a little white creature sat on your windowsill and asked: "Will you make a contract with me and become a magical girl?"
+On the day you awakened, an eye covered in rippling rings appeared on the moon.
+On the day you awakened, you picked up a strange fruit covered in swirling patterns.
+On the day you awakened, someone set a straw hat on your head and said: "Take good care of it for me."
+On the day you awakened, a death god stood behind you, munching an apple, and chuckled: "Interesting."
+On the day you awakened, a translucent panel appeared above your head, showing your name and a list of stats.
+On the day you awakened, a shrine made of countless hands appeared above the city, then vanished in the blink of an eye.
+On the day you awakened, a tentacled shadow taller than a mountain rose from the sea, then slowly sank back down.
 `,
 frames: `
 You first discovered this power {m}.
@@ -2596,6 +2881,13 @@ the day you joined a strange company and were handed an employee handbook~the da
 when you saw a list of rules in a school bathroom stall~when you see a list of rules in a school bathroom stall
 on your seventh day of meditating deep in the mountains~on your seventh day of meditating deep in the mountains
 the first time you tossed a wok in the kitchen and golden light burst out of it~the first time you toss a wok in the kitchen and golden light bursts out of it
+the moment you opened a card pack and pulled a golden legendary~the moment you open a card pack and pull a golden legendary
+during your fifth straight ranked match at an internet café~during your fifth straight ranked match at an internet café
+the first time you clipped into a grappling harness and fell off the training rig~the first time you clip into a grappling harness and fall off the training rig
+the day you went down the mountain to sell charcoal and came home late~the day you go down the mountain to sell charcoal and come home late
+one weekend spent doing absolutely nothing in your room with two classmates~one weekend spent doing absolutely nothing in your room with two classmates
+on the first day of high school, when you ran into an old elementary school classmate~on the first day of high school, when you run into an old elementary school classmate
+when you ran a high fever on placement test day and got put in the worst class~when you run a high fever on placement test day and get put in the worst class
 `,
 countries: `
 China

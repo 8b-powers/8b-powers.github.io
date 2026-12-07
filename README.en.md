@@ -22,10 +22,11 @@
 
 Each card combines a core power with random triggers, costs, boosts, effects, and omens, plus six stat grades and a short awakening story:
 
-- 1,336 core powers across six tiers (0 to 5), from "Any food you touch stays as hot as if it just left the stove" to "You can decide whether this world is only a dream", many of them homages to classic powers from anime, manga, games, and novels
+- 1,460 core powers across six tiers (0 to 5), from "Any food you touch stays as hot as if it just left the stove" to "You can decide whether this world is only a dream", many of them homages to classic powers from anime, manga, games, and novels
 - 16 power themes, each with its own seal, particles, and unsealing sound
 - Six rarities from Common to Miracle; the rarer the card, the longer the summoning show
 - Rarity comes from the card's "1 in N" odds and the power's tier: easier triggers, lighter costs, stronger boosts, and cooler effects and omens make a card rarer
+- Stronger powers usually come with stricter triggers and heavier costs; a powerful card with almost no strings attached is especially rare
 - Your summon history and collection are saved locally. The collection records every core power and trait you have drawn, with progress by tier and type. Export your save to a file and import it on another device
 - 10-pulls unlock after 100 summons. Mythic and Miracle cards are mostly collected by sharing awakening codes with other players
 
