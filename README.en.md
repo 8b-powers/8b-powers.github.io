@@ -24,7 +24,7 @@
 
 Each card combines a core power with random triggers, costs, boosts, effects, and omens, plus six stat grades and a short awakening story:
 
-- 1,534 core powers across six tiers (0 to 5), from "Any food you touch stays as hot as if it just left the stove" to "You can decide whether this world is only a dream", many of them homages to classic powers from anime, manga, games, and novels
+- 1,938 core powers across six tiers (0 to 5), from "Any food you touch stays as hot as if it just left the stove" to "You can decide whether this world is only a dream", many of them homages to classic powers from anime, manga, games, and novels
 - 16 power themes, each with its own seal, particles, and unsealing sound
 - Six rarities from Common to Miracle; the rarer the card, the longer the summoning show
 - Rarity comes from the card's "1 in N" odds and the power's tier: easier triggers, lighter costs, stronger boosts, and cooler effects and omens make a card rarer

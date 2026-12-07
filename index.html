@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="八十亿种超能力 · 8 Billion Superpowers">
 <meta property="og:title" content="八十亿种超能力 · 8 Billion Superpowers">
-<meta property="og:description" content="Summon one random person out of the 8 billion on Earth and see what superpower they awakened. 1,534 powers, free in your browser. 简中 / 繁中 / English / 日本語 / 한국어">
+<meta property="og:description" content="Summon one random person out of the 8 billion on Earth and see what superpower they awakened. 1,938 powers, free in your browser. 简中 / 繁中 / English / 日本語 / 한국어">
 <meta property="og:url" content="https://8b-powers.github.io/">
 <meta property="og:image" content="https://8b-powers.github.io/media/og.png">
 <meta property="og:image:width" content="1095">
@@ -380,8 +380,8 @@ const XC = {};
 function ctxOf(v) {
   if (XC[v]) return XC[v];
   const V = VERS[v - 1], d = V ? lensView(D, V.d) : D, pp = V ? lensView(PP, V.p) : PP;
-  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT, W: PW, NG: PNG};
-  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, W: rl.W, NG: rl.NG, negS: new Set(rl.NG && d.neg || []), ds: V ? V.ds : null, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
+  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT, W: PW, NG: PNG, SS: PSS};
+  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, W: rl.W, NG: rl.NG, SS: rl.SS, negS: new Set(rl.NG && d.neg || []), ds: V ? V.ds : null, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
 }
 // 新抽的卡用最新的已发布版本；还没生成任何版本时（开发中）用完整数据当版本 1
 const CUR_V = Math.max(1, VERS.length);
@@ -409,6 +409,8 @@ const AT = {
 const PW = 1;
 // 版本 4 起，powers.js 里 neg 名单上的负面能力（一直生效、关不掉）不配条件和代价，这两栏也不计入稀有度，见 gen
 const PNG = 1;
+// 版本 6 起，自查模式的结果稳定扩展：发新版本时，只有一部分名字换到这个版本新增的核心能力，其余名字沿用上一个版本的整张卡，见 selfK
+const PSS = 1;
 const AXES = ['破坏力','速度','射程','持续力','精密度','成长性'];
 const GI = 'EDCBAS';
 // 按修正串调整六维：. 不变，+ 升，- 降，大写 = 至少，小写 = 最多。无害能力（破坏力 E）不会被抬高。
@@ -441,12 +443,12 @@ function pickG(X, r, k, t, th) {
 }
 
 // ft：指定核心能力的阶（只有「今日最强觉醒者」用）。照常消耗第一个随机数，后面的抽取和不指定时完全一样
-function gen(key, v = CUR_V, ft = null) {
+function gen(key, v = CUR_V, ft = null, fp = null) {
   const X = ctxOf(v), {CT, P} = X, D = X.D, r = rngK(key);
   let x = r(), t = 0;
   while (t < CT.length - 1 && x >= CT[t]) { x -= CT[t]; t++; }
   if (ft != null) t = ft;
-  const pool = X.byTier[t], core = pool[Math.floor(r() * pool.length)], th = core.th;
+  const pool = fp || X.byTier[t], core = pool[Math.floor(r() * pool.length)], th = core.th;
   const f = [tail(CT.slice(t), CT.length)]; // 抽到这一阶或更高阶的概率
   // 条件和代价：版本 1 和阶无关，只看主题；版本 2 起见 AT 和 pickG
   const pickTC = (k, pk) => {
@@ -604,7 +606,20 @@ const dailyOK = () => dailyV(todayU()) > 0;
 
 /* 三种来源的卡：随机地球人 / 名字 / 觉醒码。同一个名字在任何设备上结果都一样 */
 function cardH(idx, v = CUR_V) { const c = gen(key64('human|' + idx), v), p = person(idx, v); c.who = {m: 'h', i: idx, p}; c.fl = flavor(c, p.aw, future(p.ad)); c.code = 'H' + VCH[v - 1] + idx.toString(36).toUpperCase(); return c; }
-function cardS(nm, v = CUR_V) { const k = key64('self|' + norm(nm)); const c = cardK(k, v); c.who = {m: 's', nm, ad: wakeS(k)}; c.fl = flavor(c, null, future(c.who.ad)); return c; }
+// 自查（S 码）的卡。版本 6 起（规则 SS）不再每个版本重新抽：先看这个名字在上一个版本测出什么，
+// 再按「这一阶新增的核心能力数 / 这一阶的总数」的概率决定要不要换成新增的能力，不换就原样沿用上一个版本的卡（觉醒码字母也是那个版本的）。
+// 这样每个核心能力被测到的概率仍然相等，大多数人的结果也不会因为更新内容而改变。被下架的能力一定会换掉
+function selfK(k, v = CUR_V) {
+  const X = ctxOf(v);
+  if (!X.SS || v < 2) return cardK(k, v);
+  const r = rngK(k); let x = r(), t = 0;
+  while (t < X.CT.length - 1 && x >= X.CT[t]) { x -= X.CT[t]; t++; }
+  const prev = selfK(k, v - 1), now = X.byTier[t], old = new Set(ctxOf(v - 1).byTier[t].map(c => c.n));
+  const fresh = now.filter(c => !old.has(c.n)), u = parseInt(key64('self-up|' + k + '|' + v).slice(0, 8), 16) / 2 ** 32;
+  if (prev.core.t === t && now.includes(prev.core) && u >= fresh.length / now.length) return prev;
+  const c = gen(k, v, t, fresh.length ? fresh : now); c.who = {m: 'c'}; c.code = 'S' + VCH[v - 1] + k.toUpperCase(); return c;
+}
+function cardS(nm, v = CUR_V) { const k = key64('self|' + norm(nm)); const c = selfK(k, v); c.who = {m: 's', nm, ad: wakeS(k)}; c.fl = flavor(c, null, future(c.who.ad)); return c; }
 function cardK(k, v = CUR_V) { const c = gen(k, v); c.who = {m: 'c'}; c.code = 'S' + VCH[v - 1] + k.toUpperCase(); return c; }
 function cardFromCode(str) {
   const s = str.normalize('NFKC').toUpperCase().replace(/[\s-]/g, '');
@@ -613,10 +628,10 @@ function cardFromCode(str) {
   // 今日最强觉醒者：日期要真实存在、不晚于今天（UTC），而且这个版本那天已经开始提供
   if (m[1] === 'D') { const d = m[3]; if (!/^\d{8}$/.test(d) || ymdU(new Date(dayMs(d))) !== d || d > todayU() || !VERS[v - 1].ds || VERS[v - 1].ds > d) return null; return cardD(d, v); }
   if (m[1] === 'H' && m[3].length <= 7) { const i = parseInt(m[3], 36); if (i < HUMANS) return cardH(i, v); }
-  if (m[1] === 'S' && /^[0-9A-F]{16}$/.test(m[3])) return cardK(m[3].toLowerCase(), v);
+  if (m[1] === 'S' && /^[0-9A-F]{16}$/.test(m[3])) return selfK(m[3].toLowerCase(), v);
   return null;
 }
-const fromHist = h => { const v = Math.min(h.v || 1, CUR_V); if (h.m === 'h') return cardH(h.i, v); if (h.m === 'd') return cardD(h.d, v); const c = cardK(h.k, v); if (h.m === 's') { c.who = {m: 's', nm: h.nm, ad: wakeS(h.k)}; c.fl = flavor(c, null, future(c.who.ad)); } return c; };
+const fromHist = h => { const v = Math.min(h.v || 1, CUR_V); if (h.m === 'h') return cardH(h.i, v); if (h.m === 'd') return cardD(h.d, v); const c = selfK(h.k, v); if (h.m === 's') { c.who = {m: 's', nm: h.nm, ad: wakeS(h.k)}; c.fl = flavor(c, null, future(c.who.ad)); } return c; };
 const toHist = c => c.who.m === 'h' ? {m: 'h', i: c.who.i, v: c.v} : c.who.m === 'd' ? {m: 'd', d: c.who.ds, v: c.v} : c.who.m === 's' ? {m: 's', k: c.key, nm: c.who.nm, v: c.v} : {m: 'c', k: c.key, v: c.v};
 /* ================= 语言 =================
    简体中文是原文：内容在 powers.js / people.js，界面文字在下面的 ZH。其他语言放在 i18n/<代码>.js，

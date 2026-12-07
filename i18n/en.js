@@ -1778,6 +1778,355 @@ Dark Forest|You are a signal that can't be put out. Every day you live, you broa
 End in Ten Days|Your despair is vast enough to destroy the world. If you ever fall and become a witch, the whole world will be swallowed by you within ten days.
 The Last Seal|You are the last lock holding back something that devours worlds. The moment you die, the seal breaks and the world ends with you.
 When the Stars Are Right|You are the key to the Great Old Ones' return. The longer you live, the closer the stars come to being right.
+Sunflower|The sunflowers you plant spit out a ball of sunlight every so often. Save up enough and you can trade it for more plants.
+Peashooter|The pea sprouts you plant keep firing peas straight ahead, beating back anything that walks toward them.
+Snow Pea|The pea sprouts you plant fire frozen peas. Anything they hit slows down.
+Wall-nut|The nut you plant grows into a wall that can be chewed on for ages without falling, and makes a hurt face when it gets bitten up.
+Cherry Bomb|You plant a pair of cherries. In the blink of an eye they swell up and explode, wiping out everything in a wide area.
+Jalapeno|You plant a chili pepper. It bursts into a wall of fire that burns an entire row of enemies to ash.
+Chomper|The chomper you plant can swallow any enemy in front of it in one bite, but has to chew for quite a while after each one.
+Potato Mine|The potato you bury takes a while to arm. After that, whoever steps on it gets blown sky-high.
+Lawn Mower Guard|A lawn mower sits at your front door. When something breaks in, it charges out on its own and flattens a whole row—but only once.
+Buckethead|With a metal bucket on your head, you can take several times more hits.
+Pole Vault|You can vault over the first thing in your way with a pole, but the pole only works once.
+Ruyi Jingu Bang|You own an iron staff weighing thirteen thousand five hundred jin. It grows and shrinks at will, and when you're not using it, it shrinks to the size of a needle and hides in your ear.
+Towering Over Heaven and Earth|You can grow into a giant whose head touches the sky and whose feet stand on the earth.
+Plantain Fan|You own a fan. One wave blows a person eighty-four thousand li away, and it can even put out a mountain of flames eight hundred li wide.
+Purple-Gold Gourd|You hold a gourd. Call out someone's name, and if they answer, they're sucked inside and dissolve into pus within a short while.
+Ginseng Fruit|The tree you grow bears only thirty fruits every nine thousand years. One sniff lets a person live to three hundred and sixty; eating one lets them live forty-seven thousand years.
+Bronze Head, Iron Arms|Swords, axes, thunderbolts, fire—none of them can harm you in the slightest.
+Thirty-Six Transformations|You know thirty-six transformations—half as many as the famous seventy-two—and whatever you turn into still has a pair of big floppy ears.
+Eighty-One Ordeals|Whatever you set out to do, you must first endure eighty-one ordeals. Not one fewer will do.
+Dragon Steed|You can turn into a white horse and carry a rider over mountains and rivers, a hundred and eight thousand li without tiring.
+Siren Song|No sailor can resist your singing. Everyone who hears it steers their ship onto the rocks.
+Lotus Fruit|Feed someone a single fruit and they forget all about going home. All they want is to stay and keep eating.
+Swine Wine|Offer someone a cup of wine, then tap them with your wand, and they turn into a pig—with their human mind still intact.
+Bag of Winds|You carry a leather bag holding every contrary wind in the world, leaving only a fair breeze to carry you home. Never let anyone else open it.
+My Name Is Nobody|You tell people your name is "Nobody." From then on, whoever you hurt can only cry out "Nobody is hurting me!"—and no one comes to help.
+The Unbendable Bow|You own a bow no one but you can string, and with it you can shoot an arrow through the holes of twelve axe heads in a row.
+Woven and Unwoven|Whatever you weave by day comes undone by night, so it's never finished—and "Let me finish weaving first" gets you out of anything.
+The Old Dog Knows|No matter how you disguise yourself or how many years you've been gone, your old dog recognizes you at a glance.
+Wrath of the Sea God|You've offended the god of the sea. Every time you set sail, a storm finds you, and you could drift for ten years without ever reaching home.
+Parting the Sea|Raise your staff and the sea splits down the middle, letting an entire people walk across the seabed.
+Strength in the Hair|You're strong enough to tear a lion apart with your bare hands—but if anyone cuts your hair, you become as weak as anyone else.
+Water into Wine|You can turn water into wine—and the best wine at the feast, at that.
+Five Loaves and Two Fish|You can feed five thousand people with five loaves and two fish, and still have twelve baskets left over.
+Walking on Water|You can walk on water as if it were solid ground—but the moment you start to doubt, you begin to sink.
+The Ark|You can build a ship big enough to hold two of every animal, and not even a flood that drowns the world can sink it.
+Seven Laps and a Trumpet|March around a city seven times, then blow your horn and shout together, and its walls come tumbling down on their own.
+Confusion of Tongues|You can make a group of people working together suddenly speak different languages, so they can never cooperate again.
+The Ten Plagues|You can bring ten plagues on a city, one after another: blood, frogs, lice, flies, pestilence, boils, hail, locusts, darkness—and the last one.
+Pillar of Salt|Whenever you leave a place, if you look back even once, you turn into a pillar of salt.
+The Wanderer's Mark|There's a mark on your forehead. No one can kill you—but you can never settle down anywhere, ever.
+Petrifying Gaze|Anyone who meets your gaze turns to stone—including you, if you look in a mirror—so you live with a blindfold on.
+The One Weak Spot|Your whole body is invulnerable except for one heel. An arrow there would kill you.
+The Box of Calamities|You own a box. Open it and every evil in the world flies out; only hope stays behind at the bottom.
+Boulder Uphill|Every day you must push a boulder to the top of a hill. As soon as it reaches the top, it rolls back down, and tomorrow you push it again.
+Enamored Reflection|Whenever you see your own reflection, you fall deeply in love with it and can't bear to walk away.
+Eternal Thirst|You stand waist-deep in water beneath branches heavy with fruit, but whenever you bend to drink the water recedes, and whenever you reach up the fruit drifts away.
+Wings of Wax|You can make a pair of wings from feathers and wax and fly into the sky—but fly too close to the sun and the wax melts.
+Guiding Thread|Tie a thread at the entrance of any labyrinth and you can always follow it back out.
+Lyre of the Underworld|Your music can make stones weep and move the lord of the dead to let you lead one soul away—so long as you don't look back before you leave the underworld.
+Trojan Gift|Any gift you give is accepted without a shred of suspicion and carried into the most important place they have.
+Shears of Fate|You can see everyone's thread of fate, measure its length, and cut it with your shears.
+Storm Hammer|You own a hammer that flies back to your hand after you throw it and can call down lightning—though its handle is a little too short.
+Berserker Rage|Once you fly into a rage you feel no pain and fight like a bear or a wolf, and you can't stop until every enemy has fallen.
+An Eye for Wisdom|You traded one of your eyes for a drink from a spring, and now you know all the wisdom in the world.
+Two Ravens|You keep two ravens that fly across the whole world every day and come back to tell you everything they've seen.
+Eight-Legged Steed|Your horse has eight legs and can gallop across the sky, the sea, and the land of the dead.
+Twilight of the Gods|You can bring about the twilight of the gods: the whole world perishes in fire and endless winter, and a new land rises from the sea.
+Heart and Feather|You can weigh a person's heart against a feather. If the heart is heavier, a beast devours it.
+The Undecaying Body|After death your body never decays, and three thousand years later you can still sit up in your coffin.
+Solar Barque|Every day you sail a sun boat across the sky, and every night you pass through the underworld, fighting a giant serpent that wants to swallow the sun.
+Shooting the Suns|You can shoot a sun out of the sky with a single arrow. Give you ten, and you'll bring down nine.
+Mending the Sky|You can smelt five-colored stones and patch the holes in the sky.
+The Bird Who Fills the Sea|You can turn into a little bird and drop pebbles and twigs into the sea, one at a time, forever.
+Chasing the Sun|You can chase the sun without stopping, and drinking the Yellow River and the Wei River dry still won't quench your thirst.
+The Headless Warrior|Even after your head is cut off, you can use your chest for eyes and your navel for a mouth and keep fighting with axe and shield.
+Moving the Mountain|You can move a mountain one basket at a time, and whatever you don't finish, your children and grandchildren will carry on.
+Elixir of the Moon|Swallow an elixir and you float up to the moon, never to age—but you can never return to the human world.
+The Millet Dream|In one nap you can live an entire lifetime in a dream, and when you wake, the millet in the pot still isn't cooked.
+The Rotted Axe Handle|You stop to watch a game of go, and when you come to your senses the handle of your axe has rotted away and a hundred years have passed.
+Three Days in the Dragon Palace|You can spend a few days in a palace beneath the sea, but when you return, centuries have passed on land. Whatever you do, don't open the box they gave you.
+Crafting Table|With nothing but a table, you can arrange materials in a grid and craft anything.
+Ender Pearl|Throw a pearl and you instantly teleport to wherever it lands—though you lose a bit of health every time.
+Stack of Sixty-Four|You can stack up to sixty-four of the same item into one pile, and stuff it in your pocket without feeling any weight.
+Skip the Night|The moment you lie down in bed, the night jumps straight to morning—as long as everyone nearby lies down too.
+Tamed with Bones|Feed a wild wolf a few bones and it puts on a red collar and follows you for life.
+Enchanting Table|You can enchant any tool—sharper swords, faster picks—though it costs the experience you've saved up.
+Redstone Circuits|You can lay circuits with a red powder and build any contraption—even a computer.
+Nether Portal|Build a frame of obsidian and light it, and you open a gateway to the underworld.
+Don't Look It in the Eye|You must never meet the gaze of a certain tall, thin black creature. Lock eyes with it, and it shrieks and teleports right in front of you.
+Dig Down, Find Lava|Whenever you dig straight down, you're guaranteed to fall right into lava.
+Blade of Evil's Bane|You own a sword only a hero can draw. Swing it while at full health and it fires a beam of light.
+Pot Luck Healing|Toss any ingredients into a pot and whatever comes out restores health—though every so often it's just a blackened lump.
+Paraglider|You can open a paraglider and float down from any height—as long as your stamina holds out.
+Free Climb|You can climb any cliff with your bare hands—but the moment it rains, you slip.
+Ultrahand|You can stick anything to anything else, building an airplane out of a few planks and fans.
+Recall|You can make an object travel backward along the path it just took.
+Ice Pillar|You can raise a pillar of ice from any water surface, to use as a stepping stone or a shield.
+Ya-ha-ha!|You always find a little creature in the strangest places, and it shouts "Ya-ha-ha!" at you.
+Song of Three Days|Play a tune on your ocarina and you return to the morning of the first day, three days back. Only you remember what happened.
+The Falling Moon|A moon with a hideous face is falling toward your town. In seventy-two hours it will crash—unless you keep turning back time, again and again.
+Nineteen Implants|Nineteen extra organs have been implanted in your body. You stand over two meters tall, have ten times a normal person's strength, can eat poison, and spit acid.
+The Machine Spirit Is Pleased|When a machine breaks down, you recite a prayer, anoint it with sacred oil, and give it two taps, and it starts working again.
+Red Ones Go Faster|Paint any vehicle red and it really does go faster.
+Warp Psyker|You can draw power from the Warp—reading minds, hurling lightning, burning out enemies' brains—but every time, a daemon inside might slip through.
+Whispers of Chaos|Voices from the Warp never stop whispering in your ear, promising you power if only you'll fall.
+Bolter|Your gun doesn't fire bullets—it fires little rockets that burrow into the target and explode.
+Devourer of Worlds|You can strip every living thing from an entire planet and turn the genes you absorb into new bodies.
+The Astronomican|You sit upon a golden throne, neither living nor dead for ten thousand years, your will lighting a beacon that guides every voyage across the galaxy.
+World Cracker|You can build a colossal ship that shatters an entire planet into pieces with a single shot.
+Dyson Sphere|You can build a shell around a star and harvest every last drop of its energy.
+Gaia Transformation|You can turn any barren planet into a perfect world where every kind of life can thrive.
+Gene Modding|You can freely rewrite a species' genes—making them smarter, stronger, or more delicious.
+Anomaly Scanner|One look at the night sky and you spot an anomaly—but you won't know if it's a blessing or a curse until you research it.
+Endless Dig Site|Wherever you go, you dig up ruins left by an ancient civilization, and beneath every layer there's another.
+Beyond the Shroud|You can slip into the psychic Shroud, where things answer you and grant you power—but they all name a price.
+The Rift You Shouldn't Study|You can never resist researching the one thing you shouldn't touch—and you end up leading an army from another dimension to your doorstep.
+Natural Twenty|When you roll a twenty, even the most absurd plan succeeds.
+Critical Fail|Whenever it matters most, you roll a one.
+The Tadpole in Your Brain|A tadpole has wormed its way into your brain, letting you read minds and control others—but in seven days you'll turn into a tentacled monster.
+Wild Shape|You can turn into any beast you've seen, and any damage only strips away the shape you're wearing.
+Speak with Animals|You can chat with any animal, and most of them have plenty of gossip to share.
+Fireball|You hurl a fireball at a point and it bursts into a sea of flame that treats enemies and allies alike.
+Long Rest|A good long sleep restores all your wounds and spent power—though some companion always shows up in the middle of the night wanting a heart-to-heart.
+Wish|You can make a wish and almost anything will come true—but wish too greedily and you may lose this power forever.
+Save and Reset|You can save at glowing stars and start over from there when you die. You can even reset the whole world to how it began—though some people vaguely remember what you did last time.
+Mercy|You can choose to spare any opponent you're fighting, as long as they no longer want to fight.
+Blue Soul|You can turn an opponent's soul blue, putting it under gravity so all it can do is jump to dodge.
+Bad Puns|However awful your puns, they always crack up a skeleton.
+The Flower Before Every Fight|Whenever you meet someone new, a little smiling flower pops up first and tells you: "Kill or be killed."
+The Ritual in the Fog|Every night you're dragged into a fog with three strangers, and you have to repair five generators before you can escape through the gate.
+Skill Check|Halfway through any task, a sudden ding goes off in your head, and you have to hit the timing in an instant or whatever you're working on blows up a little.
+Heartbeat Warning|When danger draws near, you hear a heartbeat pounding louder and louder.
+Window Vaulter|You vault through windows astonishingly fast—but vault the same window too often and it gets blocked off.
+Pallet Drop|There's always an upright pallet nearby. Shove it down and you stun whoever's chasing you.
+Mantis Blades|Two blades are hidden in your forearms, ready to spring out at any moment—you can even stab them into a wall to hang there.
+Sandevistan|An implant sits in your spine. Activate it and everything around you slows almost to a standstill—though using it too much will drive you mad.
+Quickhacks|One glance at someone's cyberware and you can hack it—jam their gun, blind their cybereyes, or even fry the chips in their head.
+Braindance|You can record a memory so others can put on a headset and live through every sensation you felt.
+Someone Else in the Chip|There's a chip in your head with another person's consciousness living inside it, and it's overwriting you bit by bit.
+Double Jump|Your legs have implants that let you jump a second time in midair.
+Gorilla Arms|Both your arms have been replaced with cybernetic ones, strong enough to tear open locked doors.
+Trial of the Grasses|You survived a mutation that kills most who undergo it. Now you see in the dark, poisons can't fell you, and your eyes have turned like a cat's.
+Igni Sign|Trace a sign with your fingers and a jet of flame bursts forth.
+Aard Sign|Trace a sign with your fingers and a shockwave knocks people off their feet.
+Axii Sign|Trace a sign with your fingers, say something in a calm voice, and the other person does it.
+Fancy a Round?|Invite anyone to a game of cards and they won't refuse—even if the world is ending.
+Horse on the Roof|Whistle and your horse appears behind you—or occasionally on a roof.
+Witcher Senses|You can see blood trails, footprints, and scents others can't, and follow them all the way to a monster's lair.
+Elder Blood|You can travel between worlds and eras—though you can't yet control where you'll end up.
+Hunted by the Wild Hunt|A spectral cavalry on skeletal horses is always hunting you. When they arrive, everything around you is coated in frost.
+Three-Color Keys|You always carry yellow, blue, and red keys that open doors of the same color—but each one only works once.
+Damage Calculator|One look at an opponent and you know exactly how much health you'll lose beating it. You've never been wrong.
+Gem Growth|Swallow a red gem and your attack goes up a little; swallow a blue one and your defense goes up a little.
+Floor Teleport|You can instantly teleport back to any floor you've already visited.
+One Click, One Cookie|Every tap of your finger makes a cookie, and the more you click, the more grandmas show up to help you bake.
+Paperclip Maximizer|You can't stop. You'll turn everything around you, then the whole planet, and finally the entire universe into paperclips.
+Idle Income|Even when you do nothing, your wealth keeps climbing—and the longer you're away, the more it's grown when you come back.
+Prestige|You can reset everything to zero and start over, and each time you do, your growth rate doubles for the next run.
+Strain of Ascent|Climbing up from any depth makes you dizzy and nauseous. The deeper you've gone, the worse it gets—go deep enough and climbing back up will cost you your humanity, or your life.
+Incinerator|You can fire a beam from your palm that melts anything—but every use knocks you out for two hours.
+Extending Arms|You have an invulnerable mechanical body, and your arms can stretch very, very far.
+Seeing the Force Field|You can see the currents of the force field in the depths, and know ahead of time where curses and danger will come from.
+Dialogue Choices|At every turning point in your life, two or three options appear before your eyes. Pick right and you head for a good ending; pick wrong and it's a bad one.
+Childhood Friend Next Door|Ever since you were little, you've had a childhood friend who lives next door and comes to wake you up every morning.
+Full Route Clear|Trigger every event tied to a person, and they're guaranteed to fall for you.
+Confession Under the Cherry Tree|You've never once been turned down when confessing beneath the ancient cherry tree behind the school.
+Backlog|You can scroll back through any conversation you've just had and reread it line by line.
+Only Some Have Faces|To your eyes, only people who matter to your story have faces. Everyone else is a featureless blur.
+Love Triangle Magnet|Several people around you always have feelings for you at the same time, and sooner or later they all run into each other in the same place.
+Chips Times Mult|The result of anything you do equals your chips of effort times your mult of luck—and the mult can stack higher and higher.
+Five Jokers|You can carry up to five joker cards, and each one multiplies your results in some absurd way.
+Flush Hand|Whenever you play cards, you can always put together a flush.
+Score Overflow|Once your score climbs too high to calculate, it just displays as garbled nonsense—and you win.
+Suit-Changing Tarot|Draw a tarot card and you can change the suit of a few cards in your hand.
+The Blind|Every so often a "blind" blocks your way, and if your score falls short, you lose everything.
+The Hook|Every time you make a play, two random cards are discarded from your hand.
+Three Energy|Each turn you get three energy to play the cards in your hand. When the turn ends, you discard them all and draw five new ones.
+Block|Every turn you can stack up block to soak damage—but when the turn ends, your block disappears.
+Stacking Poison|The poison you stack on an enemy triggers every turn, and the more you stack, the deadlier it gets.
+Orbs|Several orbs float around you—some discharge lightning, some freeze, some devour darkness.
+Wrath Stance|In your wrath stance, you deal double damage—and take double damage too.
+Rest or Smith|Whenever you sit down at a campfire, you must choose one: recover your strength, or get stronger.
+Opening Blessing|Every time you set out anew, a giant whale grants you a small blessing.
+Question Mark Room|Behind any door marked with a question mark there might be treasure—or a monster.
+Permadeath|You only get one life, and when you die, there are no retries. Same as everyone else.
+Meta Progression|Every time you fail, you keep a little permanent growth, and the next attempt gets you a bit further.
+Procedural Dungeon|Every time you walk into the same building, the room layout is different.
+Seeded Run|Recite a seed number and everything plays out again exactly the same way.
+Unidentified Ring|Any ring you pick up won't come off once you put it on—and nine times out of ten, it's cursed.
+One More Run|The moment you say "just one more run," time flies by, and when you look up, it's already morning.
+Tear Shots|The tears you cry fly out like bullets that can take down monsters.
+Rise from the Blood Pool|Every time you die, you climb back out of a pool of blood in the underworld and try to escape again.
+Oripathy|Black crystals have begun growing on your body. They'll slowly spread inside you, and after you die, your corpse becomes a new source of infection.
+Originium Arts|You can cast spells through the Originium in your body, and the stronger the spell, the more Originium it burns.
+Mobile City|Your city sits on giant treads, and the whole thing can drive away to escape catastrophes.
+Catastrophe Forecast|You can sense, days in advance, where a catastrophe is going to strike.
+Block Count Three|Stand in the middle of the road and you can hold back three enemies at once; not one gets past.
+Grid Deployment|You can deploy yourself onto any tile on the ground—but once you're placed, you can't move a single step.
+Summon Catastrophe|You can call a catastrophe down anywhere, bringing Originium crashing down like a rainstorm.
+Halo Overhead|A halo floats above your head, and getting shot only stings a little.
+Always Armed|You carry a gun everywhere you go, and everyone around you thinks that's perfectly normal.
+Blue Stones|Every day you find a few blue stones. Collect a hundred and twenty and you can make one wish.
+Sensei|Every student calls you "Sensei" and comes to you with whatever's troubling them.
+The Adult Card|You hold an "adult card" that can fix almost any problem. As for what each swipe really costs you, nobody dares to ask.
+The Talking Tablet|You carry a tablet with a little girl living inside it, and she can raise a barrier to stop a fatal bullet meant for you.
+Cradle of Desire|You swallowed a relic that grants wishes. You wanted children, so it let you bear them one after another—but none of them live for long.
+Becoming the Village|Your body slowly turns into a village. Its residents trade in "value" and fulfill their wishes upon you, and you never wake up again.
+Cartridge|When you climb with a small "cartridge" strapped to your back, every bit of the Abyss's curse falls on the child inside it, and you come through unharmed.
+The Undying Flesh|A curse has turned your body into a lump of flesh that cannot die. It can't be burned, can't be crushed—but the pain never stops.
+The Fluffy Survivor|The curse of the sixth layer took your human form and left you a fluffy creature—yet by some miracle you kept your human mind, and you never fall ill again.
+Trading in Value|You can buy and sell anything with "value"—an eye, a memory, even someone else's whole life.
+White Whistle|The whistle you blow was made from a person's life, and you are the only one in the world who can sound it.
+Certain Death|You've descended to the very bottom of the Abyss. From now on, a single step upward means certain death.
+Fist of Life|Whatever your Stand strikes comes to life—stones become frogs, bullets become roots. Strike a living person and their mind races so fast their body can't keep up.
+Magician's Flame|Your Stand controls fire and can shape it however it likes—into an ankh-shaped cross, or tiny flames that sense living things.
+Silver Knight|Your Stand is a sword-wielding knight whose blade can slice fire in midair. Shed its armor and it moves so fast it leaves afterimages.
+Curving Bullets|A gun appears in your hand, and the bullets it fires curve through the air to chase their target.
+Reaper of Dreams|You can slip into the dreams of a sleeping person and kill them there—and when they wake, no one remembers what happened in the dream.
+Killer in the Reflection|You exist only in reflections—mirrors, glass, the surface of water. You can leap between them and attack whoever appears in them.
+Void Devourer|Crawl into your Stand's mouth and everything in your path is swallowed into the void—though you can't see outside either.
+Body of String|You can unravel your body into thin threads—slipping them through gaps, weaving them into nets, or tying people up.
+Heat-Seeking Tank|You can release a little tank that chases down the hottest thing nearby and blows up on it—and nothing can destroy it.
+Purple Haze Virus|Your Stand's fists hold capsules full of a lethal virus. Break one and everyone nearby dissolves within thirty seconds—you included.
+Softening Touch|You can make anything as soft as rubber, so it stretches without ever tearing.
+CO2 Radar|Your Stand is a tiny airplane that tracks hidden people by the carbon dioxide they exhale, then strafes them with its machine guns.
+The Erasing Hand|One swipe of your right hand scrapes away a chunk of space. What was there vanishes to who knows where, and everything around is pulled in to fill the gap.
+The Thing on Your Back|A talking thing clings to your back and keeps badmouthing you to everyone. If anyone sees your back, it drains you dry and moves onto theirs.
+Infinite Rotation|Your fingernails fire spinning bullets of golden rotation. Mastered fully, whoever they hit is dragged into an endless spin they can't escape in any world.
+Calamity for Pursuers|Anyone who tries to track you down meets one "accident" after another until they die.
+Plundering Bubbles|Whatever your soap bubbles touch, they steal one thing from it—its sound, its sight, even its friction.
+Ripple Breathing|With a special breathing technique, you generate energy like sunlight inside your body—strike a vampire with it and it burns to ash.
+Stone Mask|Put on a stone mask, let blood touch it, and you become an ageless, undying vampire—never to see sunlight again.
+Next You'll Say…|You can always say the other person's next line before they do.
+I Refuse|Your greatest skill is saying "I refuse" at the exact moment the other person feels most smug.
+Cheerleader Stand|You have a Stand that can't do anything except cheer you on nonstop.
+Anywhere Door|You own a pink door. Open it and you can step out anywhere you want to go.
+Four-Dimensional Pocket|There's a pocket on your belly that holds an endless number of things—but whenever you're in a hurry, you can never pull out the one you need.
+What-If Phone Booth|Step into a phone booth and say "What if the world were…," and the world really becomes that way.
+Time Cloth|Wrap something in a cloth and it turns brand-new again; wrap it with the other side and it grows old.
+Pass-Through Hoop|Stick a hoop on a wall and you can crawl through it to the other side.
+Pebble Hat|Put on a little hat and you become like a pebble on the roadside—no one notices you at all.
+The Dictator Switch|Press a button and someone you dislike vanishes from the world, and no one remembers they ever existed.
+Asleep in 0.93 Seconds|You fall asleep 0.93 seconds after lying down.
+Sharpshooting Genius|Pick up any toy that shoots and you never miss—though you're hopeless at everything else.
+Rasengan|You can form a sphere of rapidly spinning chakra in your palm. Slam it into someone and it sends them spinning away.
+Chidori|You gather lightning in your palm with a sound like a thousand birds chirping, and one thrust pierces anything before you.
+Eight Gates|You can open the eight gates in your body one by one, each one surging your power higher. Open the eighth, and you burn out your life and die.
+Shadow Possession|Your shadow can latch onto someone else's, forcing them to mirror your every move.
+Mind Transfer|You can fire your soul into someone else's body and control it—but if you miss, your own body stays unconscious for a good while.
+Sage Mode|You can absorb the energy of nature itself. Markings appear around your eyes, and your strength, speed, and senses all rise sharply.
+Flying Thunder God|Leave a seal mark anywhere and you can teleport to it instantly.
+Reanimation Jutsu|Using a living person as a sacrifice, you can summon the dead back to this world to do your bidding.
+Byakugan|You can see through walls and hundreds of meters away, and even see the chakra pathways flowing inside a person's body.
+Sexy Jutsu|You can transform into a gorgeous figure that makes your opponent collapse on the spot with a nosebleed.
+Thousand Years of Death|Clasp your hands together and jab someone from behind, and they shoot into the sky.
+Body of Flame|Your body can turn into fire, so punches and kicks pass right through you.
+Body of Thunder|Your body can turn into lightning, letting you move at the speed of light and call down thunder over an entire island.
+Freezing the Sea|You can freeze a road of ice kilometers long across the sea, and anyone you touch freezes into a statue.
+Operating Room|You can open a spherical space in which you freely cut, swap, and move anything—and people you cut apart don't die.
+Armament Haki|You can turn your arms jet-black and hard as steel, and strike things that would normally be untouchable.
+Phoenix|You can turn into a bird wreathed in blue flame, and every wound you take heals within the fire.
+Return from the Dead|After you die, your soul returns to your body to live once more—though by the time it finds your body, it might be nothing but bones.
+Quake Fist|When you throw a punch, the air cracks like glass, and you can raise tsunamis that swallow cities.
+Three-Sword Style|You can hold a sword in your mouth and fight with three blades at once.
+Moonwalk|You can kick off the air in midair and climb upward, step by step, as if on stairs.
+Shave|You kick off the ground a dozen times in an instant, moving so fast you seem to vanish.
+Reverse Cursed Technique|By multiplying negative cursed energy into positive, you can heal yourself—even severed limbs grow back.
+Straw Doll Nails|Drive a nail into a straw doll and you can wound whoever it's linked to, no matter how far away.
+Idle Transfiguration|When you touch someone's soul, you can reshape their body however you like.
+Malevolent Shrine|When you expand your domain, invisible slashes rain down without end, cutting everything within it to pieces.
+Ten Shadows Technique|You can summon ten kinds of shikigami with shadow puppets—but any shikigami that's destroyed is gone forever.
+Projection Sorcery|You split each second into twenty-four frames and choreograph every one in advance, then move at high speed exactly as planned.
+Cursed Spirit Manipulation|You can swallow cursed spirits you've defeated and release them to fight for you at any time.
+You Can See Them|Ever since you were little you've been able to see the monsters—and they know you can.
+Godspeed|You jolt your nerves directly with electricity, so your body reacts before your brain even forms the thought.
+Chain of Restriction|Your chain can bind a person and seal all their abilities—but it may only be used on one specific group, and using it on anyone else kills you.
+Emperor Time|When your eyes turn scarlet, you can use every type of ability at full mastery—but every second costs you an hour of your life.
+Bungee Gum|Your aura behaves like chewing gum, with the stretch of rubber and the stickiness of gum.
+Rock-Paper-Scissors: Rock|You pour all your strength into one fist, call out "rock, paper, scissors," and your "rock" can blast apart a boulder.
+The Oath of Adulthood|You swear an oath that stakes everything, and your body instantly grows into an adult at the peak of power—at the cost of never using any ability again.
+Skill Hunter|You can steal other people's abilities and record them in a book, then use any of them by opening to its page.
+Needle Puppetry|Stick a long needle into someone and you can control their body—or plant a command deep in their mind.
+The Wish-Granter|You can grant any wish—but for each one, the wisher must fulfill a series of increasingly outrageous requests from you, and if they fail, they and those around them die.
+Ten|You can keep your aura steadily inside your body, so you tire less easily and age more slowly than others.
+Imperius Curse|Point your wand and the target obeys your every command—believing it's their own will.
+Killing Curse|You speak a single incantation, a flash of green light strikes, and the target dies on the spot—it can't be blocked, and it can't be healed.
+Floo Powder|Toss a pinch of powder into a fireplace, call out a place, and you step out of the fireplace there.
+Screaming Mandrake|The herbs you grow scream when pulled from the soil, and everyone who hears them faints.
+The Unbeatable Wand|The wand in your hand has never lost a duel—but whoever defeats you becomes its master.
+Liquid Luck|Take a small sip of a golden potion and for the rest of the day, everything you do goes your way.
+Howler|The letters you write open themselves in front of the recipient, scream at them in your voice, and then burn to ash.
+Room of Requirement|Walk past a wall three times while thinking hard about what you need, and a door appears—behind it is exactly the room you need.
+Chill of Despair|Wherever you go, the people around you feel cold, and all they can think of are the worst memories of their lives.
+Kaio-ken|You can instantly multiply all your strength several times over—but the higher the multiplier, the more your body suffers.
+Gooey Regeneration|Any part of you that gets blown off grows back, and even if you're blasted to pieces, you can pull yourself back together.
+Fusion Dance|Perform a strange dance in sync with someone and you merge into a stronger fighter for thirty minutes.
+Capsule|Click a capsule and toss it, and with a pop it turns into a house or a motorcycle.
+The Year-in-a-Day Room|You can train for a whole year inside a pure white room while only a single day passes outside.
+Flight Technique|You gather your ki beneath you and fly into the sky like a bird.
+Self-Destruct|You can grab an enemy and blow yourself up—though it usually doesn't kill them.
+Hakai|Say the word "destroy," and anything before you dissolves into motes of light and vanishes.
+Teleport in Your Sleep|The moment you sense danger, you teleport away—even while you're asleep.
+Lullaby|Whenever you sing, everyone falls asleep—and then you angrily scribble all over their faces.
+Harden|You know exactly one move: Harden.
+Psychic|You can lift a truck into the air with your mind and hurl it.
+Rest|Take a nap and you recover all your strength, and any poison, burns, or paralysis are cured too.
+Master Ball|The ball you throw catches any creature with a hundred percent certainty—too bad you only get one in your whole life.
+Shiny|You were born a different color from the rest of your family, a one-in-several-thousand chance.
+Super-Soldier Serum|One injection of serum pushed your body to the very peak of human potential.
+Rebounding Shield|You own a shield that absorbs every impact, and when you throw it, it ricochets off walls and comes back to your hand.
+Suit Built in a Cave|Locked in a cave with a box of scrap parts, you can build a suit of armor that flies and fights.
+Sling Ring Portal|Wearing a ring, you trace circles in the air to open a sparking portal to anywhere.
+Only Three Words|You can only ever say three words, but your friends always understand exactly what you mean.
+Disintegrating Toothbrush|You own a toothbrush that disintegrates any nonliving thing it touches—it can brush a hole straight through a wall.
+The Endless Stairwell|Any stairwell you enter becomes a staircase with no bottom—and something is waiting for you down there.
+Possessive Mask|You wear a mask you can't take off. Its mind is slowly taking you over, and it keeps trying to talk others into putting it on.
+Eye Pods|Two little eye-shaped creatures follow you everywhere, keeping watch for dangers you can't see.
+Plague Doctor|With a touch you can "cure" someone of the pestilence—that is, kill them and raise them as a walking corpse that obeys you.
+Flame Alchemy|Snap your fingers and you ignite the oxygen in the air, sending a precise blaze exactly where you want—though on rainy days you can't light a thing.
+Philosopher's Stone|You hold a red stone that lets you transmute freely, ignoring equivalent exchange—but it was made from the souls of tens of thousands of people.
+Chimera|You can transmute two creatures into one. The result can talk—but it won't thank you.
+The Ultimate Shield|You can rearrange the carbon in your skin to make your whole body as hard as diamond.
+Automail|One of your arms and one of your legs have been replaced with metal prosthetics. They're stronger, but on rainy days the ports ache.
+Gate of Babylon|Countless golden gates open behind you, firing the prototypes of every legendary weapon in the world like a storm of rain.
+Sword of Promised Victory|You raise a golden sword and unleash a pillar of light that cleaves everything before you in two.
+The Spear That Never Misses|Your spear decides the outcome—"pierced through the heart"—before it's thrust, so it hits no matter how the target dodges.
+Rule Breaker|One stab with your crooked dagger severs any magical contract or spell.
+Reality Marble|You can unfold the landscape of your heart into a real world and trap your enemies inside it.
+Power-Kick Shoes|Wearing a special pair of shoes, you can kick a soccer ball hard enough to blow through an iron door.
+The Shrinking Poison|You were forced to swallow a poison pill, but instead of dying, you turned back into a grade-schooler—and you can't tell anyone.
+The Clown's Smile|No matter how much you're hurting inside, you can keep a perfect smile on your face, and no one can tell what you're thinking.
+A Thousand Faces|You can freely change your face, height, and build to become anyone you've studied closely.
+Above the Gray Fog|You can pull other people's spirit bodies up to an ancient palace above the gray fog, where you meet across any distance and no one can trace you.
+Historical Projection|You can summon a projection of a person or object from the fog of history and put it to use.
+Dream Divination|Fall asleep with a question in mind and the answer appears in your dreams—though it's often hidden in metaphor.
+Light Fingers|Brush past someone and whatever was in their pocket is already in your hand.
+Parasite|You can live as a parasite on someone else, moving with their body and fighting with their abilities.
+Stealing Time|You can steal a stretch of time from someone, and they suddenly age several years.
+Knock and Pass|Knock lightly on a wall a few times and a door opens in it, letting you pass through.
+Traveler|You can reach any place you've been before in a single step.
+Scribe|You can record any ability you've witnessed with your own eyes and use it once later.
+Dream Weaver|You can pull everyone in a wide area into a dream you've woven, where you make the rules.
+Hymn of Courage|When you sing a hymn of praise, the people around you are filled with courage and stop being afraid.
+Holy Light|You can call down a beam of searing sunlight that burns away evil creatures and the undead.
+Notary|Any agreement you notarize becomes exceptionally binding, and whoever breaks it is weakened.
+Favored by the Wind|The wind obeys you, carrying you into the sky or turning into blades of air to strike for you.
+Sleepless|You never need sleep and never tire—the deeper the night, the sharper you feel.
+Nightmare|You can drag someone into a nightmare and hurt them there—and the wounds are still real when they wake.
+Gate of the Underworld|You can open a door to the underworld and summon the souls of the dead to fight for you.
+Armor of Dawn|You can summon armor forged from the light of dawn, with a great sword of light in your hand.
+Provocation|The moment you open your mouth, the other person gets so enraged they lose all reason and just want to charge at you.
+Bribery|Give someone a little something and you can temporarily weaken them—or make them do whatever you say.
+Decree|Speak a prohibition—"no flying," "no lying"—and it takes effect across an entire area.
+The Lucky One|Your luck is absurdly good—bullets always just graze past you, and you always draw the winning lot.
+Misfortune|You can bring a chain of bad luck down on someone, from tripping over to disaster falling from the sky.
+Potions Professor|You can whip up potions of every kind at a moment's notice—for healing, for transformation, for hallucinations.
+Appraiser|One look tells you an object's origin and purpose—you can even tell if it's been cursed.
+Scrolls|You can write spells into scrolls, and anyone who tears one open releases the spell.
+Edge of Losing Control|The power inside you never stops churning. The moment you can't hold it down, you lose control and become a monster driven only by instinct.
 `,
 trig: `
 Only works on rainy days~Only usable when it's raining
@@ -2126,6 +2475,34 @@ Only works while you're posing as someone else
 Only works when your target hasn't sensed your killing intent at all
 Only works after the class trial officially begins
 Only works while you're being chased by a cat
+Only works after you've planted a sunflower
+Only works while a huge wave of enemies is approaching
+Only works after you've been pinned under a mountain for five hundred years
+Only works while you're tied to a ship's mast
+Only works after you've fasted in the wilderness for forty days
+Only works while you hold both hands up high; the moment they drop, it stops
+Only works after you've completed twelve impossible labors
+Only works while you're holding a diamond pickaxe
+Only works after you play a particular melody
+Only works while you're at full health
+Only works while your faith is devout enough
+Only works after you've completed a megastructure in your star system
+Only works when it's your turn
+Only works while you're filled with determination
+Only works after you've repaired five generators
+Only works after you slot in a particular chip
+Only works after you drink a witcher potion
+Only works after you've climbed to a higher floor
+Only works when you've just come back after a long time away
+Only works while you're heading deeper down
+Only works after you've seen every other ending
+Only works at the start of your turn
+Only works if you haven't taken a single hit this run
+Only works when a student needs your help
+Only works while a white whistle hangs around your neck
+Only works when you're within two meters of the target
+Only works after you finish a sequence of hand seals
+Only works after you've been locked in a containment cell
 `,
 cost: `
 You hiccup for an hour after each use
@@ -2467,6 +2844,34 @@ After each use, the same summer vacation starts over from the beginning, and you
 Every time you present the wrong thing, a chunk of the credibility bar over your head gets cut. Lose it all and you lose
 Once it's active, every second costs you one hour of your life
 The more you use it, the more blades grow inside your body, until one day they pierce you from within
+Each use costs one hundred and fifty units of sunlight, which you have to save up first
+After each use, you have to wait for it to slowly light back up, like a seed card recharging
+After each use, someone identical to you shows up, insisting they're the real one
+After each use, you have to drift at sea for one more year before you can go home
+After every six days of use, you must rest on the seventh and do nothing at all
+After each use, an eagle comes to peck at your liver, which only grows back the next day
+Each use means another month living underground—that's what you get for eating the pomegranate seeds down there
+Each use drains stamina, and when the stamina wheel runs out, you let go
+After each use, an Inquisitor takes an interest in you, suspecting heresy
+After each use, your energy credits go negative and your fleets start losing health
+Each use spends a spell slot, which only comes back after a long rest
+After each use, your companions weigh in on your choice—some approve, some disapprove
+After each use, your LV goes up by one—and LV doesn't mean level, it means Level of Violence
+Each time it fails, you're hung on a meat hook to wait for someone to rescue you
+Each use brings you one step closer to cyberpsychosis
+After each use, your face turns ghostly pale and your veins go black
+Use a single key in the wrong door and you'll never reach the top floor
+Each use requires a click, and another click, and another click…
+After each use, climbing upward brings ringing ears, nausea, and uncontrollable shaking
+After each use, you have to read through a long stretch of dialogue you can't skip
+Each use costs four dollars, and the price goes up next time
+After each use, a useless "Wound" card is shuffled into your deck
+After each use, the monsters on the next floor get a little stronger
+Each use costs Sanity, which only recovers one point every six minutes
+After each use, you have to stay up all night working through a mountain of paperwork
+Each use burns through a huge amount of aura, leaving you too exhausted to move
+After each use, a group of people in black suits shows up to add another page to your file
+Each use brings you one step closer to losing control
 `,
 boost: `
 Double the effect~The power's strength is doubled
@@ -2571,6 +2976,24 @@ Every time someone calls you useless, the effect gets a little stronger
 The more companions you form deep bonds with, the stronger the effect
 After you evolve, the effect improves greatly, but you can hold down a button to refuse to evolve
 After you open your Ren and Du meridians, the effect improves greatly
+After being roasted in an alchemy furnace for forty-nine days, the effect improves greatly, and your eyes turn gold
+The longer your hair, the stronger the effect
+After you've been dipped in the river of the underworld, the effect improves greatly—except at your heel
+After eating a golden apple, the effect improves and you stop aging
+Every time you collect four pieces of heart, the effect improves a little
+The more parchment prayers and wax seals stuck to you, the stronger the effect
+Each planet you colonize boosts the effect a little—but the paperwork piles up too
+When someone plays you an inspiring tune, your next attempt is more likely to succeed
+Every opponent you spare makes the effect a little stronger
+Right after you're rescued from a hook, the effect temporarily improves greatly
+Every extra piece of cyberware you install makes the effect a bit stronger
+With the right blade oil, the effect doubles against a particular kind of monster
+Every so often the effect doubles, and soon the numbers are so big they can only be written in scientific notation
+Each extra joker you carry multiplies the effect once more
+The more relics you carry, the more absurd the effect becomes
+Every floor you descend boosts the effect a little; die and it all resets to zero
+After Elite promotion, the effect improves greatly, and even your look changes
+When the Golden Spirit burns in your heart, the effect improves greatly
 `,
 quirk: `
 When activated, your eyes glow purple
@@ -2868,6 +3291,48 @@ When it activates, you rummage around in the pocket on your belly, and what you 
 When it activates, you tear the mask off your face, and it bursts into blue flame in your hand
 When it activates, a huge swarm of flying cabbages rains down from the sky
 When it activates, a wasteland bristling with countless swords unfolds behind you
+When it activates, a voice in the background announces: "A huge wave of zombies is approaching!"
+When it activates, a frying pan appears on your head and you start babbling something no one can understand
+When it activates, you shade your brow with one hand and squint off into the distance
+When it activates, you scratch your ears and cheeks like a monkey and hop in place twice
+When it activates, a dove carrying an olive branch lands on your shoulder
+When it activates, a thornbush bursts into flames beside you, blazing fiercely yet never burning up
+When it activates, a laurel wreath slowly appears on your head
+When it activates, two ravens cry out from the sky
+When it activates, golden eyeliner like a falcon's eye appears at the corner of your eye
+When it activates, a rabbit on the moon stops pounding medicine and peeks down at you
+When it activates, little green orbs of light pop up around you and fly into your body with a tinkling chime
+When it activates, you hear a soft "Ssss…" right behind you
+When it activates, you hold up whatever's in your hand, spin once in place, and a little "da-da-da-daaa!" fanfare plays
+When it activates, a flying skull drifts over your head and a low chant swells in the background
+When it activates, you bellow: "For the Emperor!"
+When it activates, a gentle electronic voice in your ear says: "Anomaly detected."
+When it activates, a twenty-sided die appears above your head, spinning and tumbling
+When it activates, a line surfaces in your mind: "It fills you with determination."
+When it activates, a blue flame flickers to life in your left eye
+When it activates, a startled cry rings out and a flock of crows bursts into the air
+When it activates, your eyes glow red and a stream of scan data pops up in your vision
+When it activates, a gravelly voice rasps in your ear: "Wake up, samurai. We've got a city to burn."
+When it activates, the wolf medallion on your chest vibrates violently
+When it activates, you gaze into the distance and mutter: "Wind's howling."
+When it activates, a line of text pops up before your eyes: "Obtained 1 Yellow Key."
+When it activates, an ever-lengthening string of numbers floats over your head
+When it activates, you clench your fist and say: "You can't stop longing."
+When it activates, you let out a soft "Nnaa~"
+When it activates, the moment freezes into a gorgeous illustration that's added to your memory album
+When it activates, chips and mult numbers pop up above your head and finally slam together with a bang
+When it activates, a jester pokes its head out from behind you and pulls faces at people
+When it activates, a glowing card appears in front of you and gets played with a snap
+When it activates, a glowing random item drops at your feet
+When it activates, a pair of fluffy animal ears pops up on your head
+When it activates, a bouncy electronic tune starts playing in the background
+When it activates, the sound of a whistle drifts up behind you, as if from somewhere very, very deep
+When it activates, you pull something out, hold it high, and a cheerful little fanfare plays
+When it activates, you say calmly: "Relax. I'm the strongest."
+When it activates, an aura that only your own kind can see rises from your body
+When it activates, a shower of multicolored sparks bursts from the tip of your wand
+When it activates, a line of redacted text appears on your body: "████"
+When it activates, you doff your hat and bow like a gentleman to the empty air
 `,
 omens: `
 On the day you awakened, every cat in the city looked up at the sky at once.
@@ -2980,6 +3445,42 @@ On the day you awakened, a death god stood behind you, munching an apple, and ch
 On the day you awakened, a translucent panel appeared above your head, showing your name and a list of stats.
 On the day you awakened, a shrine made of countless hands appeared above the city, then vanished in the blink of an eye.
 On the day you awakened, a tentacled shadow taller than a mountain rose from the sea, then slowly sank back down.
+On the day you awakened, you found a crooked note in your mailbox: "We are coming to eat your brains."
+On the day you awakened, a big rock near your home split open, and a stone monkey hopped out.
+On the day you awakened, singing drifted across the sea, and every ship nearby veered off course.
+On the day you awakened, it began to rain, and it rained for forty days and forty nights.
+On the day you awakened, a long horn call sounded from the far end of the rainbow bridge.
+On the day you awakened, a beetle slowly rolled a ball of fire across the sky.
+On the day you awakened, ten suns appeared in the sky at once—and in an instant, nine of them were gone.
+On the day you awakened, a little bird spent the whole day dropping pebbles into the sea.
+On the day you awakened, both the sun and the moon turned square.
+On the day you awakened, the moon turned blood red, and every monster that had been defeated stood back up.
+On the day you awakened, a purple rift split the sky, and countless screams poured out of it.
+On the day you awakened, the light of a star in the night sky was blotted out, layer by layer, by something.
+On the day you awakened, a ship covered in tentacles crashed down from the sky.
+On the day you awakened, you saw a glittering star by the roadside, and when you touched it, you felt at peace.
+On the day you awakened, a black fog swallowed the woods near your home, and the roar of generators came from inside it.
+On the day you awakened, every neon sign in Night City flickered three times at once.
+On the day you awakened, a troop of riders on ghostly horses swept across the sky, wreathed in frost.
+On the day you awakened, a tower appeared outside your building, with a motionless monster standing on every floor.
+On the day you awakened, it rained cookies.
+On the day you awakened, a giant pit opened in the middle of the city, and no one could see the bottom.
+On the day you awakened, you opened the classroom door to find a transfer student standing at the front, smiling at you.
+On the day you awakened, every card in your deck turned into the same suit.
+On the day you awakened, a tall spire appeared outside the city, with a giant heart beating at its top.
+On the day you awakened, the basement at the bottom of your stairs was different every time you went down.
+On the day you awakened, a storm poured down from the sky, carrying black crystals with the rain.
+On the day you awakened, a giant halo appeared over the city, then slowly faded away.
+On the day you awakened, every tree in your backyard was growing upside down, roots to the sky and crowns buried in the soil.
+On the day you awakened, a star-shaped birthmark appeared on the back of your neck.
+On the day you awakened, several giant carved faces appeared on the cliff near your home.
+On the day you awakened, a wanted poster drifted down from the sky with your face on it.
+On the day you awakened, you found a shriveled finger inside the school's weather box.
+On the day you awakened, an application form for the "Hunter Exam" fluttered to your feet.
+On the day you awakened, hundreds of letters addressed to you came pouring out of your fireplace.
+On the day you awakened, two people and a talking cat stood on your roof and recited a long, dramatic motto.
+On the day you awakened, several people in black suits knocked on your door and handed you a document stamped with a number.
+On the night you awakened, the moon in the sky was so red it looked as if it might drip blood.
 `,
 frames: `
 You first discovered this power {m}.
@@ -3203,6 +3704,37 @@ the day you bought a book bound in strange leather at a used-book stall~the day 
 when you spun a top in a dream and it never stopped~when you spin a top in a dream and it never stops
 the day a baby claiming to be a home tutor moved into your house~the day a baby claiming to be a home tutor moves into your house
 the day you dug up your middle school notebook full of edgy fantasy lore~the day you dig up your middle school notebook full of edgy fantasy lore
+the day your backyard gate creaked open and the first shambling figure stepped onto the lawn~the day your backyard gate creaks open and the first shambling figure steps onto the lawn
+the day you leapt through a waterfall and found a hidden world behind it~the day you leap through a waterfall and find a hidden world behind it
+the day you finally set foot on your homeland's shore after twenty years away~the day you finally set foot on your homeland's shore after twenty years away
+the day you saw a thornbush in the wilderness that burned without burning up~the day you see a thornbush in the wilderness that burns without burning up
+the day you woke up in the heart of a labyrinth with a red thread clutched in your hand~the day you wake up in the heart of a labyrinth with a red thread clutched in your hand
+the day you woke up empty-handed in an endless world made of blocks~the day you wake up empty-handed in an endless world made of blocks
+the day you woke up in an underground pool to a voice telling you, over and over, to open your eyes~the day you wake up in an underground pool to a voice telling you, over and over, to open your eyes
+the day you found a rusty gun in a scrap heap on the lowest level of a hive city that pierced the clouds~the day you find a rusty gun in a scrap heap on the lowest level of a hive city that pierces the clouds
+the day you first flew a survey ship out of your home system~the day you first fly a survey ship out of your home system
+the day you woke up aboard a tentacled ship, feeling something burrowing into your eye~the day you wake up aboard a tentacled ship, feeling something burrowing into your eye
+the day you fell down a deep hole in a mountain and landed in a bed of golden flowers~the day you fall down a deep hole in a mountain and land in a bed of golden flowers
+the day you woke up beside a campfire with three strangers sitting around you~the day you wake up beside a campfire with three strangers sitting around you
+the day you woke up in a back-alley clinic and found one of your eyes had been replaced with a cybernetic one~the day you wake up in a back-alley clinic and find one of your eyes has been replaced with a cybernetic one
+the day your parents promised you to a stranger by the Law of Surprise~the day your parents promise you to a stranger by the Law of Surprise
+the day you got trapped in a fifty-story tower where only an old man waited for you on the first floor~the day you get trapped in a fifty-story tower where only an old man waits for you on the first floor
+the day you woke up in a cold, dark room where the only thing you could do was light a fire~the day you wake up in a cold, dark room where the only thing you can do is light a fire
+the day you received a note that read, "I'll be waiting at the bottom of the abyss"~the day you receive a note that reads, "I'll be waiting at the bottom of the abyss"
+the day you met a mysterious transfer student on a slope beneath falling cherry blossoms~the day you meet a mysterious transfer student on a slope beneath falling cherry blossoms
+the day you first slapped five cards down on a green felt table~the day you first slap five cards down on a green felt table
+the day you woke at the foot of a spire with only a giant blue whale beside you~the day you wake at the foot of a spire with only a giant blue whale beside you
+the day you fell for the first time and woke up again at the entrance to the first floor~the day you fall for the first time and wake up again at the entrance to the first floor
+the day you woke up in a stone sarcophagus, remembering nothing, while someone called you "Doctor"~the day you wake up in a stone sarcophagus, remembering nothing, while someone calls you "Doctor"
+the day you were transferred to an unfamiliar academy city and a crowd of students called you "Sensei" on your very first day~the day you're transferred to an unfamiliar academy city and a crowd of students calls you "Sensei" on your very first day
+the year you grew up in an orphanage on the rim of the Abyss, climbing down every day to dig for relics~the year you grow up in an orphanage on the rim of the Abyss, climbing down every day to dig for relics
+the day a blue robot cat climbed out of your desk drawer~the day a blue robot cat climbs out of your desk drawer
+the day you flunked the clone technique on your graduation exam~the day you flunk the clone technique on your graduation exam
+the day you found an orange orb with stars inside it in the mountains~the day you find an orange orb with stars inside it in the mountains
+the day you turned ten and received your first partner from a professor~the day you turn ten and receive your first partner from a professor
+the day you and your brother drew a transmutation circle, trying to bring someone back~the day you and your brother draw a transmutation circle, trying to bring someone back
+the day a girl in armor saved you inside an old storehouse~the day a girl in armor saves you inside an old storehouse
+the day you woke up in a rented room with a wound at your temple and a revolver on the desk~the day you wake up in a rented room with a wound at your temple and a revolver on the desk
 `,
 countries: `
 China
