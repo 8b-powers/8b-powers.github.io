@@ -57,11 +57,12 @@ ui: {
   "MIRACLE"
  ],
  "ct": [
-  "Tier I",
-  "Tier II",
-  "Tier III",
-  "Tier IV",
-  "Tier V"
+  "Tier 0",
+  "Tier 1",
+  "Tier 2",
+  "Tier 3",
+  "Tier 4",
+  "Tier 5"
  ],
  "axes": [
   "Power",

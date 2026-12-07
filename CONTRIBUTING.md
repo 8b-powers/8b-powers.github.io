@@ -20,7 +20,7 @@
 觉醒码要永远有效，所以内容只能**追加**：
 
 - `powers.js` 和 `people.js` 里，新条目一律加在对应列表的**末尾**。
-- 已有条目不能删、不能调换顺序；阶级、主题、六维、修正串、权重不能改。改错字、润色文字可以。
+- 已有条目不能删、不能调换顺序；阶级、主题、六维、修正串、权重、词条等级不能改。改错字、润色文字可以。
 - 想下架一个核心能力，在阶级后面写 `~版本号`，比如 `2~6|…` 表示从版本 6 起不再抽到。
 - **不要运行 `node tools/version.js new`**。新版本由维护者在合并后统一发布；在那之前，新内容不会被抽到。
 
@@ -29,8 +29,9 @@
 格式见 `powers.js` 开头的注释。几条约定：
 
 - **致敬能力要忠于原作**：可以不用原作的能力名，但能力本身不要削弱或改动；想做弱化版或搞笑版，另写一条放在低阶。
-- 阶级大致对应强度：一阶是生活里的小便利，五阶是改写世界的级别。六维要和描述相符。
+- 阶级大致对应强度：零阶是有天分的普通人也做得到的小本事或戏法，一阶是生活里的小便利，五阶是改写世界的级别。六维要和描述相符。
 - 写之前先在文件里搜一下，避免和已有能力重复。
+- 条件、代价、强化、特效、异象每条开头要标 1-3 级（含义见 `powers.js` 开头），等级会影响稀有度：条件越宽松、代价越轻、强化越强、特效和异象越帅，卡就越稀有。
 
 ## 翻译
 
@@ -62,10 +63,12 @@ Thanks for spending time on 8 Billion Superpowers.
 **Append-only rules** (so awakening codes stay valid forever):
 
 - Add new entries to the **end** of the relevant list in `powers.js` / `people.js`.
-- Never delete or reorder existing entries, or change their tier, theme, stats, modifiers, or weights. Fixing typos and polishing text is fine.
+- Never delete or reorder existing entries, or change their tier, theme, stats, modifiers, weights, or grades. Fixing typos and polishing text is fine.
 - **Don't run `node tools/version.js new`**; the maintainer releases versions after merging.
 
-**Homage powers** should stay faithful to the original power. Weakened or joke versions go in as separate, lower-tier entries.
+Triggers, costs, boosts, effects, and omens start with a grade from 1 to 3 (see the comments at the top of `powers.js`). Grades feed into rarity: easier triggers, lighter costs, stronger boosts, and cooler effects and omens make a card rarer.
+
+**Homage powers** should stay faithful to the original power. Weakened or joke versions go in as separate, lower-tier entries. Tiers run from 0 (a knack a gifted ordinary person could have, or a cantrip-level trick) through 1 (small everyday conveniences) up to 5 (rewriting the world).
 
 **Translations** live in `i18n/en.js`, `i18n/ja.js`, `i18n/ko.js`, one line per source entry in the same order. Leave a blank line if you can't translate an entry. Never edit `i18n/zh-TW.js` by hand; run `node tools/i18n.js tw`.
 
