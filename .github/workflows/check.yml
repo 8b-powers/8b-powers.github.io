@@ -1,0 +1,16 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 旧觉醒码结果不变
+        run: node tools/version.js check
+      - name: 繁体中文已同步
+        run: node tools/i18n.js tw && git diff --exit-code i18n/zh-TW.js
+      - name: 译文和原文对齐
+        run: node tools/i18n.js check

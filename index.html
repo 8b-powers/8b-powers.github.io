@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="ldg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八十亿种超能力</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-12px-proportional-sc@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-10px-proportional-sc@5.3.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-8px-proportional-sc@5.3.0/index.css">
+<style>
+/* VOICE  复古像素 RPG 的召唤仪式：神秘、热闹、有点好笑
+   IDEA   夜空下的石砌祭坛，按住法阵召唤一位地球人和 TA 的能力卡
+   PICTURE 整块舞台是低分辨率逐像素绘制的祭坛、法阵和光柱；人物档案像一张旧证件
+   COLOUR 深夜紫底，金色主按钮，稀有度色（灰 蓝 紫 金 红 彩虹）点亮法阵，档案用米白纸色
+   TYPE   Fusion Pixel 12px（标题，24/36/48）+ 10px（正文，20）+ 8px（小字，16）
+   LAYOUT 标题条 + 全宽舞台 + 图鉴网格；揭晓后档案、卡牌、六维图并排，手机上上下叠放 */
+:root{color-scheme:dark;--bg:#120d24;--ink:#f4efe6;--mute:#9a90c2;--b:#06040e;--gold:#ffcd38;--card:#1b1436;--paper:#efe6cf;--pink:#2a1f3d;--rc:#c9c3db;--tc:#fff;--lc:#c9c3db;
+--f8:"Fusion Pixel 8px Proportional SC",monospace;--f10:"Fusion Pixel 10px Proportional SC",monospace;--f12:"Fusion Pixel 12px Proportional SC",monospace;
+--sm:20px/30px var(--f10)}
+/* 小字：方块字用 10px 像素体放大 2 倍才看得清；拉丁字母在 8px 下就很清楚，英文用 8px 省地方 */
+:root:lang(en){--sm:16px/24px var(--f8)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:20px/30px var(--f10);-webkit-font-smoothing:none;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 4px 20px;flex-wrap:wrap}
+h1{font:48px/1 var(--f12);margin:0;color:var(--gold);text-shadow:4px 4px 0 #6b2fb3}
+.pb{box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b)}
+.snd{font:var(--sm);background:#221a42;color:var(--mute);padding:6px 12px;margin:4px;min-height:36px}
+.snd[aria-pressed=true]{color:var(--ink)}
+.hbtn{display:flex;flex-wrap:wrap;align-items:center}
+select.snd{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;padding-right:28px;background:#221a42 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0h10L5 6z%27 fill=%27%239a90c2%27/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ink)}
+html.ldg .wrap{visibility:hidden}
+.stage{position:relative;overflow:hidden;background:#0b0820;margin:4px;user-select:none;-webkit-user-select:none}
+.si{position:relative;min-height:640px}
+#scene{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}
+#fx{position:absolute;left:0;top:0;z-index:2;image-rendering:pixelated;pointer-events:none}
+.stage[data-s=idle],.stage[data-s=charging],.stage[data-s=omen],.stage[data-s=sealed],.stage[data-s=opening]{touch-action:none}
+.ov{position:relative;z-index:1;display:none;min-height:640px;padding:40px 16px 72px;gap:32px 40px;justify-content:center;align-items:center;flex-wrap:wrap}
+[data-s=sealed] .ov,[data-s=opening] .ov,[data-s=reveal] .ov,[data-s=done] .ov{display:flex}
+[data-s=done] .ov,[data-s=reveal] .ov{padding-bottom:40px}
+.cw{position:relative;transform-origin:50% 50%;display:none}
+[data-s=sealed] .cw,[data-s=opening] .cw,[data-s=reveal] .cw,[data-s=done] .cw{display:block}
+#back{display:none;width:300px;height:420px;max-width:76vw;max-height:106.4vw;image-rendering:pixelated;cursor:pointer;box-shadow:0 0 0 4px var(--b),0 0 0 8px var(--lc),0 0 0 16px color-mix(in srgb,var(--lc) 30%,transparent);animation:bob 1.6s steps(4) infinite}
+#back:focus-visible{outline:none}
+[data-s=sealed] #back,[data-s=opening] #back{display:block}
+[data-s=opening] #back{animation:none;cursor:default}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.drop{animation:drop .45s steps(6)}
+@keyframes drop{from{transform:translateY(-80px) scale(.3)}}
+.pop-in{animation:pin .3s steps(4)}
+@keyframes pin{from{transform:scale(.7)}}
+.prof{display:none;width:300px;max-width:calc(100vw - 72px);background:var(--paper);color:var(--pink);padding:0 0 14px;margin:8px;box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b),inset 0 -6px 0 0 #d6c9a8}
+.hasP[data-s=reveal] .prof,.hasP[data-s=done] .prof{display:block}
+.ph{background:#4a3a8a;color:var(--paper);font:var(--sm);text-align:center}
+.pno{font:var(--sm);text-align:center;margin:10px 12px 8px;color:#6b5a8a}
+#ava{display:block;width:120px;height:120px;margin:0 auto 12px;image-rendering:pixelated;box-shadow:0 0 0 4px var(--pink)}
+.pnm{font:24px/36px var(--f12);text-align:center;margin:0 10px 6px;min-height:36px}
+.pnm.l2{font:20px/36px var(--f10)}.pnm.l3{font:var(--sm);padding:6px 0}
+.prow{display:grid;grid-template-columns:var(--plw,3em) minmax(0,1fr);gap:8px;font:var(--sm);margin:0 16px;border-top:2px dotted #c9bb98;visibility:hidden}
+.prow.in{visibility:visible}
+.prow span:first-child{color:#8a7a9a}
+.front{display:none;width:min(400px,calc(100vw - 72px));background:var(--card);padding:12px;margin:8px;box-shadow:0 -4px 0 0 var(--rc),0 4px 0 0 var(--rc),-4px 0 0 0 var(--rc),4px 0 0 0 var(--rc),0 -8px 0 0 var(--b),0 8px 0 0 var(--b),-8px 0 0 0 var(--b),8px 0 0 0 var(--b),4px 4px 0 0 var(--b),-4px 4px 0 0 var(--b),4px -4px 0 0 var(--b),-4px -4px 0 0 var(--b)}
+[data-s=reveal] .front,[data-s=done] .front{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rb{display:inline-flex;align-items:baseline;gap:8px;background:var(--rc);color:#120d24;padding:0 10px;font:24px/36px var(--f12);visibility:hidden}
+.rb small{font:var(--sm)}
+.rb.in{visibility:visible;animation:pop .3s steps(3)}
+.rx .rb{background:linear-gradient(90deg,#ff4d6d 0 20%,#ffcd38 0 40%,#7ee06a 0 60%,#4fb3ff 0 80%,#c46bff 0)}
+.chip{font:var(--sm);color:var(--tc)}
+.art{position:relative;margin:12px 0;height:180px;background:#0b0818}
+#art{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.pur{position:absolute;right:6px;bottom:2px;font:var(--sm);color:#8d83b5}
+.nm{font:36px/48px var(--f12);margin:0;min-height:48px}
+.nm.long{font-size:24px}.nm.xl{font:20px/30px var(--f10)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font:var(--sm);color:var(--mute)}
+.nw{white-space:nowrap}
+.ttl{background:var(--gold);color:#2a1a00;padding:0 6px}
+.core{margin:8px 0 12px;font:20px/30px var(--f10)}
+.gh{visibility:hidden}
+.afx{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;font:var(--sm)}
+.afx li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;visibility:hidden}
+.afx li.in,.flav.in,.odds p.in{visibility:visible}
+.afx li.in{animation:pop .2s steps(3)}
+.tag{padding:0 4px;color:#120d24;white-space:nowrap}
+.t-trig{background:#ff9f5a}.t-cost{background:#ff6b81}.t-boost{background:var(--gold)}.t-fx{background:#a99fd0}.t-omen{background:#7fd0ff}
+.flav{font:var(--sm);color:var(--mute);margin:0;padding-top:8px;border-top:4px dotted #ffffff22;visibility:hidden}
+.foot{font:var(--sm);color:#7a70a3;margin-top:8px}
+@keyframes pop{from{transform:scale(1.7)}}
+.sheet{display:none;width:min(340px,100%)}
+[data-s=reveal] .sheet,[data-s=done] .sheet{display:block}
+.radar{position:relative;width:300px;height:300px;margin:24px auto}
+#radar{position:absolute;left:0;top:0;width:300px;height:300px;image-rendering:pixelated}
+.ax{position:absolute;transform:translate(-50%,-50%);text-align:center;font:var(--sm);color:var(--mute);white-space:nowrap}
+.ax b{display:block;font:36px/36px var(--f12);color:var(--ink);visibility:hidden}
+.ax b.in{visibility:visible;animation:pop .25s steps(3)}
+.ax b.S{color:var(--gold)}
+.odds{text-align:center;margin-top:8px}
+.odds .n{font:48px/60px var(--f12);color:var(--rc);white-space:nowrap}
+.odds p{font:var(--sm);color:var(--mute);margin:0;visibility:hidden}
+.acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:24px;visibility:hidden}
+[data-s=done] .acts{visibility:visible}
+.btn{font:24px/36px var(--f12);background:var(--gold);color:#2a1a00;padding:6px 20px;margin:4px;box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b),inset -4px -4px 0 0 #c58f00,inset 4px 4px 0 0 #fff2a8}
+.btn:active{transform:translateY(4px)}
+.btn.alt{background:#3b2d70;color:var(--ink);box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b),inset -4px -4px 0 0 #2a1f52,inset 4px 4px 0 0 #5a49a0}
+:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
+.ctl{position:absolute;left:0;right:0;bottom:24px;z-index:2;display:none;flex-direction:column;align-items:center;gap:12px;padding:0 12px}
+[data-s=idle] .ctl,[data-s=charging] .ctl{display:flex}
+.say{font:24px/36px var(--f12);text-shadow:4px 4px 0 var(--b);text-align:center;margin:0}
+.say.err{color:#ff8a9a}
+.hold{position:relative;font:36px/48px var(--f12);padding:10px 44px;letter-spacing:8px;touch-action:none;overflow:hidden}
+.hold i{position:absolute;left:0;bottom:0;height:8px;width:var(--c,0%);background:#c25a00}
+.seg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg button{font:var(--sm);padding:6px 10px;margin:4px;background:#221a42;color:var(--mute);min-height:36px}
+.seg button[aria-pressed=true]{background:#4a3a8a;color:var(--ink)}
+.ins{display:none;gap:12px;flex-wrap:wrap;justify-content:center}
+.m-self .i-self,.m-code .i-code{display:flex}
+[data-s=charging] .seg,[data-s=charging] .ins{visibility:hidden}
+.inp{font:20px/30px var(--f10);padding:3px 10px;margin:4px;width:9em;background:#0b0818;color:var(--ink);border:0;box-shadow:0 -4px 0 0 #4a3a8a,0 4px 0 0 #4a3a8a,-4px 0 0 0 #4a3a8a,4px 0 0 0 #4a3a8a;color-scheme:dark}
+.msg{position:absolute;bottom:24px;left:0;right:0;z-index:2;display:none;text-align:center;font:24px/36px var(--f12);text-shadow:4px 4px 0 var(--b);margin:0;padding:0 12px;pointer-events:none}
+[data-s=sealed] .msg{display:block}
+.dex{margin:36px 4px 48px}
+h2{font:24px/36px var(--f12);margin:0;color:var(--gold)}
+.sum{font:var(--sm);color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.mc{--c:#c9c3db;text-align:left;background:var(--card);padding:8px 10px;margin:4px;display:grid;box-shadow:0 -4px 0 0 var(--c),0 4px 0 0 var(--c),-4px 0 0 0 var(--c),4px 0 0 0 var(--c)}
+.mc .k{font:24px/36px var(--f12);color:var(--c)}
+.mc .n{font:var(--sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc .o{font:var(--sm);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc.on{background:#2c2258}
+.mc.lock{--c:#2c2350;cursor:default;color:#4a3f74}
+.mc.lock .k{color:#4a3f74}
+textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b0818;color:var(--ink);border:0;padding:8px}
+@media(max-width:600px){h1{font-size:36px}.si,.ov{min-height:620px}.odds .n{font-size:36px;line-height:48px}.hold{font-size:24px;line-height:36px;padding:10px 32px}.ov{padding:28px 8px 72px}.say{font-size:20px;line-height:30px}}
+@media(prefers-reduced-motion:reduce){#back,.drop,.pop-in,.rb.in,.afx li.in,.ax b.in{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-t="title">八十亿种超能力</h1>
+    <div class="hbtn">
+      <select class="snd" id="lang" aria-label="语言 / Language"></select>
+      <button type="button" class="snd" id="snd" aria-pressed="true">声音：开</button>
+    </div>
+  </header>
+
+  <section class="stage pb" id="stage" data-s="idle" aria-label="觉醒祭坛" data-tl="stage">
+    <div class="si" id="si">
+      <canvas id="scene"></canvas>
+      <div class="ov">
+        <div class="prof" id="prof">
+          <div class="ph" data-t="profH">地球居民档案</div>
+          <div class="pno" id="pno"></div>
+          <canvas id="ava" width="20" height="20"></canvas>
+          <div class="pnm" id="pnm"></div>
+          <div class="prow"><span data-t="reg">地区</span><span id="p-reg"></span></div>
+          <div class="prow"><span data-t="awd">觉醒日</span><span id="p-bd"></span></div>
+          <div class="prow"><span data-t="awa">觉醒时</span><span id="p-age"></span></div>
+        </div>
+        <div class="cw" id="cw">
+          <canvas id="back" width="100" height="140" role="button" tabindex="0" aria-label="打破封印" data-tl="breakSeal"></canvas>
+          <article class="front" id="front">
+            <div class="top"><span class="rb" id="rb"></span><span class="chip" id="chip"></span></div>
+            <div class="art"><canvas id="art" width="112" height="60"></canvas><span class="pur" id="pur"></span></div>
+            <h3 class="nm" id="nm"></h3>
+            <div class="meta" id="meta"></div>
+            <p class="core" id="core"></p>
+            <ul class="afx" id="afx"></ul>
+            <p class="flav" id="flav"></p>
+            <div class="foot" id="foot"></div>
+          </article>
+        </div>
+        <div class="sheet" id="sheet">
+          <div class="radar" id="rad"><canvas id="radar" width="100" height="100"></canvas></div>
+          <div class="odds"><div class="n" id="odds">1 in 1</div><p id="ppl"></p></div>
+          <div class="acts">
+            <button type="button" class="btn" id="again" data-t="again">再次觉醒</button>
+            <button type="button" class="btn alt" id="share" data-t="share">复制分享</button>
+          </div>
+          <textarea id="ta" rows="8" readonly aria-label="分享文字" data-tl="shareTxt"></textarea>
+        </div>
+      </div>
+      <div class="ctl" id="ctl">
+        <p class="say" id="say">按住法阵，随机召唤一位地球人</p>
+        <button type="button" class="btn hold" id="hold"><span data-t="hold">按住</span><i></i></button>
+        <div class="seg" role="group" aria-label="觉醒方式" data-tl="modes">
+          <button type="button" class="pb" data-m="rand" aria-pressed="true" data-t="mRand">随机地球人</button>
+          <button type="button" class="pb" data-m="self" aria-pressed="false" data-t="mSelf">查看我的能力</button>
+          <button type="button" class="pb" data-m="code" aria-pressed="false" data-t="mCode">觉醒码</button>
+        </div>
+        <div class="ins i-self">
+          <input class="inp" id="nmin" maxlength="16" placeholder="名字" autocomplete="off" aria-label="名字" data-tp="name" data-tl="name">
+        </div>
+        <div class="ins i-code">
+          <input class="inp" id="cdin" maxlength="24" placeholder="输入觉醒码" autocomplete="off" aria-label="觉醒码" data-tp="codePh" data-tl="codeLbl">
+        </div>
+      </div>
+      <canvas id="fx"></canvas>
+      <p class="msg" id="msg"></p>
+    </div>
+  </section>
+
+  <section class="dex">
+    <h2 data-t="dex">能力者图鉴</h2>
+    <p class="sum" id="sum">还没有召唤过任何能力者</p>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<script src="powers.js"></script>
+<script src="people.js"></script>
+<script src="versions.js"></script>
+<script>
+{
+const D = window.POWERS, PP = window.PEOPLE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ================= 种子：64 位 ================= */
+function cyrb128(str) {
+  let h1 = 1779033703, h2 = 3144134277, h3 = 1013904242, h4 = 2773480762;
+  for (let i = 0, k; i < str.length; i++) { k = str.charCodeAt(i); h1 = h2 ^ Math.imul(h1 ^ k, 597399067); h2 = h3 ^ Math.imul(h2 ^ k, 2869860233); h3 = h4 ^ Math.imul(h3 ^ k, 951274213); h4 = h1 ^ Math.imul(h4 ^ k, 2716044559); }
+  h1 = Math.imul(h3 ^ (h1 >>> 18), 597399067); h2 = Math.imul(h4 ^ (h2 >>> 22), 2869860233); h3 = Math.imul(h1 ^ (h3 >>> 17), 951274213); h4 = Math.imul(h2 ^ (h4 >>> 19), 2716044559);
+  h1 ^= (h2 ^ h3 ^ h4); h2 ^= h1; h3 ^= h1; h4 ^= h1;
+  return [h1 >>> 0, h2 >>> 0, h3 >>> 0, h4 >>> 0];
+}
+const hex8 = n => n.toString(16).padStart(8, '0');
+const key64 = s => { const [a, b] = cyrb128(s); return hex8(a) + hex8(b); };
+function rngK(key) {
+  let a = parseInt(key.slice(0, 8), 16), b = parseInt(key.slice(8, 16), 16), c = a ^ 0xdeadbeef, d = b ^ 0x41c64e6d;
+  const f = () => { a |= 0; b |= 0; c |= 0; d |= 0; const t = (a + b | 0) + d | 0; d = d + 1 | 0; a = b ^ b >>> 9; b = c + (c << 3) | 0; c = (c << 21 | c >>> 11); c = c + t | 0; return (t >>> 0) / 4294967296; };
+  for (let i = 0; i < 15; i++) f();
+  return f;
+}
+const rand32 = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { return Math.floor(Math.random() * 4294967296); } };
+const norm = s => s.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+
+/* ================= 版本 =================
+   觉醒码里带着版本号（H 或 S 后面的那个字母，A = 版本 1）。versions.js 记下每个版本发布时各列表的长度和稀有度规则；
+   解码时只用那个版本已有的内容、按那个版本的规则生成，所以以后再加内容，旧觉醒码的结果也不会变。
+   规矩：
+   · powers.js / people.js 只能在各列表末尾追加。已有条目不能删、不能调换顺序；阶、主题、六维、修正串、权重不能改（改错字、润色文案可以）。
+   · 要下架一个核心能力：在阶后面写 ~版本号，比如 2~3|… 表示从版本 3 起不再抽到，旧版本照常。
+   · gen / person 里的随机逻辑要改时，按 X.v 分支，保留旧版本的写法。
+   · 加完内容运行 node tools/version.js new 生成新版本；发布前运行 node tools/version.js check，旧版本结果一旦改变会报错。 */
+const VERS = window.VERSIONS || [];
+const VCH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+// 按记录的长度截取数据：数字 = 数组长度；[长度, {下标: 子记录}]；对象 = 各字段的子记录
+function lensView(x, s) {
+  if (s == null || x == null) return x;
+  if (typeof s === 'number') return x.slice(0, s);
+  if (Array.isArray(s)) return x.slice(0, s[0]).map((e, i) => s[1][i] != null ? lensView(e, s[1][i]) : e);
+  const o = {...x}; for (const k in s) o[k] = lensView(x[k], s[k]); return o;
+}
+const XC = {};
+function ctxOf(v) {
+  if (XC[v]) return XC[v];
+  const V = VERS[v - 1], d = V ? lensView(D, V.d) : D, pp = V ? lensView(PP, V.p) : PP;
+  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need])};
+  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, byTier: [1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
+}
+// 新抽的卡用最新的已发布版本；还没生成任何版本时（开发中）用完整数据当版本 1
+const CUR_V = Math.max(1, VERS.length);
+
+/* ================= 生成能力 ================= */
+// 稀有度档：1 in N 达到 min，且核心能力的阶（t：0=一阶 … 4=五阶）达到 need，才能进这一档
+const TIERS = [
+  {k:'C',n:'普通',min:0,need:0,c:'#c9c3db'},
+  {k:'R',n:'稀有',min:4,need:0,c:'#4fb3ff'},
+  {k:'SR',n:'史诗',min:30,need:1,c:'#c46bff'},
+  {k:'SSR',n:'传说',min:400,need:2,c:'#ffcd38'},
+  {k:'UR',n:'神话',min:2000,need:3,c:'#ff4d6d'},
+  {k:'X',n:'奇迹',min:2e5,need:4,c:'#ffffff'},
+];
+const CT = [.62,.28,.085,.0145,.0005];
+const P = {trig:.8,cost:.85,b1:.055,b2:.005,perfect:.001,omen:.03};
+const AXES = ['破坏力','速度','射程','持续力','精密度','成长性'];
+const GI = 'EDCBAS';
+// 按修正串调整六维：. 不变，+ 升，- 降，大写 = 至少，小写 = 最多。无害能力（破坏力 E）不会被抬高。
+const applyD = (gi, d, cap) => { if (d) [...d].forEach((ch, i) => {
+  if (ch === '+') { if (!(i === 0 && gi[0] === 0)) gi[i] = Math.min(Math.max(cap, gi[i]), gi[i] + 1); }
+  else if (ch === '-') gi[i] = Math.max(0, gi[i] - 1);
+  else if (ch >= 'A' && ch <= 'Z') gi[i] = Math.max(gi[i], GI.indexOf(ch));
+  else if (ch >= 'a' && ch <= 'z') gi[i] = Math.min(gi[i], GI.indexOf(ch.toUpperCase()));
+}); };
+const GV = {E:1,D:2,C:3,B:4,A:5,S:5.4};
+const pickW = (r, items, wf) => { const ws = items.map(wf); let x = r() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < items.length; i++) { x -= ws[i]; if (x < 0) return items[i]; } return items[items.length - 1]; };
+const aff = th => a => a.th ? (a.th.includes(th) ? 6 : .08) : 1;
+const vi = (r, a) => Math.floor(r() * a.v.length);
+
+function gen(key, v = CUR_V) {
+  const X = ctxOf(v), {CT, P} = X, D = X.D, r = rngK(key);
+  let x = r(), t = 0;
+  while (t < 4 && x >= CT[t]) { x -= CT[t]; t++; }
+  const pool = X.byTier[t], core = pool[Math.floor(r() * pool.length)], th = core.th;
+  const f = [CT[t]];
+  const ta = r() < P.trig ? pickW(r, D.trig, aff(th)) : null, tk = ta ? vi(r, ta) : 0, trig = ta && ta.v[tk];
+  f.push(ta ? P.trig : 1 - P.trig);
+  const ca = r() < P.cost ? pickW(r, D.cost, aff(th)) : null, ck = ca ? vi(r, ca) : 0, cost = ca && ca.v[ck];
+  f.push(ca ? P.cost : 1 - P.cost);
+  const bx = r(), nb = bx < P.b2 ? 2 : bx < P.b2 + P.b1 ? 1 : 0;
+  const boosts = [], ba = [], bk = []; let bp = D.boost.slice();
+  for (let i = 0; i < nb; i++) { const b = pickW(r, bp, aff(th)); bp = bp.filter(z => z !== b); ba.push(b); const k = vi(r, b); bk.push(k); boosts.push(b.v[k]); }
+  f.push(nb === 2 ? P.b2 : nb ? P.b1 : 1 - P.b1 - P.b2);
+  const qa = r() < .6 ? pickW(r, D.quirk, aff(th)) : null, qk = qa ? vi(r, qa) : 0, quirk = qa && qa.v[qk];
+  const perfect = r() < P.perfect, pur = perfect ? 1000 : 1 + Math.floor(r() ** .55 * 998);
+  if (perfect) f.push(P.perfect);
+  const oi = r() < P.omen ? Math.floor(r() * D.omens.length) : -1, omen = oi >= 0 ? D.omens[oi] : null;
+  if (omen) f.push(P.omen);
+  const fU = r(), mU = r();
+  // 六维：核心能力的手工基础值 → 小幅随机 → 条件限制 → 强化
+  const gi = [...core.g].map(ch => GI.indexOf(ch)), cap = t >= 3 ? 5 : 4;
+  gi.forEach((g, i) => { const x = r(); if (x < .12 && g > 0 && g < 5) gi[i]--; else if (x > .9 && g < 4 && !(i === 0 && g === 0)) gi[i]++; });
+  if (ta) applyD(gi, ta.d || '...-..', cap);
+  ba.forEach(b => applyD(gi, b.d, cap));
+  const grades = gi.map(g => GI[g]);
+  const N = 1 / f.reduce((a, b) => a * b, 1);
+  let ti = X.T.length - 1; while (N < X.T[ti][0] || t < X.T[ti][1]) ti--; const tier = TIERS[ti];
+  // 文字字段是简体中文原文；ta/tk 这类是条目和写法的下标，显示其他语言时靠它们查翻译
+  const c = {key, v, X, t, core, th, T:D.themes[th], trig, cost, boosts, quirk, qa, pur, omen, fU, mU, grades, N, ti, tier, nb, ta, tk, ca, ck, ba, bk, qk, oi};
+  c.fl = flavor(c, null, false);
+  c.name = (nb ? '真·' : '') + core.n;
+  c.title = titleOf(c);
+  return c;
+}
+// 背景故事：age 为觉醒时的年龄（不知道时为 null，只用不限年龄的场景），fut 表示觉醒日还没到
+function flavor(c, age, fut) {
+  const fs = fut ? c.X.D.framesF : c.X.D.frames;
+  const ms = c.X.D.moments.filter(m => age == null ? m.a == null : m.a == null || (age >= m.a && age <= m.b));
+  const fi = Math.floor(c.fU * fs.length), m = ms[Math.floor(c.mU * ms.length)];
+  c.fli = {fut, fi, mi: c.X.D.moments.indexOf(m)};
+  return fs[fi].replace('{m}', m.t);
+}
+// 称号返回键名，显示文字见 ZH.titles 和各语言的 ui.titles
+function titleOf(c) {
+  if (c.tier.k === 'X') return c.N >= HUMANS ? 'only' : 'p100k';
+  if (c.pur === 1000) return 'perfect';
+  if (c.boosts.length === 2) return c.t === 0 ? 'underdog' : 'chosen';
+  if (c.omen) return 'destiny';
+  if (c.th === '时' && !c.trig && !c.cost && c.t >= 2) return 'time';
+  if (c.th === '因' && !c.cost && c.t >= 2) return 'causal';
+  if (!c.trig && !c.cost && c.t >= 3) return 'flawless';
+  if (c.th === '影' && c.trig && c.trig.includes('黄昏')) return 'dusk';
+  if (c.th === '梦' && c.trig && c.trig.includes('睡着')) return 'dream';
+  if (c.th === '生' && c.qa && c.qa.th && c.qa.th.includes('生')) return 'friend';
+  if (c.t === 0 && c.trig && c.cost && c.quirk && c.quirk.includes('背景音乐')) return 'fake';
+  return null;
+}
+
+/* ================= 生成地球人 ================= */
+const HUMANS = 8e9;
+const SKIN = [['#ffe0c7','#ebbd99'],['#f3c88f','#d6a066'],['#e0ac69','#bd8646'],['#c68642','#9e6631'],['#8d5524','#6c3f1a'],['#5c3a1e','#442a15']];
+const HAIRC = ['#1a1410','#3b2416','#6a4528','#c9a050','#a33c1d'];
+const CLOTH = ['#d94a4a','#3f7fd9','#3fa66b','#e0a030','#8a5ad9','#e06aa0','#4a4a5a','#2fb3b3'];
+const BGC = ['#3a2f6e','#2f4a6e','#4a2f5e','#2f5e55','#5e3a2f','#2f3f5e'];
+const REF = Date.UTC(2026, 11, 1);
+function person(idx, v = CUR_V) {
+  const PP = ctxOf(v).PP, r = rngK(key64('person|' + idx));
+  const reg = pickW(r, PP.regions, x => x[1]), ng = PP.names[reg[2]];
+  // 顺序：性别（50/50）→ 年龄 → 按性别和年代挑名字 → 按频率挑姓氏
+  const fem = r() < .5;
+  const dec = pickW(r, PP.ageW.map((w, i) => i), i => PP.ageW[i]);
+  const age0 = dec * 10 + Math.floor(r() * (dec === 8 ? 20 : 10));
+  const sexOk = x => x.s === '~' || (x.s === '*') === fem;
+  let gl = ng.g.filter(x => sexOk(x) && (x.e !== '<' || age0 >= 45) && (x.e !== '>' || age0 < 40));
+  if (!gl.length) gl = ng.g.filter(sexOk);
+  const gn = gl[Math.floor(r() * gl.length)], g = gn.n;
+  const sn = ng.f.length ? pickW(r, ng.f, x => x.w) : null, fm = sn ? (fem ? sn.f : sn.m) : '';
+  const name = ng.o === 'fg' ? fm + g : ng.o === 'fgd' ? fm + '·' + g : ng.o === 'g' ? g : g + '·' + fm;
+  const inC = r() < (reg[4] ?? .6), ci = Math.floor(r() * (inC ? reg[3].length : PP.towns.length)), city = inC ? reg[3][ci] : PP.towns[ci];
+  const bdt = new Date(REF - (age0 * 365.25 + Math.floor(r() * 365)) * 864e5);
+  const bd = ymd(bdt);
+  // 觉醒日：约 10% 的人尚未觉醒（未来 1~10 年内），其余多数在最近几年觉醒，最早 13 岁（孩子则不早于出生）
+  // 距今年数按均值 6 年的指数分布，截断在允许范围内，避免大量人堆在下限那一岁
+  const Y = 365.25 * 864e5, cap = Math.max(.1, age0 - Math.min(13, age0));
+  const at = r() < .1 ? REF + (1 + r() * 9) * Y : Math.max(+bdt, REF - -6 * Math.log(1 - r() * (1 - Math.exp(-cap / 6))) * Y);
+  const aw = Math.floor((at - bdt) / Y), ad = ymd(new Date(at));
+  // 头像画的是觉醒那天的样子
+  const old = aw >= 62, kid = aw < 13, baby = aw < 3;
+  const av = {
+    skin: SKIN[Math.floor(r() * SKIN.length)],
+    hc: old && r() < .75 ? (r() < .5 ? '#d9d4cc' : '#a8a29a') : r() < .04 ? (r() < .5 ? '#ff7ab6' : '#5aa0ff') : HAIRC[Math.floor(r() * HAIRC.length)],
+    hair: baby ? 'baby' : (fem ? ['long','long','bun','bun','short','curly','part','long'] : ['short','short','spiky','part','curly','part','short','spiky'])[Math.floor(r() * 8)],
+    bald: !fem && old && r() < .3,
+    eyes: Math.floor(r() * 3), mouth: Math.floor(r() * 3),
+    glasses: !baby && r() < (old ? .45 : kid ? .1 : .22) ? (r() < .12 ? 'sun' : 'round') : null,
+    beard: !fem && !kid && aw >= 18 && r() < .25 ? (r() < .5 ? 'full' : 'stache') : null,
+    hat: !baby && r() < .14 ? (r() < .5 ? 'cap' : 'beanie') : null,
+    hatc: CLOTH[Math.floor(r() * CLOTH.length)], cloth: CLOTH[Math.floor(r() * CLOTH.length)],
+    blush: r() < .35, earring: r() < .14, freckle: r() < .15, bg: BGC[Math.floor(r() * BGC.length)],
+  };
+  // ix：地区、名字、姓氏、城市在原文列表里的下标，显示其他语言时用
+  const ix = {r: PP.regions.indexOf(reg), st: reg[2], g: ng.g.indexOf(gn), f: sn ? ng.f.indexOf(sn) : -1, fem, c: inC ? ci : -1, w: inC ? -1 : ci};
+  return {name, country: reg[0], city, bd, ad, aw, av, ix};
+}
+const ymd = d => [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()];
+const fmtBd = bd => `${bd[0]}.${String(bd[1]).padStart(2, '0')}.${String(bd[2]).padStart(2, '0')}`;
+// 觉醒日是否还没到（按玩家此刻的真实日期判断）
+const future = d => { const n = new Date(); return d[0] * 1e4 + d[1] * 100 + d[2] > n.getFullYear() * 1e4 + (n.getMonth() + 1) * 100 + n.getDate(); };
+// 按名字查询的人：觉醒日一半在过去 12 年内，一半在未来 12 年内
+function wakeS(k) { const r = rngK(key64('wake|' + k)); return ymd(new Date(REF + (r() < .5 ? -1 : 1) * (30 + r() * 365.25 * 12) * 864e5)); }
+
+/* 三种来源的卡：随机地球人 / 名字 / 觉醒码。同一个名字在任何设备上结果都一样 */
+function cardH(idx, v = CUR_V) { const c = gen(key64('human|' + idx), v), p = person(idx, v); c.who = {m: 'h', i: idx, p}; c.fl = flavor(c, p.aw, future(p.ad)); c.code = 'H' + VCH[v - 1] + idx.toString(36).toUpperCase(); return c; }
+function cardS(nm, v = CUR_V) { const k = key64('self|' + norm(nm)); const c = cardK(k, v); c.who = {m: 's', nm, ad: wakeS(k)}; c.fl = flavor(c, null, future(c.who.ad)); return c; }
+function cardK(k, v = CUR_V) { const c = gen(k, v); c.who = {m: 'c'}; c.code = 'S' + VCH[v - 1] + k.toUpperCase(); return c; }
+function cardFromCode(str) {
+  const s = str.normalize('NFKC').toUpperCase().replace(/[\s-]/g, '');
+  const m = s.match(/^([HS])([A-Z])([0-9A-Z]+)$/); if (!m) return null;
+  const v = VCH.indexOf(m[2]) + 1; if (v < 1 || v > CUR_V) return null;
+  if (m[1] === 'H' && m[3].length <= 7) { const i = parseInt(m[3], 36); if (i < HUMANS) return cardH(i, v); }
+  if (m[1] === 'S' && /^[0-9A-F]{16}$/.test(m[3])) return cardK(m[3].toLowerCase(), v);
+  return null;
+}
+const fromHist = h => { const v = Math.min(h.v || 1, CUR_V); if (h.m === 'h') return cardH(h.i, v); const c = cardK(h.k, v); if (h.m === 's') { c.who = {m: 's', nm: h.nm, ad: wakeS(h.k)}; c.fl = flavor(c, null, future(c.who.ad)); } return c; };
+const toHist = c => c.who.m === 'h' ? {m: 'h', i: c.who.i, v: c.v} : c.who.m === 's' ? {m: 's', k: c.key, nm: c.who.nm, v: c.v} : {m: 'c', k: c.key, v: c.v};
+/* ================= 语言 =================
+   简体中文是原文：内容在 powers.js / people.js，界面文字在下面的 ZH。其他语言放在 i18n/<代码>.js，
+   内容按原文列表的顺序逐行对应（原文只在末尾追加，翻译也跟着在末尾追加），缺的条目显示简体中文原文。
+   繁体中文由 node tools/i18n.js tw 从简体自动生成；改完原文或翻译后运行 node tools/i18n.js check。
+   这一段在 tools/version.js 读取的逻辑段之外：翻译只影响显示，不影响抽卡结果和觉醒码。 */
+const LANGS = {'zh-CN': '简体中文', 'zh-TW': '繁體中文', en: 'English', ja: '日本語', ko: '한국어'};
+const FONT = {'zh-CN': 'SC', 'zh-TW': 'TC', en: 'SC', ja: 'JP', ko: 'KR'};
+// 分享链接用页面自己的地址；页面被嵌在别的网页框里（拿不到外层地址）或从本地文件打开时，退回正式网址
+const SITE_URL = 'https://8b-powers.github.io/';
+const ZH = {
+  title: '八十亿种超能力', sndOn: '声音：开', sndOff: '声音：关',
+  stage: '觉醒祭坛', profH: '地球居民档案', reg: '地区', awd: '觉醒日', awa: '觉醒时', plw: '3em', regJ: '{c}·{t}',
+  breakSeal: '打破封印', again: '再次觉醒', share: '复制分享', copied: '已复制', manual: '手动复制', shareTxt: '分享文字',
+  hold: '按住', modes: '觉醒方式', mRand: '随机地球人', mSelf: '查看我的能力', mCode: '觉醒码',
+  name: '名字', codePh: '输入觉醒码', codeLbl: '觉醒码',
+  sayRand: '按住法阵，随机召唤一位地球人', saySelf: '写下名字，按住法阵', sayCode: '输入觉醒码，按住法阵', sayShared: '有人分享了一张能力卡，按住法阵召唤',
+  needName: '先写下名字', badCode: '这个觉醒码好像不对', holdOn: '别松手……', fading: '力量正在消散……',
+  tapSeal: '点击卡牌，打破封印', oneMore: '再来一下！', loosening: '封印在松动',
+  dex: '能力者图鉴', dexNone: '还没有召唤过任何能力者', locked: '未召唤', dexSum: '已召唤 {n} 次 · 最稀有：{who} 的「{name}」{k}',
+  tiers: ['普通', '稀有', '史诗', '传说', '神话', '奇迹'], stamp: null, ct: ['一阶', '二阶', '三阶', '四阶', '五阶'],
+  axes: ['破坏力', '速度', '射程', '持续力', '精密度', '成长性'],
+  q: '「{}」', tb: '【{}】', boosted: '真·{}', colon: '：', list: ' · ',
+  trig: '条件', cost: '代价', boost: '强化', fx: '特效', omen: '异象', noTrig: '无，随时可用', noCost: '无',
+  holder: '持有者', code: '觉醒码',
+  willY: '将于 {y} 年觉醒', ageAw: '{n} 岁觉醒', willD: '将于 {d} 觉醒', didD: '已于 {d} 觉醒', anon: '未署名的觉醒者', anonS: '未署名',
+  pno: '第 {n} 号地球人', notYet: '（未到）', age: '{n} 岁', pur: '纯度 {p}%',
+  ppl: '80 亿人中约 {n}人同等稀有', onlyYou: '全人类中，可能只有你一个', onlyThem: '全人类中，可能只有 TA 一个',
+  num: [[1e8, '亿'], [1e4, '万']], numSep: false, sepFG: '', sepGF: '·',
+  titles: {only: '全人类唯一', p100k: '十万中无一', perfect: '完美觉醒', underdog: '废柴逆袭', chosen: '天选之人', destiny: '天命之子', time: '时之主宰', causal: '超脱因果', flawless: '无缺者', dusk: '黄昏行者', dream: '织梦者', friend: '万物之友', fake: '主角光环（假）'},
+};
+window.I18N = window.I18N || {};
+let lang = 'zh-CN', T = ZH, TR = null;
+const TRC = {};
+const fmt = (s, o) => typeof o === 'object' ? s.replace(/\{(\w+)\}/g, (m, k) => o[k] ?? m) : s.replace('{}', o);
+// 视觉宽度：汉字、假名、谚文按 1，拉丁字母按 0.55
+const vw = s => [...s].reduce((a, ch) => a + (/[ᄀ-ᇿ⺀-鿿가-힯豈-﫿＀-￯]/.test(ch) ? 1 : .55), 0);
+const fmtN = n => n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString('en-US');
+const numL = x => { for (const [v, u] of T.num) if (x >= v) { const y = x / v; return (y >= 100 ? Math.round(y) : +y.toFixed(1)) + u; } return T.numSep ? Math.round(x).toLocaleString('en-US') : String(Math.round(x)); };
+function parseTr(o) {
+  const L = s => s ? s.replace(/^\n/, '').replace(/\n\s*$/, '').split('\n') : [];
+  const vs = s => L(s).map(l => l ? l.split('~') : null);
+  const tok = s => s ? s.trim().split(/\s+/).map(t => t === '-' ? null : t.replace(/_/g, ' ')) : [];
+  const names = {};
+  for (const k in o.names || {}) { const n = o.names[k]; names[k] = {...n, f: tok(n.f).map(t => t && t.split('/')), g: tok(n.g)}; }
+  const ui = o.ui || {};
+  return {ui: {...ZH, ...ui, titles: {...ZH.titles, ...ui.titles}}, themes: o.themes || {},
+    cores: L(o.cores).map(l => l ? l.split('|') : null), trig: vs(o.trig), cost: vs(o.cost), boost: vs(o.boost), quirk: vs(o.quirk),
+    omens: L(o.omens), frames: L(o.frames), framesF: L(o.framesF), moments: vs(o.moments),
+    countries: L(o.countries), cities: vs(o.cities), towns: o.towns ? o.towns.split('~') : [], names};
+}
+// 一张卡在当前语言下的全部文字
+function txt(c) {
+  const D = c.X.D, cr = TR && TR.cores[D.cores.indexOf(c.core)];
+  const pick = (kind, a, k, src) => { if (!a || !TR) return src; const e = TR[kind][D[kind].indexOf(a)]; return e && (e[k] || e[k % e.length]) || src; };
+  const nm = cr && cr[0] || c.core.n;
+  return {name: c.nb ? fmt(T.boosted, nm) : nm, x: cr && cr[1] || c.core.x,
+    trig: pick('trig', c.ta, c.tk, c.trig), cost: pick('cost', c.ca, c.ck, c.cost),
+    boosts: c.ba.map((b, i) => pick('boost', b, c.bk[i], c.boosts[i])), quirk: pick('quirk', c.qa, c.qk, c.quirk),
+    omen: c.omen && (TR && TR.omens[c.oi] || c.omen), fl: flavorL(c), title: c.title && T.titles[c.title], theme: TR && TR.themes[c.th] || c.T.n};
+}
+function flavorL(c) {
+  if (!TR || !c.fli) return c.fl;
+  const {fut, fi, mi} = c.fli, f = (fut ? TR.framesF : TR.frames)[fi], m = TR.moments[mi];
+  if (!f || !m) return c.fl;
+  const s = f.replace('{m}', (fut && m[1]) || m[0]);
+  return s[0].toUpperCase() + s.slice(1);
+}
+// 地球人的名字和地区
+function pL(p) {
+  if (!TR || !p.ix) return {name: p.name, country: p.country, city: p.city};
+  const ix = p.ix, nt = TR.names[ix.st];
+  let name = p.name;
+  if (nt) {
+    const g = nt.g[ix.g], fe = ix.f >= 0 ? nt.f[ix.f] : null, fm = fe ? (ix.fem && fe[1]) || fe[0] : '';
+    if (g && (ix.f < 0 || fe)) { const o = nt.o || PP.names[ix.st].o, sep = nt.sep ?? (o === 'gf' ? T.sepGF : T.sepFG); name = !fm ? g : o === 'gf' ? g + sep + fm : fm + sep + g; }
+  }
+  return {name, country: TR.countries[ix.r] || p.country, city: (ix.c >= 0 ? (TR.cities[ix.r] || [])[ix.c] : TR.towns[ix.w]) || p.city};
+}
+function holderParts(c) {
+  const w = c.who;
+  if (w.m === 'h') { const p = pL(w.p); return [p.name, p.country, future(w.p.ad) ? fmt(T.willY, {y: w.p.ad[0]}) : fmt(T.ageAw, {n: w.p.aw})]; }
+  if (w.m === 's') return [w.nm, fmt(future(w.ad) ? T.willD : T.didD, {d: fmtBd(w.ad)})];
+  return [T.anon];
+}
+const holder = c => holderParts(c).join(T.list);
+const holderName = c => c.who.m === 'h' ? pL(c.who.p).name : c.who.m === 's' ? c.who.nm : T.anonS;
+
+function detectLang() {
+  try { const s = localStorage.getItem('pg-lang'); if (LANGS[s]) return s; } catch (e) {}
+  for (const n of navigator.languages || [navigator.language || '']) {
+    const l = String(n).toLowerCase();
+    if (/^zh-(tw|hk|mo|hant)/.test(l)) return 'zh-TW';
+    if (l.startsWith('zh')) return 'zh-CN';
+    if (l.startsWith('ja')) return 'ja';
+    if (l.startsWith('ko')) return 'ko';
+    if (l.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+function loadLang(l) {
+  if (l === 'zh-CN' || TRC[l]) return Promise.resolve();
+  if (window.I18N[l]) { TRC[l] = parseTr(window.I18N[l]); return Promise.resolve(); }
+  return new Promise(res => {
+    const s = document.createElement('script'), done = () => { if (window.I18N[l] && !TRC[l]) TRC[l] = parseTr(window.I18N[l]); res(); };
+    s.src = 'i18n/' + l + '.js'; s.onload = s.onerror = done; setTimeout(done, 8000); document.head.appendChild(s);
+  });
+}
+const fontsOn = {SC: true};
+function setFont(l) {
+  const F = FONT[l] || 'SC';
+  if (!fontsOn[F]) { fontsOn[F] = true; for (const z of [12, 10, 8]) { const k = document.createElement('link'); k.rel = 'stylesheet'; k.href = `https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-${z}px-proportional-${F.toLowerCase()}@5.3.0/index.css`; document.head.appendChild(k); } }
+  const rs = document.documentElement.style;
+  for (const z of [8, 10, 12]) rs.setProperty('--f' + z, `"Fusion Pixel ${z}px Proportional ${F}","Fusion Pixel ${z}px Proportional SC",monospace`);
+}
+function applyUI() {
+  const de = document.documentElement;
+  de.lang = lang; document.title = T.title; de.style.setProperty('--plw', T.plw); setFont(lang);
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t]; });
+  document.querySelectorAll('[data-tl]').forEach(e => e.setAttribute('aria-label', T[e.dataset.tl]));
+  document.querySelectorAll('[data-tp]').forEach(e => { e.placeholder = T[e.dataset.tp]; });
+  document.querySelectorAll('[data-ax]').forEach(e => { e.textContent = T.axes[+e.dataset.ax]; });
+  $('lang').value = lang;
+  de.classList.remove('ldg');
+}
+async function setLang(l, user) {
+  if (!LANGS[l]) l = 'zh-CN';
+  await loadLang(l);
+  if (l !== 'zh-CN' && !TRC[l]) l = 'zh-CN';
+  lang = l; TR = TRC[l] || null; T = TR ? TR.ui : ZH;
+  if (user) try { localStorage.setItem('pg-lang', l); } catch (e) {}
+  applyUI(); setSnd(); renderDex();
+  if (state === 'idle') sayMode();
+  if (cur && (state === 'done' || state === 'reveal')) showInstant(cur);
+}
+
+/* 分享链接：#觉醒码；名字查询的卡在后面加 -名字的 UTF-8 十六进制，打开时校验名字和码对得上才显示名字 */
+const hexName = s => [...new TextEncoder().encode(s)].map(b => b.toString(16).padStart(2, '0')).join('');
+const unhex = h => { try { return new TextDecoder('utf-8', {fatal: true}).decode(new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)))); } catch (e) { return null; } };
+function shareURL(c) {
+  let base = SITE_URL;
+  try { if (window.top === window && /^https?:$/.test(location.protocol)) base = location.href.split('#')[0]; } catch (e) {}
+  return base + '#' + c.code.toLowerCase() + (c.who.m === 's' ? '-' + hexName(c.who.nm) : '');
+}
+let shared = null;
+
+/* ================= 声音 ================= */
+let AC = null, muted = false, hum = null;
+try { muted = localStorage.getItem('pg-mute') === '1'; } catch (e) {}
+const au = () => { if (muted) return null; if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; };
+function tone(f, d, type = 'square', v = .05, f2 = 0, delay = 0) {
+  const a = au(); if (!a) return;
+  const t0 = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
+  g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + d + .02);
+}
+function noise(d, v = .12) {
+  const a = au(); if (!a) return;
+  const b = a.createBuffer(1, Math.floor(a.sampleRate * d), a.sampleRate), ch = b.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 2;
+  const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = v; s.connect(g).connect(a.destination); s.start();
+}
+function humStart() { const a = au(); if (!a || hum) return; const o = a.createOscillator(), g = a.createGain(); o.type = 'sawtooth'; o.frequency.value = 70; g.gain.value = .025; o.connect(g).connect(a.destination); o.start(); hum = {o, g}; }
+function humSet(c) { if (hum && AC) hum.o.frequency.setTargetAtTime(70 + c * c * 420, AC.currentTime, .03); }
+function humStop() { if (!hum) return; try { hum.g.gain.setTargetAtTime(.0001, AC.currentTime, .05); hum.o.stop(AC.currentTime + .3); } catch (e) {} hum = null; }
+const NOTE = n => 440 * 2 ** ((n - 69) / 12);
+function jingle(ti) {
+  const seqs = [[72,76,79],[72,76,79,84],[72,76,79,84,88],[67,72,76,79,84,88,91],[60,67,72,76,79,84,88,91,96],[60,64,67,72,76,79,84,88,91,96,100]];
+  seqs[ti].forEach((n, i) => { tone(NOTE(n), .18, 'square', .05, 0, i * .08); if (ti >= 3) tone(NOTE(n - 12), .2, 'triangle', .06, 0, i * .08); });
+}
+const blip = (f = 900) => tone(f, .03, 'square', .025);
+const setSnd = () => { $('snd').setAttribute('aria-pressed', !muted); $('snd').textContent = muted ? T.sndOff : T.sndOn; };
+$('snd').onclick = () => { muted = !muted; if (muted) humStop(); setSnd(); try { localStorage.setItem('pg-mute', muted ? '1' : '0'); } catch (e) {} };
+setSnd();
+
+/* ================= 像素绘制工具 ================= */
+const ring = (ctx, cx, cy, rx, ry, dash = 0, skip = 0) => { const n = Math.ceil(6.2832 * Math.max(rx, ry) * 1.4); for (let i = 0; i < n; i++) { if (dash && Math.floor(i / dash) % 2) continue; if (skip && i % skip) continue; const a = i / n * 6.2832; ctx.fillRect(Math.round(cx + Math.cos(a) * rx), Math.round(cy + Math.sin(a) * ry), 1, 1); } };
+const line = (ctx, x0, y0, x1, y1) => { x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1); const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy, k = 0; while (k++ < 600) { ctx.fillRect(x0, y0, 1, 1); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } };
+const mkGlyph = r => { const g = []; for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) if (r() < .45) { g.push([x, y]); if (x < 2) g.push([4 - x, y]); } return g; };
+const glyph = (ctx, g, x, y) => { x = Math.round(x) - 2; y = Math.round(y) - 2; for (const [a, b] of g) ctx.fillRect(x + a, y + b, 1, 1); };
+const checker = (ctx, col) => { const c = document.createElement('canvas'); c.width = c.height = 2; const k = c.getContext('2d'); k.fillStyle = col; k.fillRect(0, 0, 1, 1); k.fillRect(1, 1, 1, 1); return ctx.createPattern(c, 'repeat'); };
+const hueAt = (tm, i) => `hsl(${Math.round(tm * 60 + i * 50) % 360} 95% 68%)`;
+
+/* ================= 祭坛场景 ================= */
+const stage = $('stage'), si = $('si'), sc = $('scene'), sx = sc.getContext('2d');
+let S = 3, W = 0, H = 0, cx = 0, cy = 0, rx = 0, ry = 0, bg = null, stars = [];
+const runeG = (() => { const r = rngK('00c0ffee12345678'); return Array.from({length: 18}, () => mkGlyph(r)); })();
+const LV = TIERS.map(t => t.c);
+let state = 'idle', charge = 0, holding = false, lvl = 0, a0 = 0, flashA = 0, flashC = '#fff', shakeB = 0, shock = -1;
+let parts = [], motes = [], pending = null, cur = null, skip = false, mode = 'rand', runes = [];
+function setState(s) { state = s; stage.dataset.s = s; }
+
+function layout() {
+  const cw = si.clientWidth, ch = si.clientHeight;
+  S = cw >= 700 ? 3 : 2; W = Math.ceil(cw / S); H = Math.ceil(ch / S);
+  for (const cv of [sc, $('fx')]) { cv.width = W; cv.height = H; cv.style.width = W * S + 'px'; cv.style.height = H * S + 'px'; }
+  rx = Math.round(Math.min(cw * .36, 200) / S); ry = Math.round(rx * .38);
+  cx = Math.round(W / 2); cy = Math.round(Math.min(ch * .38, 250) / S);
+  const hz = cy - ry * 2;
+  bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+  const b = bg.getContext('2d'), bands = ['#0a0720','#100b2a','#171034','#1f1640'];
+  const bh = Math.max(1, Math.ceil(hz / bands.length));
+  bands.forEach((c, i) => { b.fillStyle = c; b.fillRect(0, i * bh, W, bh + 1); if (i) { b.fillStyle = bands[i - 1]; for (let y = i * bh; y < i * bh + 3; y++) for (let x = (y % 2); x < W; x += 2) if (y - i * bh < 2 || x % 4 === 0) b.fillRect(x, y, 1, 1); } });
+  b.fillStyle = '#140e2a'; b.fillRect(0, hz, W, H - hz);
+  b.fillStyle = '#2a2050'; b.fillRect(0, hz, W, 1);
+  b.fillStyle = '#1d1540';
+  for (let k = 1, y = hz; y < H; k++) { y += k * 2 + 1; b.fillRect(0, y, W, 1); }
+  for (let i = -10; i <= 10; i++) line(b, cx + i * 6, hz, cx + i * W * .18, H + 2);
+  const r = rngK('0000000000000063'); stars = Array.from({length: Math.round(W * hz / 260)}, () => ({x: Math.floor(r() * W), y: Math.floor(r() * (hz - 2)), p: r() * 6.28, f: .5 + r() * 2, big: r() < .12}));
+}
+const siRO = new ResizeObserver(layout); siRO.observe(si);
+
+function drawScene(tm, dt) {
+  if (!W) return;
+  const col = lvl >= 5 ? hueAt(tm, 0) : LV[lvl];
+  sx.drawImage(bg, 0, 0);
+  const stm = state === 'omen' && cine && cine.freeze ? cine.ft : tm;
+  for (const s of stars) { const v = Math.sin(stm * s.f + s.p); if (v < -.3) continue; sx.fillStyle = v > .7 ? '#fff' : '#8b80c0'; sx.fillRect(s.x, s.y, 1, 1); if (s.big && v > .6) { sx.fillRect(s.x - 1, s.y, 3, 1); sx.fillRect(s.x, s.y - 1, 1, 3); } }
+  const done = state === 'reveal' || state === 'done', om = state === 'omen' && cine;
+  if (!(om && cine.freeze)) a0 += dt * (done ? .08 : om ? .6 : .25 + charge * charge * 6);
+  cineBack(tm, dt, col);
+  const pw = state === 'charging' ? Math.max(0, charge - .3) / .7 : om ? cine.pw : (state === 'sealed' || state === 'opening') ? .8 : 0;
+  if (pw > 0) {
+    const w = Math.max(1, Math.round(rx * .55 * pw)), wc = Math.max(1, Math.round(w * .35));
+    sx.fillStyle = checker(sx, col); sx.fillRect(cx - w, 0, w * 2, cy);
+    sx.fillStyle = state === 'charging' && charge > .9 ? '#fff' : col; sx.globalAlpha = .9; sx.fillRect(cx - wc, 0, wc * 2, cy); sx.globalAlpha = 1;
+  }
+  if (!done) {
+    const dim = '#3a2f6e';
+    sx.fillStyle = col; ring(sx, cx, cy, rx, ry); ring(sx, cx, cy, rx + 3, ry + 1, 0, 2);
+    ring(sx, cx, cy, rx * .62, ry * .62, 3);
+    const n = 18, lit = state === 'charging' ? Math.floor(charge * n + .01) : state === 'idle' ? -1 : n;
+    const useTxt = runes.length && (state === 'idle' || state === 'charging');
+    if (useTxt) { sx.font = '8px ' + getComputedStyle(document.body).getPropertyValue('--f8'); sx.textAlign = 'center'; sx.textBaseline = 'middle'; }
+    for (let i = 0; i < n; i++) {
+      const a = a0 + i / n * 6.2832, px = cx + Math.cos(a) * rx * .82, py = cy + Math.sin(a) * ry * .82;
+      const on = lit === -1 ? Math.sin(tm * 2 - i * .7) > .55 : i < lit;
+      sx.fillStyle = on ? (lvl >= 5 ? hueAt(tm, i) : col) : dim;
+      if (useTxt) sx.fillText(runes[i % runes.length], Math.round(px), Math.round(py)); else glyph(sx, runeG[i], px, py);
+    }
+    sx.fillStyle = col;
+    const pts = []; for (let k = 0; k < 7; k++) { const a = -a0 * .6 + (k * 3 % 7) / 7 * 6.2832; pts.push([cx + Math.cos(a) * rx * .58, cy + Math.sin(a) * ry * .58]); }
+    for (let k = 0; k < 7; k++) line(sx, ...pts[k], ...pts[(k + 1) % 7]);
+    if (Math.random() < dt * (state === 'charging' ? 6 : 10)) motes.push({x: cx + (Math.random() - .5) * rx * 1.6, y: cy + (Math.random() - .5) * ry, v: 8 + Math.random() * 14, l: 1});
+    if (state === 'charging') for (let k = 0; k < dt * (30 + charge * 220); k++) { const a = Math.random() * 6.2832, d = Math.max(W, H) * .6; parts.push({x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d * .7, s: 30 + Math.random() * 40}); }
+  }
+  sx.fillStyle = col;
+  motes = motes.filter(m => { m.y -= m.v * dt; m.l -= dt * .5; if (m.l > 0 && (m.l > .3 || Math.sin(tm * 30 + m.x) > 0)) sx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1); return m.l > 0; });
+  parts = parts.filter(p => { const dx = cx - p.x, dy = cy - p.y, d = Math.hypot(dx, dy); if (d < 3 || state !== 'charging') return false; p.s += dt * 120; p.x += dx / d * p.s * dt; p.y += dy / d * p.s * dt; sx.fillRect(Math.round(p.x), Math.round(p.y), d > 40 ? 1 : 2, d > 40 ? 1 : 2); return true; });
+  cineFront(tm, dt, col);
+  if (shock >= 0) { shock += dt * 1.6; sx.fillStyle = '#fff'; ring(sx, cx, cy, rx * (1 + shock * 3), ry * (1 + shock * 3), 0, shock > .5 ? 2 : 0); if (shock > 1) shock = -1; }
+  if (flashA > 0) { sx.globalAlpha = Math.min(1, flashA); sx.fillStyle = flashC; sx.fillRect(0, 0, W, H); sx.globalAlpha = 1; flashA -= dt * 2.4; }
+  const amp = reduce ? 0 : (state === 'charging' ? charge * charge * 2.2 : 0) + shakeB;
+  shakeB = Math.max(0, shakeB - dt * 6);
+  si.style.transform = amp > .2 ? `translate(${Math.round((Math.random() - .5) * amp) * S}px,${Math.round((Math.random() - .5) * amp) * S}px)` : '';
+}
+
+/* ================= 降临演出（史诗及以上） =================
+   充能时法阵最多亮到史诗紫；爆发后按稀有度逐级“升格”：
+   史诗 光柱+涟漪 → 传说 骤停、心跳、炸成金色、光芒与光雨、盖章“传说”
+   → 神话 再次骤停、红色心跳、闪电、星空被吸入、盖章“神话”
+   → 奇迹 全黑静音、白点裂开、白光与彩虹、逐字“奇迹” */
+let cine = null;
+const CINE_END = [0, 0, 1.3, 3.1, 4.8, 7.0];
+function startCine(c) {
+  const ti = c.ti, ev = [], at = (t, fn) => ev.push({t, fn});
+  cine = {c, ti, t0: performance.now(), ev, pw: 0, pwT: 0, dim: 0, dimT: 0, rays: 0, raysT: 0, rain: false, drops: [], rip: [], bolts: [], warp: 0, warpT: 0, pulse: 0, pulseC: '#fff', freeze: false, ft: 0, black: 0, line: -1, stamp: null};
+  const C = cine, ripple = (n = 1, gap = .12) => { for (let i = 0; i < n; i++) C.rip.push({r: -i * gap}); };
+  const freeze = () => { C.freeze = true; C.ft = performance.now() / 1000; };
+  const beat = (col, v = .16) => { C.pulse = 1; C.pulseC = col; shakeB = 3; tone(62, .14, 'triangle', v); tone(52, .16, 'triangle', v, 0, .17); };
+  // 史诗：紫色光柱落下，法阵涟漪
+  at(0, () => { lvl = 2; C.pwT = .6; C.dimT = .25; ripple(); [67, 71, 74, 79].forEach((n, i) => tone(NOTE(n), .16, 'triangle', .06, 0, i * .09)); });
+  at(.35, () => ripple());
+  at(.7, () => { ripple(); if (ti === 2) tone(NOTE(86), .3, 'square', .05); });
+  if (ti >= 3) {
+    // 骤停 → 金色
+    at(.95, () => { freeze(); C.dimT = .78; C.pwT = .12; beat('#ffffff', .12); });
+    at(1.3, () => { C.freeze = false; lvl = 3; flashA = 1.1; flashC = LV[3]; shock = 0; shakeB = 7; C.pwT = 1; C.raysT = 1; C.rain = true; C.dimT = .45; ripple(2);
+      noise(.5, .16); tone(55, .6, 'triangle', .12, 38); [72, 76, 79, 84].forEach((n, i) => tone(NOTE(n), .4, 'square', .05, 0, .05 + i * .07)); });
+    if (ti === 3) at(1.6, () => stampOn((T.stamp || T.tiers)[3], 'gold'));
+  }
+  if (ti >= 4) {
+    // 再次骤停 → 红色神话
+    at(2.05, () => { freeze(); C.raysT = 0; C.rain = false; C.dimT = .9; C.pwT = .08; beat('#ff4d6d'); });
+    at(2.45, () => beat('#ff4d6d', .2));
+    at(2.85, () => { C.freeze = false; lvl = 4; flashA = 1.2; flashC = LV[4]; shock = 0; shakeB = 10; C.pwT = 1.25; C.raysT = 1; C.rain = true; C.dimT = .55; C.warpT = 1; ripple(3); bolts(4);
+      noise(.9, .22); tone(40, 1.1, 'sawtooth', .07, 30); [69, 72, 76].forEach((n, i) => tone(NOTE(n), .3, 'square', .05, 0, i * .06)); [72, 76, 79, 84, 88].forEach((n, i) => tone(NOTE(n), .35, 'square', .05, 0, .3 + i * .07)); });
+    at(3.0, () => { bolts(2); noise(.3, .12); });
+    at(3.25, () => { bolts(2); noise(.3, .1); });
+    if (ti === 4) at(3.3, () => stampOn((T.stamp || T.tiers)[4], 'glitch'));
+  }
+  if (ti >= 5) {
+    // 全黑静音 → 裂缝 → 彩虹奇迹
+    at(3.55, () => { freeze(); C.black = 1; C.raysT = C.rays = 0; C.rain = false; C.warpT = C.warp = 0; C.rip = []; C.bolts = []; C.drops = []; shakeB = 0; });
+    at(4.35, () => { C.line = 0; tone(300, .6, 'triangle', .05, 2400); });
+    at(4.95, () => { C.freeze = false; C.black = 0; C.line = -1; lvl = 5; flashA = 1.8; flashC = '#ffffff'; shock = 0; shakeB = 12; C.pwT = 1.3; C.raysT = 1; C.rain = true; C.dimT = .5; C.warpT = -1; ripple(6, .1);
+      noise(1, .2); tone(36, 1.4, 'triangle', .14, 30); [60, 64, 67, 72, 76, 79, 84, 88, 91, 96].forEach((n, i) => { tone(NOTE(n), .5, 'square', .045, 0, .1 + i * .06); tone(NOTE(n - 12), .6, 'triangle', .05, 0, .1 + i * .06); }); });
+    at(5.3, () => stampOn((T.stamp || T.tiers)[5], 'rainbow'));
+  }
+  at(CINE_END[ti], endCine);
+  setState('omen');
+}
+function stampOn(txt, kind) { cine.stamp = {txt, kind, t: performance.now() / 1000}; shakeB = Math.max(shakeB, 6); noise(.25, .14); tone(NOTE(48), .5, 'square', .06); }
+function bolts(n) {
+  for (let k = 0; k < n; k++) {
+    const pts = []; let x = cx + (Math.random() - .5) * W * .9; const y1 = cy - ry * .3;
+    for (let i = 0; i <= 10; i++) { const y = y1 * i / 10; pts.push([x, y]); x += (cx + (Math.random() - .5) * rx * .6 - x) / (10 - i + 1) + (Math.random() - .5) * 14; }
+    cine.bolts.push({pts, l: .22 + Math.random() * .12});
+  }
+}
+function stepCine() {
+  if (!cine) return;
+  const e = (performance.now() - cine.t0) / 1000;
+  while (cine && cine.ev.length && cine.ev[0].t <= e) cine.ev.shift().fn();
+}
+function endCine() {
+  const c = cine.c; cine = null; lvl = Math.min(c.ti, 5);
+  prepBack(c); toSealed();
+}
+function skipCine() {
+  if (!cine) return;
+  const c = cine.c; cine = null; lvl = Math.min(c.ti, 5); flashA = .8; flashC = c.ti >= 5 ? '#fff' : LV[c.ti];
+  prepBack(c); toSealed();
+}
+const ease = (v, to, dt, k = 6) => v + (to - v) * Math.min(1, dt * k);
+// 背景层：光芒（演出中，以及揭晓后传说以上的卡背后）
+function cineBack(tm, dt, col) {
+  let ox = cx, oy = cy, a = 0, rb = lvl >= 5;
+  if (state === 'omen' && cine) { cine.rays = ease(cine.rays, cine.raysT, dt, 4); a = cine.rays; }
+  else if ((state === 'reveal' || state === 'done') && cur && cur.ti >= 3 && !reduce) {
+    const r = $('cw').getBoundingClientRect(), q = si.getBoundingClientRect(); if (!r.width) return;
+    ox = (r.left + r.width / 2 - q.left) / S; oy = (r.top + r.height / 2 - q.top) / S; a = .55; rb = cur.ti >= 5; col = rb ? col : cur.tier.c;
+    if (Math.random() < dt * (6 + cur.ti * 6)) motes.push({x: ox + (Math.random() - .5) * 140, y: oy + 70 + Math.random() * 20, v: 6 + Math.random() * 10, l: 1.6});
+  }
+  if (a < .02) return;
+  const n = 12, R = Math.max(W, H) * 1.2, rot = tm * .35;
+  for (let i = 0; i < n; i++) {
+    const t = rot + i / n * 6.2832, w = .11;
+    sx.fillStyle = checker(sx, rb ? hueAt(tm, i) : col); sx.globalAlpha = a * (i % 2 ? .35 : .6);
+    sx.beginPath(); sx.moveTo(ox, oy); sx.lineTo(ox + Math.cos(t - w) * R, oy + Math.sin(t - w) * R); sx.lineTo(ox + Math.cos(t + w) * R, oy + Math.sin(t + w) * R); sx.closePath(); sx.fill();
+  }
+  sx.globalAlpha = 1;
+}
+// 前景层：变暗、涟漪、光雨、闪电、星空吸入、心跳、全黑与裂缝、盖章
+function cineFront(tm, dt, col) {
+  if (state !== 'omen' || !cine) return;
+  const C = cine, rb = lvl >= 5;
+  stepCine(); if (!cine) return;
+  C.pw = ease(C.pw, C.pwT, dt, 8); C.dim = ease(C.dim, C.dimT, dt, 5); C.warp = ease(C.warp, C.warpT, dt, 3);
+  // 星空被吸向法阵（神话）/ 绕法阵旋转（奇迹）
+  if (Math.abs(C.warp) > .05) for (const s of stars) {
+    const dx = cx - s.x, dy = cy - s.y, k = .18 * Math.abs(C.warp);
+    sx.fillStyle = rb ? hueAt(tm, s.x) : '#ffffff';
+    if (C.warp > 0) line(sx, s.x, s.y, s.x + dx * k, s.y + dy * k);
+    else { const a = Math.atan2(-dy, -dx) + 1.5708, d = Math.hypot(dx, dy) * k * .5; line(sx, s.x, s.y, s.x + Math.cos(a) * d, s.y + Math.sin(a) * d); }
+  }
+  if (C.dim > .01) { sx.globalAlpha = C.dim * .85; sx.fillStyle = '#05030c'; sx.fillRect(0, 0, W, H); sx.globalAlpha = 1;
+    // 变暗后重画法阵外圈，让它在黑暗里发光
+    sx.fillStyle = col; ring(sx, cx, cy, rx, ry); ring(sx, cx, cy, rx * .62, ry * .62, 3);
+    if (C.pw > .05) { const wc = Math.max(1, Math.round(rx * .55 * C.pw * .35)); sx.fillStyle = col; sx.globalAlpha = .9; sx.fillRect(cx - wc, 0, wc * 2, cy); sx.globalAlpha = 1; } }
+  C.rip = C.rip.filter(p => { p.r += dt * 1.3; if (p.r < 0) return true; const k = 1 + p.r * 2.6; sx.fillStyle = rb ? hueAt(tm, p.r * 9) : col; ring(sx, cx, cy, rx * k, ry * k, p.r > .5 ? 2 : 0, p.r > .7 ? 2 : 0); return p.r < 1; });
+  if (C.rain && C.drops.length < 260) for (let k = 0; k < dt * 160; k++) C.drops.push({x: Math.random() * W, y: -2, v: 26 + Math.random() * 46, c: Math.random()});
+  C.drops = C.drops.filter(d => { d.y += d.v * dt; sx.fillStyle = rb ? hueAt(tm, d.x) : d.c < .25 ? '#ffffff' : col; sx.fillRect(Math.round(d.x), Math.round(d.y), 1, d.c < .5 ? 2 : 1); return d.y < H; });
+  C.bolts = C.bolts.filter(b => { b.l -= dt; if (Math.sin(tm * 70 + b.pts[0][0]) > -.2) { for (let i = 0; i < b.pts.length - 1; i++) { sx.fillStyle = col; line(sx, b.pts[i][0] + 1, b.pts[i][1], b.pts[i + 1][0] + 1, b.pts[i + 1][1]); sx.fillStyle = '#ffffff'; line(sx, ...b.pts[i], ...b.pts[i + 1]); } } return b.l > 0; });
+  if (C.pulse > .01) { sx.globalAlpha = C.pulse * .35; sx.fillStyle = C.pulseC; sx.fillRect(0, 0, W, H); sx.globalAlpha = 1; sx.fillStyle = C.pulseC; ring(sx, cx, cy, rx * (1.6 - C.pulse * .5), ry * (1.6 - C.pulse * .5)); C.pulse -= dt * 3; }
+  if (C.black > 0) {
+    sx.fillStyle = '#000'; sx.fillRect(0, 0, W, H);
+    if (C.line < 0) { if (Math.sin(tm * 9) > 0) { sx.fillStyle = '#fff'; sx.fillRect(cx, cy, 1, 1); } }
+    else { C.line += dt / .6; const h = Math.round(H * Math.min(1, C.line ** 2)), w = C.line > .8 ? 2 : 1; sx.fillStyle = '#fff'; sx.fillRect(cx - (w >> 1), cy - h, w, h * 2); if (Math.random() < .5) { sx.fillStyle = hueAt(tm, 0); sx.fillRect(cx + w, cy - (h >> 1), 1, h); } }
+  }
+  if (C.stamp) drawStamp(tm, C.stamp);
+}
+function drawStamp(tm, st) {
+  const e = tm - st.t, f = getComputedStyle(document.body).getPropertyValue('--f12');
+  // 汉字、假名、谚文按全角等宽排，字母按 0.72 个字宽；不依赖 measureText（字体未就绪时宽度会算错，字会叠在一起）
+  const chs = [...st.txt], cwid = chs.map(ch => vw(ch) === 1 ? 1.25 : .72), sum = cwid.reduce((a, b) => a + b, 0);
+  const base = Math.min(W >= 300 ? 36 : 24, Math.floor(W * .92 / sum)), sz = e < .06 ? base * 3 : e < .12 ? base * 2 : base;
+  const n = st.kind === 'rainbow' ? Math.min(chs.length, Math.floor(e / Math.min(.28, 1.2 / chs.length)) + 1) : chs.length;
+  const y = Math.round(cy + ry * .2);
+  sx.font = `${sz}px ${f}`; sx.textAlign = 'center'; sx.textBaseline = 'middle';
+  const x0 = Math.round(cx - sz * sum / 2);
+  // 横幅：从中间向两边展开
+  const bw = Math.round(W * Math.min(1, e / .2)), bh = Math.round(base * 1.5), by = y - (bh >> 1), bc2 = st.kind === 'rainbow' ? hueAt(tm, 5) : st.kind === 'glitch' ? '#ff4d6d' : '#ffcd38';
+  sx.globalAlpha = .7; sx.fillStyle = '#05030c'; sx.fillRect(cx - (bw >> 1), by, bw, bh); sx.globalAlpha = 1;
+  sx.fillStyle = bc2; sx.fillRect(cx - (bw >> 1), by - 2, bw, 1); sx.fillRect(cx - (bw >> 1), by + bh + 1, bw, 1);
+  let x = x0;
+  for (let i = 0; i < n; i++) {
+    const ch = chs[i], w = sz * cwid[i], px = Math.round(x + w / 2);
+    let jx = 0; if (st.kind === 'glitch' && Math.random() < .25) jx = Math.round((Math.random() - .5) * 6);
+    sx.fillStyle = '#140c24'; for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2], [3, 3]]) sx.fillText(ch, px + dx + jx, y + dy);
+    if (st.kind === 'glitch') { sx.fillStyle = '#00e5ff'; sx.fillText(ch, px + 2 + jx, y); sx.fillStyle = '#ff004d'; sx.fillText(ch, px - 2 + jx, y); }
+    sx.fillStyle = st.kind === 'rainbow' ? hueAt(tm, i * 2) : st.kind === 'glitch' ? '#ffffff' : '#ffcd38';
+    sx.fillText(ch, px + jx, y);
+    if (st.kind === 'gold' && Math.sin(tm * 6 - i) > .6) { sx.fillStyle = '#fff'; sx.fillRect(px - 1, y - sz * .3, 2, 2); }
+    x += w;
+  }
+  const tag = {gold: 'SSR', glitch: 'UR', rainbow: 'X'}[st.kind];
+  sx.font = `8px ${getComputedStyle(document.body).getPropertyValue('--f8')}`; sx.fillStyle = st.kind === 'rainbow' ? hueAt(tm, 3) : '#ffffff';
+  sx.fillText(tag, cx, Math.round(y - base * .75 - 8));
+}
+
+/* ================= 卡面插画 ================= */
+const ac = $('art'), ax = ac.getContext('2d');
+let art = null;
+function setupArt(c) {
+  const r = rngK(key64('art|' + c.key)), nr = 2 + Math.min(c.ti, 4);
+  art = {c, rings: Array.from({length: nr}, (_, i) => ({rad: 27 - i * (16 / nr), kind: i === 1 ? 'rune' : ['line','dash','dot'][Math.floor(r() * 3)], sp: (.2 + r() * .6) * (r() < .5 ? -1 : 1)})),
+    star: 5 + Math.floor(r() * 4), g: Array.from({length: 10}, () => mkGlyph(r)),
+    p: Array.from({length: 18 + c.ti * 8}, () => ({x: r() * 112, y: r() * 60, v: 6 + r() * 14, ph: r() * 6.28, a: r() * 6.28, d: 14 + r() * 30}))};
+}
+function drawArt(tm, dt) {
+  if (!art) return;
+  const {c} = art, col = c.ti >= 4 ? hueAt(tm, 2) : c.T.c, k = c.T.p;
+  ax.fillStyle = '#0b0818'; ax.fillRect(0, 0, 112, 60);
+  ax.fillStyle = col;
+  for (const p of art.p) {
+    let x = p.x, y = p.y, on = true;
+    if (k === 'rise') { p.y -= p.v * dt; if (p.y < 0) { p.y = 60; p.x = Math.random() * 112; } on = Math.sin(tm * 12 + p.ph) > -.3; }
+    else if (k === 'fall') { p.y += p.v * dt * .6; if (p.y > 60) { p.y = 0; p.x = Math.random() * 112; } x = p.x + Math.sin(tm + p.ph) * 2; }
+    else if (k === 'orbit') { p.a += dt * (p.ph > 3.14 ? .8 : -.8); x = 56 + Math.cos(p.a) * p.d * 1.6; y = 30 + Math.sin(p.a) * p.d * .8; }
+    else if (k === 'drift') { p.x = (p.x + Math.cos(p.a) * p.v * dt * .4 + 112) % 112; p.y = (p.y + Math.sin(p.a) * p.v * dt * .4 + 60) % 60; p.a += dt * (p.ph - 3.14) * .2; x = p.x; y = p.y; }
+    else if (k === 'twinkle') on = Math.sin(tm * 3 + p.ph) > .6;
+    else if (k === 'spark') on = Math.sin(tm * 9 + p.ph * 5) > .85;
+    if (k === 'ring') continue;
+    if (on) ax.fillRect(Math.round(x), Math.round(y), 1, 1);
+  }
+  if (k === 'ring') for (let i = 0; i < 3; i++) { const l = (tm * .35 + i / 3) % 1; ring(ax, 56, 30, l * 56, l * 56, 0, l > .6 ? 2 : 0); }
+  if (k === 'spark' && Math.sin(tm * 4) > .7) { const a = tm * 7 % 6.28; let px = 56, py = 30; for (let j = 0; j < 5; j++) { const nx = 56 + Math.cos(a + (Math.random() - .5) * .6) * (j + 1) * 9, ny = 30 + Math.sin(a + (Math.random() - .5) * .6) * (j + 1) * 5; line(ax, px, py, nx, ny); px = nx; py = ny; } }
+  art.rings.forEach((g, i) => {
+    ax.fillStyle = c.ti >= 4 ? hueAt(tm, i) : col; const rot = tm * g.sp;
+    if (g.kind === 'line') ring(ax, 56, 30, g.rad, g.rad);
+    else if (g.kind === 'dash') ring(ax, 56, 30, g.rad, g.rad, 2);
+    else if (g.kind === 'dot') for (let j = 0; j < 12; j++) { const a = rot + j / 12 * 6.2832; ax.fillRect(Math.round(56 + Math.cos(a) * g.rad), Math.round(30 + Math.sin(a) * g.rad), 1, 1); }
+    else { ring(ax, 56, 30, g.rad, g.rad); for (let j = 0; j < 8; j++) { const a = rot + j / 8 * 6.2832; glyph(ax, art.g[j], 56 + Math.cos(a) * (g.rad - 4), 30 + Math.sin(a) * (g.rad - 4)); } }
+  });
+  ax.fillStyle = '#fff';
+  const n = art.star, kk = n >= 7 ? 3 : 2, pts = [];
+  for (let j = 0; j < n; j++) { const a = -tm * .3 + (j * kk % n) / n * 6.2832 - 1.5708; pts.push([56 + Math.cos(a) * 10, 30 + Math.sin(a) * 10]); }
+  for (let j = 0; j < n; j++) line(ax, ...pts[j], ...pts[(j + 1) % n]);
+}
+
+/* ================= 卡背与封印 ================= */
+const bc = $('back'), bx = bc.getContext('2d');
+let backBase = null;
+function drawBack(col) {
+  bx.fillStyle = '#231a4a'; bx.fillRect(0, 0, 100, 140);
+  bx.fillStyle = '#2e2360';
+  for (let y = 0; y < 140; y++) for (let x = 0; x < 100; x++) if ((x + y) % 10 === 0 || (x - y + 1000) % 10 === 0) bx.fillRect(x, y, 1, 1);
+  bx.fillStyle = '#06040e'; bx.fillRect(0, 0, 100, 2); bx.fillRect(0, 138, 100, 2); bx.fillRect(0, 0, 2, 140); bx.fillRect(98, 0, 2, 140);
+  bx.fillStyle = col; bx.fillRect(5, 5, 90, 1); bx.fillRect(5, 134, 90, 1); bx.fillRect(5, 5, 1, 130); bx.fillRect(94, 5, 1, 130);
+  bx.fillStyle = '#140e2a'; for (let r = 0; r < 26; r++) ring(bx, 50, 70, r, r);
+  bx.fillStyle = col; ring(bx, 50, 70, 26, 26); ring(bx, 50, 70, 30, 30, 2); ring(bx, 50, 70, 18, 18);
+  const pts = []; for (let k = 0; k < 6; k++) { const a = (k * 2 % 6) / 6 * 6.2832 - 1.5708; pts.push([50 + Math.cos(a) * 18, 70 + Math.sin(a) * 18]); }
+  line(bx, ...pts[0], ...pts[1]); line(bx, ...pts[1], ...pts[2]); line(bx, ...pts[2], ...pts[0]);
+  const p2 = pts.map(([x, y]) => [100 - x, 140 - y]); line(bx, ...p2[0], ...p2[1]); line(bx, ...p2[1], ...p2[2]); line(bx, ...p2[2], ...p2[0]);
+  glyph(bx, runeG[3], 50, 70);
+  for (let i = 0; i < 8; i++) glyph(bx, runeG[i + 5], 50 + Math.cos(i / 8 * 6.2832) * 38, 70 + Math.sin(i / 8 * 6.2832) * 38);
+  backBase = bx.getImageData(0, 0, 100, 140);
+}
+
+// 每个主题一张「侵蚀图」T：值越小的像素越早消失；L 是点击蓄力时先亮起的区域（默认同 T）
+const BW = 100, BH = 140, BN = BW * BH;
+const vnoise = (r, cell) => { const gw = Math.ceil(BW / cell) + 2, gh = Math.ceil(BH / cell) + 2, g = Array.from({length: gw * gh}, r);
+  return (x, y) => { const fx = x / cell, fy = y / cell, ix = Math.floor(fx), iy = Math.floor(fy), u = fx - ix, v = fy - iy, a = g[iy * gw + ix], b = g[iy * gw + ix + 1], c = g[(iy + 1) * gw + ix], d = g[(iy + 1) * gw + ix + 1];
+    return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v; }; };
+const BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+function sealField(th, key) {
+  const r = rngK(key64('seal|' + key)), T = new Float32Array(BN); let L = null;
+  const n = vnoise(r, 12), n6 = vnoise(r, 6), Dm = Math.hypot(50, 70);
+  let extra;
+  if (th === '冰') { extra = Array.from({length: 18}, () => [r() * BW, r() * BH, r()]); L = new Float32Array(BN); }
+  else if (th === '雷') { extra = []; let x = 50; for (let y = 0; y < BH; y += 10) { extra.push(x); x = Math.max(25, Math.min(75, x + (r() - .5) * 26)); } extra.push(x); }
+  else if (th === '影') { extra = []; let v = r(); for (let x = 0; x < BW; x++) { v = Math.max(0, Math.min(1, v + (r() - .5) * .5)); extra.push(v); } }
+  else if (th === '梦') { extra = []; for (let gy = -1; gy < 11; gy++) for (let gx = -1; gx < 8; gx++) extra.push([gx * 15 + 7 + (r() - .5) * 8, gy * 15 + 7 + (r() - .5) * 8, 12 + r() * 7, r() * .82]); }
+  else if (th === '声' || th === '物') extra = Array.from({length: 400}, r);
+  else if (th === '因') { extra = []; for (let k = 0; k < 8; k++) extra.push([10 + r() * 80, 8 + (k + r() * .8) / 8 * 124]); for (let k = extra.length - 1; k > 0; k--) if (r() < .35) { const j = k - 1; [extra[k][0], extra[j][0]] = [extra[j][0], extra[k][0]]; } L = new Float32Array(BN); }
+  for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) {
+    const i = y * BW + x, dx = x - 49.5, dy = y - 69.5, d = Math.hypot(dx, dy);
+    let t;
+    switch (th) {
+      case '时': t = ((Math.atan2(dx, -dy) + 6.2832) % 6.2832) / 6.2832 * .93 + d / Dm * .07; break;
+      case '空': t = Math.abs(dx) / 50 * .72 + (dy / 70) ** 2 * .2 + n(x, y) * .08; break;
+      case '心': t = d / Dm * .82 + .18 * (.5 + .5 * Math.sin(d * .5)); break;
+      case '火': t = (1 - y / 139) * .68 + n(x, y) * .32; break;
+      case '冰': { let b = 1e9, b2 = 1e9, k = 0; extra.forEach(([sx, sy], j) => { const e = (x - sx) ** 2 + (y - sy) ** 2; if (e < b) { b2 = b; b = e; k = j; } else if (e < b2) b2 = e; });
+        t = extra[k][2] * .9 + Math.sqrt(b) / 40 * .1; L[i] = Math.sqrt(b2) - Math.sqrt(b) < 1.2 ? Math.min(Math.hypot(x, y), Math.hypot(99 - x, y), Math.hypot(x, 139 - y), Math.hypot(99 - x, 139 - y)) / 70 : 1; break; }
+      case '雷': { const fy = y / 10, j = Math.floor(fy), bxp = extra[j] + (extra[j + 1] - extra[j]) * (fy - j); t = Math.min(1, Math.abs(x - bxp) / 52) * .94 + n6(x, y) * .06; break; }
+      case '生': t = Math.min(Math.hypot(x, 139 - y), Math.hypot(99 - x, 139 - y), Math.hypot(x - 50, y) * 1.2) / 125 * .68 + n6(x, y) * .32; break;
+      case '物': { const k = Math.floor(y / 10) * 10 + Math.floor(x / 10); t = extra[k] * .88 + ((x % 10) + (y % 10)) / 18 * .12; break; }
+      case '感': { const ex = dx / 52, w = Math.sqrt(Math.max(.002, 1 - ex * ex)); t = Math.min(1, Math.abs(dy) / 70 / w) * .9 + Math.abs(ex) * .1; break; }
+      case '运': t = d / Dm * .55 + .45 * ((((Math.atan2(dy, dx) + 3.1416) / 6.2832) * 2 + d / 16) % 1); break;
+      case '身': t = d / Dm * .58 + n6(x, y) * .42; break;
+      case '影': t = y / 139 * .68 + extra[x] * .32; break;
+      case '梦': { t = .99; for (const [bx0, by0, br, bt] of extra) { const e = Math.hypot(x - bx0, y - by0); if (e < br) t = Math.min(t, bt + e / br * .16); } break; }
+      case '声': t = Math.abs(dy) / 70 * .58 + extra[Math.floor(x / 5)] * .42; break;
+      case '因': { let bd = 1e9, bp = 0; for (let k = 0; k < extra.length - 1; k++) { const [ax, ay] = extra[k], [bx2, by2] = extra[k + 1], vx = bx2 - ax, vy = by2 - ay, u = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy))), e = Math.hypot(x - ax - vx * u, y - ay - vy * u); if (e < bd) { bd = e; bp = (k + u) / (extra.length - 1); } }
+        t = bp * .5 + Math.min(1, bd / 40) * .5; L[i] = bd < 1.2 ? bp * .15 : 1; break; }
+      default: t = BAYER[((y >> 1) & 7) * 8 + ((x >> 1) & 7)] / 64 * .74 + y / 139 * .26;
+    }
+    T[i] = t;
+  }
+  // 拉伸到 0–1，保证每种图案都用满整段动画
+  let lo = Infinity, hi = -Infinity; for (let i = 0; i < BN; i++) { lo = Math.min(lo, T[i]); hi = Math.max(hi, T[i]); }
+  for (let i = 0; i < BN; i++) T[i] = (T[i] - lo) / (hi - lo || 1);
+  return {T, L: L || T};
+}
+const EDGE = {因:'#ff3b5c',火:'#ffe066',冰:'#ffffff',雷:'#ffffff',影:'#06040e',生:'#f0ffb0',心:'#ffd0ee',梦:'#f2e6ff'};
+const hex2 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hsl2 = (h) => { const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (.68 - .3 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return [f(0), f(8), f(4)]; };
+let seal = null, fxp = [];
+const SEAL = {taps: [1,1,2,3,3,3], dur: [800,900,1050,1300,1650,2000], pp: [.012,.025,.05,.09,.14,.22]};
+function setupSeal(c) {
+  const f = sealField(c.th, c.key);
+  seal = {c, ...f, k: 0, need: SEAL.taps[c.ti], leak: 0, leakTo: 0, p: 0, pv: 0, t0: 0, img: new ImageData(BW, BH), c1: hex2(c.T.c), c2: hex2(EDGE[c.th] || '#ffffff'), dirty: true};
+}
+function renderSeal(tm) {
+  const s = seal, o = s.img.data, b = backBase.data, band = .05, rb = s.c.ti >= 4;
+  for (let i = 0; i < BN; i++) {
+    const t = s.T[i], j = i * 4;
+    if (t < s.p) { o[j + 3] = 0; continue; }
+    let col = null;
+    if (s.p > 0 && t < s.p + band) col = t < s.p + band * .4 ? s.c2 : s.c1;
+    else if (s.L[i] < s.leak) { const x = i % BW, y = (i / BW) | 0; if (s.c.th === '因') col = s.c2; else if (s.L[i] > s.leak - .02 || ((x + y) & 1) === 0) col = s.c1; }
+    if (col && rb && col === s.c1) col = hsl2((tm * 60 + (i % BW) * 3 + ((i / BW) | 0) * 2) % 360);
+    if (col) { o[j] = col[0]; o[j + 1] = col[1]; o[j + 2] = col[2]; } else { o[j] = b[j]; o[j + 1] = b[j + 1]; o[j + 2] = b[j + 2]; }
+    o[j + 3] = 255;
+  }
+  bx.putImageData(s.img, 0, 0); s.dirty = false;
+}
+// 特效粒子画在舞台最上层，可以飞出卡牌
+const fxc = $('fx'), fxx = fxc.getContext('2d');
+let fxMap = null;
+function mapBack() { const br = bc.getBoundingClientRect(), sr = si.getBoundingClientRect(); fxMap = {ox: (br.left - sr.left) / S, oy: (br.top - sr.top) / S, k: br.width / BW / S}; }
+function spawn(px, py, c, n = 1) {
+  if (!fxMap) return;
+  const x = fxMap.ox + px * fxMap.k, y = fxMap.oy + py * fxMap.k, ocx = fxMap.ox + 50 * fxMap.k, ocy = fxMap.oy + 70 * fxMap.k, k = c.T.p;
+  for (let m = 0; m < n; m++) {
+    const q = {x, y, vx: 0, vy: 0, l: .5 + Math.random() * .7, k, sz: c.ti >= 3 && Math.random() < .3 ? 2 : 1, col: c.ti >= 4 ? null : (c.ti >= 3 && Math.random() < .3 ? '#ffffff' : c.T.c), ox: ocx, oy: ocy};
+    const a = Math.random() * 6.2832, ra = Math.atan2(y - ocy, x - ocx);
+    if (k === 'rise') { q.vx = (Math.random() - .5) * 14; q.vy = -(18 + Math.random() * 40); }
+    else if (k === 'fall') { q.vx = (Math.random() - .5) * 24; q.vy = -(Math.random() * 24); q.g = 140; }
+    else if (k === 'orbit') { q.a = ra; q.r = Math.hypot(x - ocx, y - ocy); q.w = (Math.random() < .5 ? 1 : -1) * (1.5 + Math.random() * 2); }
+    else if (k === 'drift') { q.vx = Math.cos(a) * (6 + Math.random() * 14); q.vy = Math.sin(a) * (6 + Math.random() * 14); q.l += .4; }
+    else if (k === 'spark') { q.vx = Math.cos(a) * (50 + Math.random() * 70); q.vy = Math.sin(a) * (50 + Math.random() * 70); q.l = .15 + Math.random() * .25; }
+    else if (k === 'twinkle') { q.vx = (Math.random() - .5) * 4; q.vy = (Math.random() - .5) * 4; q.ph = Math.random() * 6.28; }
+    else { q.vx = Math.cos(ra) * (40 + Math.random() * 40); q.vy = Math.sin(ra) * (40 + Math.random() * 40); }
+    fxp.push(q);
+  }
+}
+function drawFx(tm, dt) {
+  fxx.clearRect(0, 0, W, H);
+  if (!fxp.length) return;
+  fxp = fxp.filter(q => {
+    q.l -= dt; if (q.l <= 0) return false;
+    if (q.k === 'orbit') { q.a += q.w * dt; q.r += 22 * dt; q.x = q.ox + Math.cos(q.a) * q.r; q.y = q.oy + Math.sin(q.a) * q.r; }
+    else { if (q.g) q.vy += q.g * dt; if (q.k === 'drift') { q.vx *= 1 - dt; q.vy *= 1 - dt; } q.x += q.vx * dt; q.y += q.vy * dt; }
+    if (q.k === 'twinkle' && Math.sin(tm * 14 + q.ph) < 0) return true;
+    if (q.l < .2 && Math.sin(tm * 40 + q.x) < 0) return true;
+    fxx.fillStyle = q.col || hueAt(tm, q.x); fxx.fillRect(Math.round(q.x), Math.round(q.y), q.sz, q.sz);
+    return true;
+  });
+}
+function sealSfx(th, ti, ms) {
+  const d = ms / 1000;
+  switch (th) {
+    case '火': noise(d, .09); tone(70, d, 'sawtooth', .04, 180); break;
+    case '冰': for (let i = 0; i < 7; i++) tone(1600 + Math.random() * 1400, .06, 'triangle', .05, 0, i * d / 7); noise(.18, .1); break;
+    case '雷': noise(.18, .22); tone(55, .5, 'square', .07, 28); break;
+    case '时': for (let i = 0; i < 8; i++) tone(i % 2 ? 900 : 1300, .025, 'square', .05, 0, i * d / 8); break;
+    case '空': tone(160, d, 'triangle', .07, 1100); break;
+    case '心': tone(NOTE(72), d * .5, 'triangle', .06, NOTE(76)); tone(NOTE(79), d * .5, 'triangle', .05, NOTE(84), d * .5); break;
+    case '生': [67,71,74,79,83].forEach((m, i) => tone(NOTE(m), .12, 'triangle', .05, 0, i * d / 5)); break;
+    case '物': for (let i = 0; i < 10; i++) tone(300 + i * 40, .03, 'square', .05, 0, i * d / 10); break;
+    case '感': tone(1800, d, 'triangle', .05, 700); break;
+    case '运': for (let i = 0; i < 12; i++) tone(NOTE(72 + (i * 5) % 17), .04, 'square', .04, 0, i * d / 12); break;
+    case '身': tone(60, .12, 'triangle', .14); tone(55, .14, 'triangle', .14, 0, .18); noise(.2, .1); break;
+    case '影': tone(360, d, 'sawtooth', .04, 50); break;
+    case '梦': for (let i = 0; i < 6; i++) tone(500 + Math.random() * 600, .05, 'triangle', .05, 0, i * d / 6); break;
+    case '声': tone(180, d, 'square', .04, 2200); break;
+    case '因': [64, 71, 67, 74, 71, 79].forEach((m, i) => { tone(NOTE(m), .14, 'triangle', .06, 0, i * d / 6); tone(NOTE(m - 12), .3, 'triangle', .03, 0, i * d / 6 + .05); }); break;
+    default: [60,64,67,72,76,79,84].forEach((m, i) => tone(NOTE(m), .08, 'triangle', .05, 0, i * d / 7));
+  }
+  if (ti >= 3) tone(NOTE(48), d + .3, 'triangle', .07);
+}
+// 开封前的主题动作（史诗及以上才有）
+function preMove(c) {
+  if (reduce || c.ti < 2) return 0;
+  const k = {身: [[{transform: 'scale(1)'}, {transform: 'scale(1.08)'}, {transform: 'scale(1)'}, {transform: 'scale(1.14)'}, {transform: 'scale(1)'}], 520],
+    运: [[{transform: 'rotateY(0)'}, {transform: 'rotateY(720deg)'}], 560],
+    声: [[{transform: 'translateX(0)'}, {transform: 'translateX(-6px)'}, {transform: 'translateX(6px)'}, {transform: 'translateX(-6px)'}, {transform: 'translateX(6px)'}, {transform: 'translateX(0)'}], 360],
+    空: [[{transform: 'skewX(0)'}, {transform: 'skewX(8deg)'}, {transform: 'skewX(-8deg)'}, {transform: 'skewX(0)'}], 420],
+    时: [[{transform: 'rotate(0)'}, {transform: 'rotate(-4deg)'}, {transform: 'rotate(4deg)'}, {transform: 'rotate(0)'}], 420]}[c.th];
+  if (c.th === '雷') { flashA = .9; flashC = '#fff'; shakeB = 6; return 220; }
+  if (k) { bc.animate(k[0], {duration: k[1], easing: `steps(${k[0].length * 3})`}); return k[1]; }
+  shakeB = 3 + c.ti; return 300;
+}
+// 揭晓进度曲线：传说以上会在 30% 左右停顿一下，吊一下胃口
+const sealEase = (g, ti) => { if (ti < 3) return g * g * (3 - 2 * g); if (g < .3) return (g / .3) ** .7 * .3; if (g < .48) return .3 + (g - .3) / .18 * .03; const h = (g - .48) / .52; return .33 + h * h * .77; };
+
+/* ================= 像素头像（20×20） ================= */
+const avc = $('ava'), avx = avc.getContext('2d'), avBuf = document.createElement('canvas');
+avBuf.width = avBuf.height = 20;
+function drawAvatar(k, av, age) {
+  const p = (x, y, c) => { k.fillStyle = c; k.fillRect(x, y, 1, 1); }, rect = (x0, y0, x1, y1, c) => { k.fillStyle = c; k.fillRect(x0, y0, x1 - x0 + 1, y1 - y0 + 1); };
+  const O = '#140c24', [sk, sh] = av.skin, hc = av.hc;
+  rect(0, 0, 19, 19, av.bg);
+  rect(2, 15, 17, 19, O); rect(3, 16, 16, 19, av.cloth); rect(8, 16, 11, 16, sh); p(9, 17, sh); p(10, 17, sh);
+  rect(7, 13, 12, 15, O); rect(8, 13, 11, 15, sh);
+  rect(4, 3, 15, 14, O); rect(5, 4, 14, 13, sk); rect(14, 5, 14, 12, sh); rect(6, 13, 13, 13, sh);
+  for (const [x, y] of [[5, 4], [14, 4], [5, 13], [14, 13]]) p(x, y, O);
+  for (const x of [3, 16]) { p(x, 8, O); p(x, 9, O); } p(4, 8, sk); p(4, 9, sk); p(15, 8, sh); p(15, 9, sh);
+  const ey = av.eyes === 2 ? 9 : 8; p(7, ey, O); p(12, ey, O); if (av.eyes === 1) { p(7, ey + 1, O); p(12, ey + 1, O); }
+  if (av.mouth === 0) { p(9, 11, O); p(10, 11, O); p(8, 10, O); p(11, 10, O); }
+  else if (av.mouth === 1) { p(9, 11, O); p(10, 11, O); }
+  else { rect(9, 11, 10, 12, '#7a1f2b'); }
+  if (av.blush) { p(6, 10, '#ff8fa0'); p(13, 10, '#ff8fa0'); }
+  if (av.freckle) { p(7, 10, sh); p(12, 10, sh); }
+  if (av.beard === 'full') { for (let x = 5; x <= 14; x++) for (let y = 11; y <= 13; y++) if (!(y === 11 && x >= 8 && x <= 11)) p(x, y, hc); }
+  else if (av.beard === 'stache') rect(8, 10, 11, 10, hc);
+  const hair = av.bald ? 'bald' : av.hair;
+  const top = () => { rect(6, 2, 13, 2, O); rect(5, 3, 14, 4, hc); p(5, 3, O); p(14, 3, O); rect(5, 5, 14, 5, hc); p(5, 6, hc); p(14, 6, hc); p(5, 7, hc); p(14, 7, hc); };
+  if (hair === 'short') top();
+  else if (hair === 'long') { top(); rect(3, 5, 5, 14, hc); rect(14, 5, 16, 14, hc); rect(2, 6, 2, 14, O); rect(17, 6, 17, 14, O); }
+  else if (hair === 'bun') { top(); rect(8, 0, 11, 2, hc); p(7, 1, O); p(12, 1, O); }
+  else if (hair === 'spiky') { top(); for (const x of [5, 7, 9, 11, 13]) { p(x, 1, hc); p(x, 2, hc); } for (const x of [6, 10]) p(x, 0, hc); }
+  else if (hair === 'curly') { for (let y = 1; y <= 6; y++) for (let x = 3; x <= 16; x++) { if (y >= 4 && x >= 6 && x <= 13) continue; if ((y === 1 && (x < 5 || x > 14))) continue; p(x, y, (x + y) % 3 ? hc : O); } for (let y = 7; y <= 10; y++) { p(3, y, hc); p(4, y, hc); p(15, y, hc); p(16, y, hc); } rect(6, 4, 13, 4, hc); }
+  else if (hair === 'part') { top(); rect(5, 6, 9, 6, hc); p(5, 7, hc); }
+  else if (hair === 'baby') { p(9, 2, hc); p(10, 1, hc); p(10, 2, hc); }
+  else if (hair === 'bald') { rect(5, 7, 5, 9, hc); rect(14, 7, 14, 9, hc); }
+  if (av.glasses === 'round') { const g = '#1a1a1a'; for (const gx of [6, 11]) { rect(gx, 7, gx + 2, 7, g); rect(gx, 9, gx + 2, 9, g); p(gx, 8, g); p(gx + 2, 8, g); } rect(9, 8, 10, 8, g); }
+  else if (av.glasses === 'sun') { rect(6, 7, 8, 9, '#111'); rect(11, 7, 13, 9, '#111'); rect(9, 8, 10, 8, '#111'); p(7, 7, '#5a5a6a'); p(12, 7, '#5a5a6a'); }
+  if (av.hat === 'cap') { rect(4, 1, 15, 4, av.hatc); rect(4, 0, 15, 0, O); rect(2, 5, 12, 5, O); rect(3, 4, 12, 4, av.hatc); }
+  else if (av.hat === 'beanie') { rect(4, 1, 15, 5, av.hatc); rect(4, 5, 15, 5, '#ffffff55'); rect(9, 0, 10, 0, '#fff'); p(4, 1, av.bg); p(15, 1, av.bg); }
+  if (av.earring) p(4, 11, '#ffcd38');
+  if (age < 3) { p(9, 11, '#5aa0ff'); p(10, 11, '#5aa0ff'); p(9, 12, '#5aa0ff'); p(10, 12, '#5aa0ff'); }
+}
+
+/* ================= 六维图 ================= */
+const rc = $('radar'), rx2 = rc.getContext('2d');
+{
+  const R = 136; $('rad').insertAdjacentHTML('beforeend', AXES.map((n, i) => { const a = -1.5708 + i * 1.0472; return `<div class="ax" style="left:${(150 + Math.cos(a) * R).toFixed(0)}px;top:${(150 + Math.sin(a) * R).toFixed(0)}px"><span data-ax="${i}">${n}</span><b id="g${i}"></b></div>`; }).join(''));
+}
+function drawRadar(c, g) {
+  const X = 50, Y = 50, R = 30, pt = (i, v) => { const a = -1.5708 + i * 1.0472; return [X + Math.cos(a) * R * v / 5, Y + Math.sin(a) * R * v / 5]; };
+  rx2.clearRect(0, 0, 100, 100);
+  for (let k = 1; k <= 5; k++) { rx2.fillStyle = k === 5 ? '#4a3a8a' : '#2c2350'; for (let i = 0; i < 6; i++) line(rx2, ...pt(i, k), ...pt((i + 1) % 6, k)); }
+  rx2.fillStyle = '#2c2350'; for (let i = 0; i < 6; i++) line(rx2, X, Y, ...pt(i, 5));
+  if (!c) return;
+  const ps = c.grades.map((gr, i) => pt(i, GV[gr] * g));
+  rx2.fillStyle = checker(rx2, c.T.c);
+  rx2.save(); rx2.beginPath(); ps.forEach(([x, y], i) => i ? rx2.lineTo(Math.round(x), Math.round(y)) : rx2.moveTo(Math.round(x), Math.round(y))); rx2.closePath(); rx2.clip(); rx2.fillRect(0, 0, 100, 100); rx2.restore();
+  rx2.fillStyle = c.T.c; ps.forEach((p, i) => line(rx2, ...p, ...ps[(i + 1) % 6]));
+  rx2.fillStyle = '#fff'; ps.forEach(([x, y]) => rx2.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2));
+}
+
+/* ================= 主循环 ================= */
+let last = 0;
+function frame(ts) {
+  const tm = ts / 1000, dt = Math.min(.05, tm - last || 0); last = tm;
+  if (state === 'charging') {
+    charge += holding ? dt / 2.6 : -dt / 1.4;
+    if (charge <= 0) { charge = 0; lvl = 0; humStop(); setState('idle'); sayMode(); }
+    else {
+      humSet(charge); $('hold').style.setProperty('--c', Math.min(100, charge * 100) + '%');
+      const TH = [0, .3, .55], target = Math.min(pending.ti, 2);
+      let nl = 0; for (let k = 1; k <= target; k++) if (charge >= TH[k]) nl = k;
+      if (nl > lvl) { lvl = nl; flashA = .7; flashC = LV[nl]; shakeB = 3; tone(NOTE(76 + nl * 4), .25, 'square', .06); tone(NOTE(88 + nl * 4), .3, 'triangle', .05, 0, .06); }
+      if (charge >= 1) burst();
+    }
+  }
+  drawScene(tm, dt);
+  if (seal && (state === 'sealed' || state === 'opening')) stepSeal(tm);
+  drawFx(tm, dt);
+  if (state === 'reveal' || state === 'done') drawArt(tm, dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ================= 仪式流程 ================= */
+const say = (t, err) => { $('say').textContent = t; $('say').classList.toggle('err', !!err); };
+const sayMode = () => say(mode === 'code' && shared && $('cdin').value.trim().toUpperCase() === shared.code ? T.sayShared : {rand: T.sayRand, self: T.saySelf, code: T.sayCode}[mode]);
+function prepare() {
+  if (mode === 'rand') {
+    if (!pending || pending.who.m !== 'h') { const i = Math.floor((rand32() / 4294967296 + rand32() / 18446744073709552e3) * HUMANS); pending = cardH(Math.min(i, HUMANS - 1)); }
+  } else if (mode === 'self') {
+    const nm = $('nmin').value.trim();
+    if (!nm) { say(T.needName, true); $('nmin').focus(); return false; }
+    const c = cardS(nm); if (!pending || pending.code !== c.code) pending = c;
+  } else {
+    let c = cardFromCode($('cdin').value);
+    if (c && shared && shared.nm && c.code === shared.code) c = cardS(shared.nm, c.v);
+    if (!c) { say(T.badCode, true); $('cdin').focus(); return false; }
+    if (!pending || pending.code !== c.code) pending = c;
+  }
+  return true;
+}
+function holdStart() {
+  if (state !== 'idle' && state !== 'charging') return;
+  if (state === 'idle' && !prepare()) return;
+  holding = true;
+  if (state === 'idle') { setState('charging'); humStart(); }
+  say(T.holdOn);
+}
+function holdEnd() { if (!holding) return; holding = false; if (state === 'charging') say(T.fading); }
+function burst() {
+  holding = false; humStop(); charge = 0; $('hold').style.setProperty('--c', '0%');
+  const c = pending; lvl = Math.min(c.ti, 2);
+  flashA = 1.2; flashC = '#fff'; shock = 0; shakeB = 5;
+  noise(.6, .15); tone(110, .5, 'triangle', .1, 40);
+  stage.classList.toggle('hasP', c.who.m === 'h');
+  if (c.ti >= 2 && !reduce) { startCine(c); return; }
+  lvl = Math.min(c.ti, 5); prepBack(c); toSealed();
+}
+function prepBack(c) { const col = c.ti >= 5 ? '#ffffff' : LV[c.ti]; stage.style.setProperty('--lc', col); drawBack(col); }
+// 人物档案：揭晓时和卡牌一起出现，头像快速逐像素浮现
+async function fillPerson(c, anim) {
+  const p = c.who.p, pl = pL(p), nw = vw(pl.name);
+  $('pno').textContent = fmt(T.pno, {n: (c.who.i + 1).toLocaleString('en-US')}); $('pnm').textContent = pl.name; $('pnm').className = 'pnm' + (nw > 12 ? ' l3' : nw > 9 ? ' l2' : '');
+  $('p-reg').textContent = fmt(T.regJ, {c: pl.country, t: pl.city}); $('p-bd').textContent = fmtBd(p.ad) + (future(p.ad) ? T.notYet : ''); $('p-age').textContent = fmt(T.age, {n: p.aw});
+  document.querySelectorAll('.prow').forEach(e => e.classList.add('in'));
+  if (!anim || reduce) { drawAvatar(avx, p.av, p.aw); return; }
+  const prof = $('prof'); prof.classList.remove('drop'); void prof.offsetWidth; prof.classList.add('drop');
+  drawAvatar(avBuf.getContext('2d'), p.av, p.aw);
+  avx.fillStyle = '#140c24'; avx.fillRect(0, 0, 20, 20);
+  const order = Array.from({length: 400}, (_, i) => i).sort(() => Math.random() - .5);
+  for (let i = 0; i < 400; i += 20) {
+    if (cur !== c) return;
+    for (let j = i; j < i + 20; j++) { const x = order[j] % 20, y = Math.floor(order[j] / 20); avx.drawImage(avBuf, x, y, 1, 1, x, y, 1, 1); }
+    await wait(16);
+  }
+  avx.drawImage(avBuf, 0, 0);
+}
+function toSealed() {
+  setState('sealed'); setupSeal(pending); fxp = [];
+  const cw = $('cw'); cw.classList.remove('drop', 'pop-in'); void cw.offsetWidth; cw.classList.add('drop');
+  tone(NOTE(60), .2, 'triangle', .08, NOTE(72));
+  $('msg').textContent = T.tapSeal;
+  setTimeout(() => { if (state === 'sealed') bc.focus({preventScroll: true}); }, 500);
+}
+function tapSeal() {
+  if (state !== 'sealed' || !seal) return;
+  seal.k++;
+  if (seal.k >= seal.need) { openSeal(); return; }
+  // 还没到最后一下：主题图案先从封印里渗出来一点
+  seal.leakTo = seal.k / seal.need * .14; shakeB = 2 + seal.k * 1.5;
+  mapBack(); for (let i = 0; i < 24 + seal.c.ti * 10; i++) { const j = Math.floor(Math.random() * BN); if (seal.L[j] < seal.leakTo + .05) spawn(j % BW, (j / BW) | 0, seal.c); }
+  tone(300 + seal.k * 180, .12, 'square', .07); noise(.1, .06);
+  $('msg').textContent = seal.need - seal.k === 1 ? T.oneMore : T.loosening;
+}
+async function openSeal() {
+  const c = seal.c; setState('opening');
+  const w = preMove(c);
+  if (w) { tone(NOTE(55), w / 1000, 'triangle', .06, NOTE(67)); await wait(w); }
+  mapBack(); seal.leakTo = seal.leak = 0; seal.dur = reduce ? 1 : SEAL.dur[c.ti]; seal.t0 = performance.now();
+  if (!reduce) sealSfx(c.th, c.ti, seal.dur);
+}
+function stepSeal(tm) {
+  const s = seal;
+  if (state === 'sealed' && Math.abs(s.leak - s.leakTo) > .001) { s.leak += (s.leakTo - s.leak) * .25; s.dirty = true; }
+  if (state === 'opening' && s.t0) {
+    const g = Math.min(1, (performance.now() - s.t0) / s.dur);
+    s.pv = s.p; s.p = sealEase(g, s.c.ti) * 1.06;
+    const pp = SEAL.pp[s.c.ti];
+    for (let i = 0; i < BN; i++) { const t = s.T[i]; if (t >= s.pv && t < s.p && Math.random() < pp) spawn(i % BW, (i / BW) | 0, s.c); }
+    if (s.c.ti >= 3 && s.pv < .3 && s.p >= .3) { shakeB = 4; tone(NOTE(43), .4, 'triangle', .1); }
+    s.dirty = true;
+    if (g >= 1) { s.t0 = 0; finishOpen(); return; }
+  }
+  if (s.dirty || s.c.ti >= 4) renderSeal(tm);
+}
+async function finishOpen() {
+  const c = pending; pending = null; seal = null;
+  const cw = $('cw');
+  flashA = [.5, .6, .8, 1, 1.2, 1.4][c.ti]; flashC = c.ti >= 5 ? '#fff' : LV[c.ti]; shakeB = 2 + c.ti;
+  if (c.ti >= 2) shock = 0;
+  noise(.2, .1);
+  fill(c); setState('reveal');
+  if (c.who.m === 'h') fillPerson(c, true);
+  cw.classList.remove('drop'); void cw.offsetWidth; cw.classList.add('pop-in');
+  save(c);
+  await reveal(c);
+}
+function fill(c) {
+  cur = c;
+  const root = document.documentElement.style;
+  root.setProperty('--rc', c.tier.c); root.setProperty('--tc', c.T.c);
+  $('front').classList.toggle('rx', c.tier.k === 'X');
+  const L = txt(c), nw = vw(L.name) + 1.1;
+  $('rb').innerHTML = `${c.tier.k}<small>${esc(T.tiers[c.ti])}</small>`;
+  $('chip').textContent = `${L.theme} · ${T.ct[c.t]}`;
+  $('pur').textContent = fmt(T.pur, {p: (c.pur / 10).toFixed(1)});
+  $('nm').classList.toggle('long', nw > 8 && nw <= 13); $('nm').classList.toggle('xl', nw > 13);
+  $('meta').innerHTML = (L.title ? `<span class="ttl">${esc(L.title)}</span>` : '') + `<span>${esc(T.holder + T.colon)}${holderParts(c).map(x => `<span class="nw">${esc(x)}</span>`).join(esc(T.list))}</span>`;
+  const li = (cls, tag, t) => `<li><span class="tag ${cls}">${esc(tag)}</span><span>${esc(t)}</span></li>`;
+  $('afx').innerHTML = (L.trig ? li('t-trig', T.trig, L.trig) : li('t-boost', T.trig, T.noTrig)) + (L.cost ? li('t-cost', T.cost, L.cost) : li('t-boost', T.cost, T.noCost)) + L.boosts.map(b => li('t-boost', T.boost, b)).join('') + (L.quirk ? li('t-fx', T.fx, L.quirk) : '') + (L.omen ? li('t-omen', T.omen, L.omen) : '');
+  $('flav').textContent = L.fl;
+  $('foot').textContent = T.code + ' ' + c.code;
+  const ppl = HUMANS / c.N;
+  $('ppl').textContent = ppl >= 1 ? fmt(T.ppl, {n: numL(ppl)}) : (c.who.m === 's' ? T.onlyYou : T.onlyThem);
+  $('ta').style.display = 'none';
+  setupArt(c);
+  for (const el of ['rb', 'flav', 'ppl']) $(el).classList.remove('in');
+  AXES.forEach((_, i) => { const g = $('g' + i); g.textContent = c.grades[i]; g.className = c.grades[i] === 'S' ? 'S' : ''; });
+  renderDex();
+}
+async function type(el, text, ms, f) {
+  el.innerHTML = '<span></span><span class="gh"></span>'; const [a, b] = el.children; b.textContent = text;
+  for (let i = 1; i <= text.length; i++) { if (skip) break; a.textContent = text.slice(0, i); b.textContent = text.slice(i); if (i % 2) blip(f); await wait(ms); }
+  el.textContent = text;
+}
+async function reveal(c) {
+  skip = skip || reduce;
+  const step = ms => skip ? null : wait(ms);
+  drawRadar(c, 0); $('odds').textContent = '1 in 1';
+  [...$('afx').children].forEach(li => li.classList.remove('in'));
+  AXES.forEach((_, i) => $('g' + i).classList.remove('in'));
+  const Lc = txt(c);
+  $('nm').textContent = ''; $('core').innerHTML = `<span class="gh">${esc(Lc.x)}</span>`;
+  await step(250);
+  $('rb').classList.add('in'); if (!skip) jingle(c.ti);
+  await step(450);
+  await type($('nm'), fmt(T.q, Lc.name), 90, 520);
+  await step(200);
+  await type($('core'), Lc.x, 32, 820);
+  for (const li of $('afx').children) { await step(220); li.classList.add('in'); if (!skip) blip(640); }
+  await step(200); $('flav').classList.add('in');
+  const t0 = performance.now();
+  while (!skip) { const g = Math.min(1, (performance.now() - t0) / 700); drawRadar(c, 1 - (1 - g) ** 3); if (g >= 1) break; await wait(16); }
+  drawRadar(c, 1);
+  for (let i = 0; i < 6; i++) { await step(130); $('g' + i).classList.add('in'); if (!skip) tone(NOTE(60 + GV[c.grades[i]] * 4), .08, 'square', .04); }
+  const t1 = performance.now(), L = Math.log(c.N);
+  while (!skip) { const g = Math.min(1, (performance.now() - t1) / 1100); $('odds').textContent = '1 in ' + fmtN(Math.exp(L * g ** 2)); if (Math.random() < .5) blip(400 + g * 900); if (g >= 1) break; await wait(30); }
+  $('odds').textContent = '1 in ' + fmtN(c.N);
+  if (!skip && c.ti >= 3) { flashA = .6; flashC = c.tier.c; shakeB = 3; jingle(Math.min(5, c.ti)); }
+  { const L2 = txt(c); $('core').textContent = L2.x; $('nm').textContent = fmt(T.q, L2.name); }
+  $('ppl').classList.add('in'); $('rb').classList.add('in'); $('flav').classList.add('in');
+  [...$('afx').children].forEach(li => li.classList.add('in'));
+  AXES.forEach((_, i) => $('g' + i).classList.add('in'));
+  setState('done'); skip = false;
+}
+function showInstant(c) {
+  $('cw').classList.remove('drop', 'pop-in'); $('prof').classList.remove('drop');
+  seal = null; pending = null; fxp = [];
+  stage.classList.toggle('hasP', c.who.m === 'h');
+  fill(c); if (c.who.m === 'h') fillPerson(c, false);
+  setState('reveal'); skip = true; reveal(c);
+}
+function again() {
+  setState('idle'); lvl = 0; cine = null; charge = 0; seal = null; pending = null; fxp = []; sayMode();
+  stage.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+  $('hold').focus({preventScroll: true});
+}
+function advance() {
+  if (state === 'idle' || state === 'charging') return;
+  if (state === 'omen') skipCine();
+  else if (state === 'sealed') tapSeal();
+  else if (state === 'reveal') skip = true;
+}
+
+/* ================= 输入 ================= */
+const hb = $('hold');
+hb.addEventListener('pointerdown', e => { e.preventDefault(); try { hb.setPointerCapture(e.pointerId); } catch (x) {} holdStart(); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) hb.addEventListener(ev, holdEnd);
+hb.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); holdStart(); } });
+hb.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') holdEnd(); });
+si.addEventListener('pointerdown', e => {
+  if (e.target.closest('button,input,textarea')) return;
+  if (state === 'idle' || state === 'charging') { holdStart(); const up = () => { holdEnd(); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointerup', up); addEventListener('pointercancel', up); }
+  else if (state === 'sealed') { if (e.target === bc) tapSeal(); }
+  else advance();
+});
+bc.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); tapSeal(); } });
+document.addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|BUTTON|CANVAS/.test(e.target.tagName)) return;
+  if (e.code === 'Space' || e.key === 'Enter') {
+    e.preventDefault(); if (e.repeat) return;
+    if (state === 'idle' || state === 'charging') holdStart(); else if (state === 'done') again(); else advance();
+  }
+});
+document.addEventListener('keyup', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)) holdEnd(); });
+function setMode(m, focus) {
+  if (state !== 'idle') return;
+  mode = m; pending = null;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  $('ctl').className = 'ctl m-' + m; sayMode(); updRunes();
+  if (focus === false) return;
+  if (m === 'self') $('nmin').focus(); else if (m === 'code') $('cdin').focus();
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+function updRunes() { runes = mode === 'self' ? [...$('nmin').value.trim()] : mode === 'code' ? [...$('cdin').value.trim().toUpperCase()] : []; }
+for (const id of ['nmin', 'cdin']) {
+  $(id).addEventListener('input', () => { updRunes(); sayMode(); });
+  $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); hb.focus(); } });
+}
+$('again').onclick = again;
+$('share').onclick = () => {
+  const c = cur; if (!c) return;
+  const L = txt(c), K = s => s + T.colon;
+  const out = `${fmt(T.q, L.name)}${L.title ? fmt(T.tb, L.title) : ''}\n${L.x}\n${K(T.trig)}${L.trig || T.noTrig}\n${K(T.cost)}${L.cost || T.noCost}${L.boosts.map(b => '\n' + K(T.boost) + b).join('')}\n${T.axes.map((a, i) => a + ' ' + c.grades[i]).join(' / ')}\n${c.tier.k} ${T.tiers[c.ti]} · 1 in ${fmtN(c.N)}\n${K(T.holder)}${holder(c)}\n${K(T.code)}${c.code}\n${shareURL(c)}`;
+  const b = $('share'), done = m => { b.textContent = m; setTimeout(() => b.textContent = T.share, 1600); };
+  const fb = () => { const ta = $('ta'); ta.value = out; ta.style.display = 'block'; ta.select(); done(T.manual); };
+  try { navigator.clipboard.writeText(out).then(() => done(T.copied), fb); } catch (e) { fb(); }
+};
+
+/* ================= 图鉴与存档 ================= */
+const KEY = 'power-gacha-v3';
+let st = {hist: [], total: 0, best: null};
+function save(c) {
+  const h = toHist(c), same = x => JSON.stringify(x) === JSON.stringify(h);
+  st.hist = [h, ...st.hist.filter(x => !same(x))].slice(0, 60);
+  st.total++;
+  if (!st.best || (b => b.ti < c.ti || (b.ti === c.ti && b.N < c.N))(fromHist(st.best))) st.best = h;
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  renderDex();
+}
+function renderDex() {
+  const items = st.hist.map((h, i) => {
+    const c = fromHist(h), on = cur && cur.code === c.code;
+    return `<button type="button" class="mc${on ? ' on' : ''}" style="--c:${c.tier.k === 'X' ? '#fff' : c.tier.c}" data-i="${i}"><span class="k">${c.tier.k}</span><span class="n">${esc(txt(c).name)}</span><span class="o">${esc(holderName(c))}</span><span class="o">1 in ${fmtN(c.N)}</span></button>`;
+  });
+  for (let i = items.length; i < 6; i++) items.push(`<div class="mc lock" aria-hidden="true"><span class="k">?</span><span class="n">${esc(T.locked)}</span><span class="o">——</span><span class="o">——</span></div>`);
+  $('grid').innerHTML = items.join('');
+  if (st.total && st.best) { const b = fromHist(st.best); $('sum').textContent = fmt(T.dexSum, {n: st.total, who: holderName(b), name: txt(b).name, k: b.tier.k}); }
+  else $('sum').textContent = T.dexNone;
+}
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('.mc[data-i]'); if (!b || !['idle', 'done'].includes(state)) return;
+  showInstant(fromHist(st.hist[+b.dataset.i]));
+  stage.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+});
+
+function start(data) {
+  let saved = data && data.st;
+  if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  if (saved && Array.isArray(saved.hist)) st = saved;
+  drawRadar(null, 0);
+  $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('lang').onchange = e => setLang(e.target.value, true);
+  setTimeout(() => document.documentElement.classList.remove('ldg'), 3000);
+  setLang(detectLang()).then(readHash);
+}
+// 打开带 #觉醒码 的链接：切到觉醒码模式并填好，按住法阵就能召唤那张卡
+function readHash() {
+  const m = location.hash.match(/^#([hs][0-9a-z]+)(?:-([0-9a-f]{2,128}))?$/i); if (!m) return;
+  const c = cardFromCode(m[1]); if (!c) return;
+  let nm = null;
+  if (m[2] && c.who.m === 'c') { const n = unhex(m[2]); if (n && key64('self|' + norm(n)) === c.key) nm = n; }
+  shared = {code: c.code, nm};
+  setMode('code', false); $('cdin').value = c.code; updRunes(); sayMode();
+}
+addEventListener('hashchange', () => { if (state === 'done') again(); if (state === 'idle') readHash(); });
+window.claude?.hot?.snapshot?.(() => ({st}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
