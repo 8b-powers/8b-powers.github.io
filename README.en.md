@@ -19,10 +19,11 @@
 - **Random earthling**: hold the circle to summon someone drawn from Earth's real population (country, age, and name all follow population shares) and reveal their power card.
 - **Check my power**: write a name. The same name gives the same card on every device.
 - **Awakening code**: every card has a code, such as `HD29`. Enter it to summon that card. "Copy & share" adds a link your friends can open to summon it directly.
+- **Save image**: saves the card, its six stats and its rarity as a tall image with a QR code that summons the card. When friends summon a card from a shared link, they get a "Check my power" button.
 
 Each card combines a core power with random triggers, costs, boosts, effects, and omens, plus six stat grades and a short awakening story:
 
-- 1,460 core powers across six tiers (0 to 5), from "Any food you touch stays as hot as if it just left the stove" to "You can decide whether this world is only a dream", many of them homages to classic powers from anime, manga, games, and novels
+- 1,534 core powers across six tiers (0 to 5), from "Any food you touch stays as hot as if it just left the stove" to "You can decide whether this world is only a dream", many of them homages to classic powers from anime, manga, games, and novels
 - 16 power themes, each with its own seal, particles, and unsealing sound
 - Six rarities from Common to Miracle; the rarer the card, the longer the summoning show
 - Rarity comes from the card's "1 in N" odds and the power's tier: easier triggers, lighter costs, stronger boosts, and cooler effects and omens make a card rarer

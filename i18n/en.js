@@ -57,6 +57,15 @@ ui: {
  "tenH": "10-PULL",
  "tenSum": "New entries: {n} · Rarest: “{name}” ({k})",
  "tenBack": "Back to 10-pull",
+ "saveImg": "Save image",
+ "saved": "Saved!",
+ "imgHint": "Long-press the image to save or share",
+ "close": "Close",
+ "imgScan": "Scan to summon this card",
+ "imgTry": "What's your superpower?",
+ "mine": "Check my power",
+ "mineQ": "This is {who}'s superpower. What's yours?",
+ "mineQ0": "Someone shared this power card with you. What's your superpower?",
  "tiers": [
   "Common",
   "Rare",
@@ -1607,6 +1616,80 @@ Third Gender|On forms, your gender isn't listed as male or female. It's listed a
 Synonym for Idiot|The whole school agrees your name is a synonym for "idiot," yet your dumb methods always get the job done.
 Heresy Tribunal|Whenever someone near you starts dating, you can summon a mob of hooded companions with scythes to put them on trial.
 365-Degree Pretty Boy|You firmly believe you're a pretty boy from every angle. All 365 degrees of them.
+Rapid Poke|You can poke someone's shoulder twenty times in one second, and you can't help shouting while you do it.
+Pebble Frog|You can turn a small pebble into a little frog. Ten seconds later, it turns back into a pebble.
+Universal Acceleration|You can speed up the time of the entire universe to its end, bringing about a new world where everyone knows their own fate in advance.
+Afterimage|When you dodge quickly, you leave a half-second afterimage where you were standing.
+Lost but Arrives|You get lost wherever you go, but somehow you always stumble onto your destination in the end.
+Hands-in-Pockets Kick|With both hands in your pockets, you can kick open any stuck door.
+Tall Tales Come True|The little brags you make up have a one-in-ten chance of coming true, but only for trivial things.
+Summoned Frog|Bite your finger and press it to the ground to summon a frog. All it does is croak.
+Leaf Body Flicker|When you vanish, you leave a puff of white smoke and a few leaves. Really, you just walked away.
+Palm Whirlwind|You can spin a tiny ball of air in your palm, just strong enough to dry nail polish.
+Tree-Climbing Practice|You can stick the soles of your feet to a tree trunk and walk straight up it for three steps.
+Wand Light|Say one spell, and your fingertip lights up like a flashlight.
+Scourgify|One wave of your hand wipes a puddle off the table, spotless.
+Glasses Repair|You can mend a broken pair of glasses good as new. Glasses only.
+Riddikulus|When the thing you fear appears before you, you can dress it up in a ridiculous outfit.
+Flying Broom|Ride a broom and you can fly half a meter off the ground, but never beyond your own yard.
+Bow-Tie Voice Changer|Speak into your bow tie and your voice becomes someone else's.
+Cursed Speech: Don't Move|Say "Don't move" and the other person freezes for one second. Then your throat hurts all day.
+Shadow Hound|Make a dog-head shadow with your hands, and the shadow on the wall actually barks.
+Reverse Technique: Scrapes|You can heal small scrapes on your own body, but only your own.
+Smell the Mood|You can smell whether someone's mood today is good or bad.
+Box-Sized|You can shrink yourself just enough to fit inside a wooden box someone carries on their back.
+Total Concentration Hiccup Cure|With a special breathing technique, you can stop hiccups within three seconds.
+Titan Finger|Bite one of your fingers and it turns into a titan's finger for ten seconds.
+Cookie Shrink Ray|You can shine a flashlight on a cookie to shrink it by half, but it keeps every calorie.
+Finger Air Cannon|Make a finger gun and say "Bang," and a little gust of wind shoots out.
+Beady-Eyed Transform|You can turn into anyone, but your face always has a pair of beady little eyes.
+Headache Psychic|When your head hurts badly, you can sometimes make nearby things float for a moment.
+Pipe Travel|Crawl into any pipe in your home and you pop out of another one.
+Punching Trees|Punch a tree a dozen times with your bare hands, and it drops a perfectly square block of wood.
+Wind Glider|When you jump from somewhere high, you can spread a pair of little wings and glide ten meters, then fall anyway.
+Spray|You can leave a tiny moving graffiti on any wall. It disappears after three seconds.
+Ping-Pong Turret|You can build a little turret out of spare parts. It only fires ping-pong balls.
+Unstoppable Charge|Once you start charging, you can't stop until you slam into a wall.
+Ruler Deflect|You can knock back every paper ball thrown at you with a ruler.
+Spin to Win|You can keep spinning in place forever without ever getting dizzy.
+Rocket Grab|Your arm can stretch two meters to grab the remote from across the room.
+Flash into Wall|You can flash half a meter forward, but you always end up hitting a wall.
+The Coin|Every morning, an extra coin appears in your pocket, giving you a little extra room for the first thing you do that day.
+Desk Slam|Slam your hand on the table, and the whole room goes quiet for three seconds.
+Sharp Chin|When you're nervous, your chin and nose turn as pointy as an awl.
+Tickle Slime|Touch someone, and they burst into happy laughter.
+Coffee Only|You can live on coffee alone. Everything else tastes like a dishrag.
+Phantom Mask|Once you put on a mask, even people who know you can't recognize you.
+Mimic Sense|You can tell at a glance which chest hides something that bites, but you stick your head in anyway.
+Mad Scientist Laugh|Let out a "Fuhahaha!" and everyone around you is stunned for three seconds.
+Gray Closed Space|When you're extremely bored, a small patch of gray space appears nearby and vanishes after three seconds.
+Too Much X-Ray|When you look at people, you sometimes accidentally see straight through to their bones.
+Only Bends Spoons|You can bend a spoon with your mind, and that's all you can bend.
+Water Divination|Hold a glass of water and focus, and the leaf floating on it moves a little.
+Paper Plane Transmutation|Draw a circle and clap your hands, and a sheet of paper folds itself into a paper plane.
+Crouched Deduction|When you sit crouched on a chair, your deductive reasoning improves by forty percent.
+Fasting Cultivation|You can go a whole day without eating and not feel hungry, but the next day you eat three bowls.
+Secret Voice Transmission|You can send a sentence into one person's ear only. No one else nearby hears a thing.
+Laughing Point|Tap someone's laughing pressure point, and they can't stop laughing for a minute.
+Progress Bar That Never Moves|You have a progress bar only you can see, but it has never gone up.
+Hair Clone|Pluck a hair and blow on it to make a little monkey appear. It vanishes after one second.
+Spider Tingle|When someone's about to tap your shoulder, the back of your head tingles one second earlier.
+Glasses Disguise|Just put on a pair of glasses, and people who know you can't recognize you at all.
+Jedi Mind Trick|Wave your hand and say, "This isn't what you're looking for," and the other person hesitates for a second.
+Spinach Arms|Eat one bite of spinach and your arms bulge up for ten seconds.
+Sneeze Pressure Point|Poke a certain point on someone's body, and they sneeze right away.
+Rebound King|Whenever a ball flies over your head, you can always jump up and catch it.
+Roll I-Frames|For the 0.2 seconds you're rolling on the ground, nothing can touch you.
+Destiny Draw|Draw one card from a deck of playing cards, and it's always the one you want.
+Transformation Belt|Put on your belt and strike a pose, and a transformation jingle plays. Nothing about you changes.
+Dying Will Flame|When you're cornered, a flame bursts out on your forehead and your drive skyrockets for five minutes.
+Mach Cleaning|You can clean an entire classroom in three seconds. Classrooms only.
+Golden Fried Rice|Every grain of rice in your fried rice is coated in golden egg.
+Ten-Second Disguise|You can change your clothes and hairstyle in ten seconds, looking like a whole different person.
+Hollow Projection|You can conjure a small knife from your imagination, but it's hollow and shatters at a touch.
+Code Rain|You can see green characters raining down through the air, but you can't read any of them.
+Gate of Truth|You have seen the Truth. Without any transmutation circle, you can break down any matter and rebuild it into anything.
+Law of Cycles|Your wish rewrote the laws of the universe. From now on, every despair is erased by you before it is born, and you no longer exist in anyone's memory.
 `,
 trig: `
 Only works on rainy days~Only usable when it's raining
@@ -1905,6 +1988,56 @@ Only works after someone calls you an idiot
 Only works on your turn. On the other side's turn, you can't do a thing
 Only works when it's you alone against five
 Only works until the three command seals on the back of your hand are used up
+Only works after you shout, "I'm gonna be King of the something!"
+Only works while you're wearing an eyepatch
+Only works after you strike a pose and shout, "Henshin!"
+Only works when you snap your fingers while wearing gloves. Useless on rainy days
+Only works after you draw a complete circle and press both hands on it
+Only works after you rip the mask off your face
+Only works when you're the one who goes second
+Only works after you point at someone and declare, "There is only one truth!"
+Only works after you turn the dial on the side of your shoe
+Only works after you flip open your watch cover and aim it at your target
+Only works after you shout, "Demacia!"
+Only works when you're down to a sliver of health
+Only works after you turn your cap around backward
+Only works while you're looking at a full moon
+Only works after you gather seven glowing orbs, and afterward you have to wait a year
+Only works if you shout "Rock, paper, scissors" before you throw the punch
+Only works at full power after you call out your weapon's true name
+Only works after the other person accepts your wager
+Only works while you wear that gold ring, and the longer you wear it, the less you want to take it off
+Only works when you lift your headband and reveal that eye
+Only works after you finish a bowl of ramen
+Only works after sunset. It wears off the moment day breaks
+Only works while you're wearing a fox mask
+Only works when you're so hungry your eyes turn red
+Only works when you're cornered and a flame bursts out on your forehead
+Only works after you've done today's daily check-in
+Only works after your ultimate is charged to one hundred percent
+Only works after you duck into a phone booth and change clothes
+Only works while you stretch your arms wide toward the sun
+Only works after you light a bonfire and sit down to rest
+Only works after you pop out of a pipe
+Only works when you and two friends make a group of three
+Only works while you're wearing that red scarf
+Only works after you press your right fist to your heart and shout, "Dedicate your hearts!"
+Only works in the final hour before the world ends on the tenth day
+Only works after you've done one hundred push-ups, one hundred sit-ups, one hundred squats, and a ten-kilometer run every day for three straight years
+Only works after you've been locked in a containment cell with steel walls on every side
+Only works when you win a game of Restricted Rock-Paper-Scissors with not a single card left in your hand
+Only works right after you survive a heavenly lightning tribulation, charred black from head to toe
+Only works after you swallow an elixir pill
+Only works after you sign a contract with a small white creature
+Only works while you're riding a broom
+Only works while you're blindfolded
+Only works when the Vision at your waist lights up
+Only works when you're bored out of your mind
+Only works while you strictly follow every single rule on the rule sheet
+Only works while you're posing as someone else
+Only works when your target hasn't sensed your killing intent at all
+Only works after the class trial officially begins
+Only works while you're being chased by a cat
 `,
 cost: `
 You hiccup for an hour after each use
@@ -2206,6 +2339,46 @@ After each use, you're saddled with a huge bill for damages
 Break a single rule and you vanish, and no one remembers you ever existed
 Your soul has been split into pieces, and each use takes you a little further from being human
 You must never say a certain name. Say it, and the bad guys will find you
+After each use, you pull down the brim of your cap and mutter, "Good grief."
+After each use, you have to strike a twisted pose and hold it for five seconds
+After each use, you get hungry enough to eat ten bowls of rice
+After each use, you sneeze, and then your hair changes color and your personality changes with it
+After each use, you lose one hair
+After each use, a blue cat appears behind you, sighs, and says, "What am I going to do with you?"
+After each use, you're muted for ten minutes. Nothing you say can be heard
+After each use, you gain another embarrassing moment your classmates will remember forever
+After each use, you get one more set of remedial homework
+After each use, you have to eat a big slice of cake right away to restore your sugar, or your brain stops working
+Each use consumes one spirit stone
+After each use, you have to go into secluded cultivation for three months to recover
+After each use, there's a twelve-second cooldown, and all you can do in the meantime is stand there
+Each use costs mana crystals, and you only get ten a day
+After each use, you can't relax until you've cleaned your surroundings spotless
+After each use, you collapse from exhaustion with red marks left across your face
+After each use, the system in your head goes "under maintenance" and won't respond for an hour
+After each use, you need to eat something fast or you'll keep losing health
+Each use spends a little PP. When it runs out, you have to visit a hospital to restore it
+After each use, you're confused for a while and might hurt yourself in your confusion
+After each use, you have to make up a new lie to cover the last one
+After each use, you sleep until noon the next day
+After each use, you have to drink a potion that tastes like mud
+After each use, you get a powerful craving for pizza
+After each use, a frying pan smacks you and your face takes the shape of the pan
+After each use, you have to make a sanity check. If you fail, you run away screaming
+After each use, a giant frog chases you
+After each use, a blond boy clings to your leg in tears, begging you not to leave him
+After each use, someone tells you, "The one you're looking for is in another castle."
+Each time you use it, one hit shrinks you down. Get hit again and you have to start over from the beginning
+After using it, you have to rest at a bonfire before you can use it again, and every enemy around you comes back to life
+Every time you fail with it, all your savings drop where you stood, and you have to go back to pick them up
+After each use, the gem in your hand grows a little more clouded
+After each use, you turn into a soft blob of slime and don't turn back for ten minutes
+After each use, your chakra is completely drained and you can't get out of bed for three days
+After each use, your brain overheats and your nose won't stop bleeding
+After each use, the same summer vacation starts over from the beginning, and you only vaguely remember the last one
+Every time you present the wrong thing, a chunk of the credibility bar over your head gets cut. Lose it all and you lose
+Once it's active, every second costs you one hour of your life
+The more you use it, the more blades grow inside your body, until one day they pierce you from within
 `,
 boost: `
 Double the effect~The power's strength is doubled
@@ -2298,6 +2471,18 @@ The stricter the vow you set for yourself, the stronger the effect
 Spend a command seal, and the effect spikes to its limit for an instant
 When used above the gray fog, the effect is ten times stronger
 After checking in seven days in a row, the effect doubles
+Effect doubles after you've stuffed yourself with meat
+A nine-tailed fox is sealed inside you. When you borrow its power, the effect skyrockets
+Calling out your power's name makes the effect slightly stronger
+When marks appear on your face, the effect jumps way up
+While you hold a certain red stone, you can ignore the law of equivalent exchange
+After you unlock your sixth constellation, the effect improves greatly
+Each opponent you defeat adds a stack. At twenty stacks the effect surges, but getting knocked down once loses half
+While someone links to you from behind with a golden beam, the effect increases by thirty percent
+Every time someone calls you useless, the effect gets a little stronger
+The more companions you form deep bonds with, the stronger the effect
+After you evolve, the effect improves greatly, but you can hold down a button to refuse to evolve
+After you open your Ren and Du meridians, the effect improves greatly
 `,
 quirk: `
 When activated, your eyes glow purple
@@ -2584,6 +2769,17 @@ When activated, a question block appears over your head. Bump it and a coin pops
 When activated, blocks flicker into view all around you, as if the world is reloading
 When activated, an orange flame lights up on your forehead
 When activated, a transformation sound plays from your waist: "Standing by..."
+When it activates, you shout, "I never go back on my word! That's my ninja way!"
+When it activates, you take off your blindfold to reveal a pair of brilliantly blue eyes
+When it activates, a rousing German choir swells in the background
+When it activates, the only thing you can say is your own name, over and over
+When it activates, you leap high into the air and shout, "Yahoo!"
+When it activates, you grin from ear to ear: "Shishishishi!"
+When it activates, a wisp of silvery mist rises from your fingertip and takes the shape of an animal
+When it activates, you rummage around in the pocket on your belly, and what you pull out is always wrong
+When it activates, you tear the mask off your face, and it bursts into blue flame in your hand
+When it activates, a huge swarm of flying cabbages rains down from the sky
+When it activates, a wasteland bristling with countless swords unfolds behind you
 `,
 omens: `
 On the day you awakened, every cat in the city looked up at the sky at once.
@@ -2888,6 +3084,37 @@ the day you went down the mountain to sell charcoal and came home late~the day y
 one weekend spent doing absolutely nothing in your room with two classmates~one weekend spent doing absolutely nothing in your room with two classmates
 on the first day of high school, when you ran into an old elementary school classmate~on the first day of high school, when you run into an old elementary school classmate
 when you ran a high fever on placement test day and got put in the worst class~when you run a high fever on placement test day and get put in the worst class
+the day a strange spider bit you~the day a strange spider bites you
+after you accidentally ate a fruit covered in swirl patterns~after you accidentally eat a fruit covered in swirl patterns
+the day you woke up from a nine-month coma after being struck by lightning~the day you wake up from a nine-month coma after being struck by lightning
+when you swallowed a finger of unknown origin~when you swallow a finger of unknown origin
+when you walked out of a convenience store and turned around to find yourself in another world~when you walk out of a convenience store and turn around to find yourself in another world
+after you ate a mushroom by the roadside that could walk on its own~after you eat a mushroom by the roadside that can walk on its own
+the day you chose the red pill over the blue one~the day you choose the red pill over the blue one
+when you woke up one morning to find yourself in a stranger's body~when you wake up one morning to find yourself in a stranger's body
+the day you hit exactly three years of one hundred push-ups a day~the day you hit exactly three years of one hundred push-ups a day
+on the morning of your tenth birthday~on the morning of your tenth birthday
+when you couldn't make even one clone in your graduation exam~when you can't make even one clone in your graduation exam
+when you found an orange ball with four stars inside it in the mountains~when you find an orange ball with four stars inside it in the mountains
+the day you followed two men in black at an amusement park~the day you follow two men in black at an amusement park
+when you rushed out to save someone and fainted from shock at a tractor~when you rush out to save someone and faint from shock at a tractor
+the day you secretly copied a transmutation circle from a forbidden book~the day you secretly copy a transmutation circle from a forbidden book
+on the first day of high school, when someone said in their self-introduction, "I have no interest in ordinary humans"~on the first day of high school, when someone says in their self-introduction, "I have no interest in ordinary humans"
+the day you said goodbye to an old friend of fifty years~the day you say goodbye to an old friend of fifty years
+when you met a green-haired girl inside an overturned truck~when you meet a green-haired girl inside an overturned truck
+the night you dreamed of a girl fighting alone in the ruins~the night you dream of a girl fighting alone in the ruins
+the day you adopted a little girl from an orphanage who always seemed to be staring at you~the day you adopt a little girl from an orphanage who always seems to be staring at you
+when you woke up on an unfamiliar continent with a small talking creature floating beside you~when you wake up on an unfamiliar continent with a small talking creature floating beside you
+when you woke up on a space station to find something glowing lodged in your chest~when you wake up on a space station to find something glowing lodged in your chest
+the day a time experiment went wrong and you got stuck in a crack in time~the day a time experiment goes wrong and you get stuck in a crack in time
+at midnight on your first day after transferring to a school in a new city~at midnight on your first day after transferring to a school in a new city
+when you fell off a cliff and found a martial arts manual in a cave~when you fall off a cliff and find a martial arts manual in a cave
+the day an ancient arrowhead cut your finger~the day an ancient arrowhead cuts your finger
+the day you left your little island to take an exam on your own~the day you leave your little island to take an exam on your own
+the day you bought a book bound in strange leather at a used-book stall~the day you buy a book bound in strange leather at a used-book stall
+when you spun a top in a dream and it never stopped~when you spin a top in a dream and it never stops
+the day a baby claiming to be a home tutor moved into your house~the day a baby claiming to be a home tutor moves into your house
+the day you dug up your middle school notebook full of edgy fantasy lore~the day you dig up your middle school notebook full of edgy fantasy lore
 `,
 countries: `
 China

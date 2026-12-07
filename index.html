@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="八十亿种超能力 · 8 Billion Superpowers">
 <meta property="og:title" content="八十亿种超能力 · 8 Billion Superpowers">
-<meta property="og:description" content="Summon one random person out of the 8 billion on Earth and see what superpower they awakened. 1,460 powers, free in your browser. 简中 / 繁中 / English / 日本語 / 한국어">
+<meta property="og:description" content="Summon one random person out of the 8 billion on Earth and see what superpower they awakened. 1,534 powers, free in your browser. 简中 / 繁中 / English / 日本語 / 한국어">
 <meta property="og:url" content="https://8b-powers.github.io/">
 <meta property="og:image" content="https://8b-powers.github.io/media/og.png">
 <meta property="og:image:width" content="1095">
@@ -62,6 +62,16 @@ html.ldg .wrap{visibility:hidden}
 #ten{display:none}
 .m-rand #ten{display:inline-block}
 #back10{display:none}
+#mine,.cta{display:none}
+.fromS #mine{display:inline-block}
+.fromS .cta{display:block}
+.fromS #again{background:#3b2d70;color:var(--ink);box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b),inset -4px -4px 0 0 #2a1f52,inset 4px 4px 0 0 #5a49a0}
+.cta{font:var(--sm);color:var(--gold);text-align:center;margin:20px 0 -8px;visibility:hidden}
+[data-s=done] .cta{visibility:visible}
+.imgv{position:fixed;inset:0;z-index:10;background:#06040ee6;display:flex;align-items:center;justify-content:center;padding:16px}
+.imgb{max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.imgb p{font:var(--sm);color:var(--ink);margin:0}
+.imgb img{display:block;max-width:min(540px,100%);max-height:calc(100vh - 160px);object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 .from10 #back10{display:inline-block}
 [data-s=done] .ov,[data-s=reveal] .ov{padding-bottom:40px}
 .cw{position:relative;transform-origin:50% 50%;display:none}
@@ -222,8 +232,11 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
         <div class="sheet" id="sheet">
           <div class="radar" id="rad"><canvas id="radar" width="100" height="100"></canvas></div>
           <div class="odds"><div class="n" id="odds">1 in 1</div><p id="ppl"></p></div>
+          <p class="cta" id="cta"></p>
           <div class="acts">
+            <button type="button" class="btn" id="mine" data-t="mine">测测我的能力</button>
             <button type="button" class="btn" id="again" data-t="again">再次觉醒</button>
+            <button type="button" class="btn alt" id="img" data-t="saveImg">保存图片</button>
             <button type="button" class="btn alt" id="share" data-t="share">复制分享</button>
             <button type="button" class="btn alt" id="back10" data-t="tenBack">回到十连</button>
           </div>
@@ -250,6 +263,14 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
       <p class="msg" id="msg"></p>
     </div>
   </section>
+
+  <div class="imgv" id="imgv" hidden role="dialog" aria-modal="true" aria-labelledby="imgh">
+    <div class="imgb">
+      <p id="imgh" data-t="imgHint">长按图片保存或分享</p>
+      <img id="imgo" alt="">
+      <button type="button" class="btn" id="imgx" data-t="close">关闭</button>
+    </div>
+  </div>
 
   <section class="dex">
     <div class="dtop">
@@ -536,6 +557,8 @@ const ZH = {
   exp: '导出存档', imp: '导入存档', impOk: '已导入并合并', impBad: '不是有效的存档文件',
   tenOn: '十连：开', tenOff: '十连：关', tenLock: '十连：再召唤 {n} 次解锁', tenSay: '按住法阵，一次召唤十位地球人', tenNew: '十连召唤已解锁！',
   tenH: '十连召唤', tenSum: '新收集 {n} 项 · 最稀有：「{name}」{k}', tenBack: '回到十连',
+  saveImg: '保存图片', saved: '已保存', imgHint: '长按图片保存或分享', close: '关闭', imgScan: '扫码召唤这张卡', imgTry: '测测你的超能力是什么',
+  mine: '测测我的能力', mineQ: '这是 {who} 的超能力。你的呢？', mineQ0: '有人把这张能力卡分享给了你。你的超能力是什么？',
   tiers: ['普通', '稀有', '史诗', '传说', '神话', '奇迹'], stamp: null, ct: ['零阶', '一阶', '二阶', '三阶', '四阶', '五阶'],
   axes: ['破坏力', '速度', '射程', '持续力', '精密度', '成长性'],
   q: '「{}」', tb: '【{}】', boosted: '真·{}', colon: '：', list: ' · ',
@@ -1335,6 +1358,9 @@ function fill(c) {
   const ppl = HUMANS / c.N;
   $('ppl').textContent = ppl >= 1 ? fmt(T.ppl, {n: numL(ppl)}) : (c.who.m === 's' ? T.onlyYou : T.onlyThem);
   $('ta').style.display = 'none';
+  // 从分享链接召唤出来的那张卡：下面加一句引导和「测测我的能力」按钮
+  const fs = !!(shared && c.code === shared.code); stage.classList.toggle('fromS', fs);
+  if (fs) $('cta').textContent = c.who.m === 'c' ? T.mineQ0 : fmt(T.mineQ, {who: holderName(c)});
   setupArt(c);
   for (const el of ['rb', 'flav', 'ppl']) $(el).classList.remove('in');
   AXES.forEach((_, i) => { const g = $('g' + i); g.textContent = c.grades[i]; g.className = c.grades[i] === 'S' ? 'S' : ''; });
@@ -1469,6 +1495,206 @@ $('share').onclick = () => {
   const fb = () => { const ta = $('ta'); ta.value = out; ta.style.display = 'block'; ta.select(); done(T.manual); };
   try { navigator.clipboard.writeText(out).then(() => done(T.copied), fb); } catch (e) { fb(); }
 };
+// 测测我的能力：丢掉分享链接，切到「查看我的能力」，光标放进名字框
+$('mine').onclick = () => {
+  shared = null; stage.classList.remove('fromS'); $('cdin').value = '';
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  again(); setMode('self');
+};
+
+/* ================= 分享图片 =================
+   把当前这张卡画成一张竖版 PNG（540 宽的逻辑像素，放大 2 倍输出）：卡面、六维、稀有度，底部二维码扫了直接打开这张卡。
+   手机上优先调系统分享；不支持（比如微信内置浏览器）就弹出图片让人长按保存；电脑上直接下载 */
+/* 二维码：字节模式、纠错等级 M、版本 1–10，够放分享链接（最长约 210 字节） */
+function qrMake(text) {
+  const data = [...new TextEncoder().encode(text)];
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], NB = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  let v = 1;
+  for (; v <= 10; v++) if (4 + (v < 10 ? 8 : 16) + data.length * 8 <= (Math.floor(rawMods(v) / 8) - ECC[v] * NB[v]) * 8) break;
+  if (v > 10) return null;
+  const cap = (Math.floor(rawMods(v) / 8) - ECC[v] * NB[v]) * 8, bits = [];
+  const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push((x >>> i) & 1); };
+  put(4, 4); put(data.length, v < 10 ? 8 : 16); data.forEach(b => put(b, 8));
+  put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+  for (let p = 0xEC; bits.length < cap; p ^= 0xEC ^ 0x11) put(p, 8);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(bits.slice(i, i + 8).reduce((a, b) => a * 2 + b, 0));
+  // 里德-所罗门纠错码，GF(256)，本原多项式 0x11D
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const deg = ECC[v], gen = Array(deg).fill(0); gen[deg - 1] = 1;
+  for (let i = 0, root = 1; i < deg; i++) { for (let j = 0; j < deg; j++) { gen[j] = mul(gen[j], root); if (j + 1 < deg) gen[j] ^= gen[j + 1]; } root = mul(root, 2); }
+  const rs = d => { const r = Array(deg).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); gen.forEach((g, i) => { r[i] ^= mul(g, f); }); } return r; };
+  const nb = NB[v], raw = Math.floor(rawMods(v) / 8), nShort = nb - raw % nb, sLen = Math.floor(raw / nb), blocks = [];
+  for (let i = 0, k = 0; i < nb; i++) { const d = cw.slice(k, k += sLen - deg + (i < nShort ? 0 : 1)), e = rs(d); if (i < nShort) d.push(0); blocks.push(d.concat(e)); }
+  const all = [];
+  for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== sLen - deg || j >= nShort) all.push(b[i]); });
+  // 画功能图形
+  const n = v * 4 + 17, M = Array.from({length: n}, () => Array(n).fill(false)), F = Array.from({length: n}, () => Array(n).fill(false));
+  const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy, d = Math.max(Math.abs(dx), Math.abs(dy)); if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+  if (v > 1) {
+    const na = Math.floor(v / 7) + 2, step = Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2, pos = [6];
+    for (let i = 0, p = n - 7; i < na - 1; i++, p -= step) pos.splice(1, 0, p);
+    pos.forEach((a, i) => pos.forEach((b, j) => {
+      if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) return;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }));
+  }
+  const fmtBits = mask => {
+    const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, g(i));
+    set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i));
+    for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i));
+    set(8, n - 8, true);
+  };
+  fmtBits(0);
+  if (v >= 7) {
+    let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    const b = (v << 12) | r;
+    for (let i = 0; i < 18; i++) { const d = ((b >>> i) & 1) === 1, a = n - 11 + i % 3, c = Math.floor(i / 3); set(a, c, d); set(c, a, d); }
+  }
+  // 按之字形填入数据
+  for (let i = 0, right = n - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vt = 0; vt < n; vt++) for (let j = 0; j < 2; j++) {
+      const x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - vt : vt;
+      if (!F[y][x] && i < all.length * 8) { M[y][x] = ((all[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+    }
+  }
+  // 八种掩码里挑扣分最少的
+  const MK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, x => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+    (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0,
+    (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+  const flip = m => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!F[y][x] && MK[m](x, y)) M[y][x] = !M[y][x]; };
+  const score = () => {
+    let s = 0, dark = 0;
+    for (let a = 0; a < n; a++) for (const row of [true, false]) {
+      let run = 1;
+      for (let b = 1; b <= n; b++) {
+        const cur = b < n ? (row ? M[a][b] : M[b][a]) : null, prev = row ? M[a][b - 1] : M[b - 1][a];
+        if (cur === prev) run++; else { if (run >= 5) s += run - 2; run = 1; }
+      }
+    }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if (M[y][x]) dark++; if (x < n - 1 && y < n - 1 && M[y][x] === M[y][x + 1] && M[y][x] === M[y + 1][x] && M[y][x] === M[y + 1][x + 1]) s += 3; }
+    return s + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10;
+  };
+  let best = 0, bs = Infinity;
+  for (let m = 0; m < 8; m++) { flip(m); fmtBits(m); const s = score(); if (s < bs) { bs = s; best = m; } flip(m); }
+  flip(best); fmtBits(best);
+  return {n, at: (x, y) => M[y][x]};
+}
+// 按宽度折行：拉丁字母和谚文按词，汉字假名按字；句末标点不放到行首
+function wrapT(k, s, w) {
+  const out = []; let ln = '';
+  for (const t of String(s).match(/[\wÀ-ɏ가-힯'’.,!?;:%()\-–—"“”/#&+]+\s*|\s+|[^]/gu) || []) {
+    const nx = ln + t;
+    if (!ln.trim() || k.measureText(nx.trimEnd()).width <= w || /^[，。、！？：；」』）》…ー,.!?:;)\]]/.test(t)) ln = nx;
+    else { out.push(ln.trimEnd()); ln = t.trimStart(); }
+  }
+  if (ln.trim()) out.push(ln.trimEnd());
+  return out.length ? out : [''];
+}
+async function cardImage(c) {
+  const L = txt(c), cs = getComputedStyle(document.documentElement), FF = z => cs.getPropertyValue('--f' + z).trim();
+  const f10 = z => `${z}px ${FF(10)}`, f12 = z => `${z}px ${FF(12)}`, url = shareURL(c), q = qrMake(url);
+  const tags = [[T.trig, L.trig || T.noTrig, L.trig ? '#ff9f5a' : '#ffcd38'], [T.cost, L.cost || T.noCost, L.cost ? '#ff6b81' : '#ffcd38'],
+    ...L.boosts.map(b => [T.boost, b, '#ffcd38']), ...(L.quirk ? [[T.fx, L.quirk, '#a99fd0']] : []), ...(L.omen ? [[T.omen, L.omen, '#7fd0ff']] : [])];
+  const site = url.replace(/^https?:\/\//, '').split('#')[0].replace(/\/$/, '');
+  const all = [L.name, L.x, L.fl, L.title || '', holder(c), T.title, T.imgScan, T.imgTry, T.code, c.code, site, T.tiers[c.ti], L.theme, T.ct[c.t], ...T.axes, ...tags.flat(), fmt(T.q, ''), fmt(T.pur, {p: '0123456789.'}), $('ppl').textContent, '1 in 0123456789,.SABCDE'].join('');
+  try { await Promise.race([Promise.all([f10(20), f12(24), f12(36), f12(48)].map(f => document.fonts.load(f, all))), wait(4000)]); } catch (e) {}
+  // 先把会动的插画和六维图定格
+  const snap = (src, w, h) => { const o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(src, 0, 0); return o; };
+  const artS = snap(ac, 112, 60), radS = snap(rc, 100, 100);
+  const W = 540, P = 36, CW = W - P * 2, ops = [], m = document.createElement('canvas').getContext('2d');
+  const op = f => ops.push(f), ink = '#f4efe6', mute = '#9a90c2', rcol = c.tier.k === 'X' ? '#ffffff' : c.tier.c;
+  const tx = (s, x, y, font, col, al = 'left') => op(k => { k.font = font; k.fillStyle = col; k.textAlign = al; k.fillText(s, x, y); });
+  const box = (x, y, w, h, col) => op(k => { k.fillStyle = col; k.fillRect(x, y, w, h); });
+  // 一段折行文字，行高 lh，文字基线放在行内偏下的位置；返回占用的高度
+  const para = (s, x, y, w, font, col, lh, al = 'left') => { m.font = font; const ls = wrapT(m, s, w); ls.forEach((l, i) => tx(l, al === 'center' ? x + w / 2 : x, y + i * lh + lh * .74, font, col, al)); return ls.length * lh; };
+  const dots = y => { for (let x = P; x < W - P; x += 8) box(x, y, 4, 4, '#ffffff22'); };
+  let y = 36;
+  // 稀有度条 + 主题
+  m.font = f12(24); const kw = m.measureText(c.tier.k).width; m.font = f10(20); const bw = kw + 8 + m.measureText(T.tiers[c.ti]).width + 20;
+  if (c.tier.k === 'X') ['#ff4d6d', '#ffcd38', '#7ee06a', '#4fb3ff', '#c46bff'].forEach((col, i) => box(P + bw * i / 5, y, bw / 5 + .5, 36, col));
+  else box(P, y, bw, 36, c.tier.c);
+  tx(c.tier.k, P + 10, y + 28, f12(24), '#120d24'); tx(T.tiers[c.ti], P + 18 + kw, y + 27, f10(20), '#120d24');
+  tx(`${L.theme} · ${T.ct[c.t]}`, W - P, y + 27, f10(20), c.T.c, 'right');
+  y += 48;
+  // 插画
+  box(P, y, CW, 240, '#0b0818'); { const y0 = y; op(k => k.drawImage(artS, P + (CW - 448) / 2, y0, 448, 240)); }
+  tx(fmt(T.pur, {p: (c.pur / 10).toFixed(1)}), W - P - 6, y + 232, f10(20), '#8d83b5', 'right');
+  y += 252;
+  // 能力名：放不下就缩小
+  const nm = fmt(T.q, L.name); let nf = f12(36), nl = 48;
+  m.font = nf; if (m.measureText(nm).width > CW) { nf = f12(24); nl = 36; m.font = nf; if (m.measureText(nm).width > CW) { nf = f10(20); nl = 30; } }
+  y += para(nm, P, y, CW, nf, ink, nl);
+  // 称号和持有者
+  if (L.title) { m.font = f10(20); const tw = m.measureText(L.title).width + 12; box(P, y + 3, tw, 26, '#ffcd38'); tx(L.title, P + 6, y + 23, f10(20), '#2a1a00'); y += 32; }
+  y += para(T.holder + T.colon + holder(c), P, y, CW, f10(20), mute, 30);
+  y += 8; y += para(L.x, P, y, CW, f10(20), ink, 30); y += 12;
+  // 条件、代价、强化、特效、异象
+  for (const [tg, t, col] of tags) {
+    m.font = f10(20); const tw = m.measureText(tg).width + 8;
+    box(P, y + 2, tw, 28, col); tx(tg, P + 4, y + 23, f10(20), '#120d24');
+    y += para(t, P + tw + 8, y, CW - tw - 8, f10(20), ink, 30) + 8;
+  }
+  dots(y); y += 12; y += para(L.fl, P, y, CW, f10(20), mute, 30); y += 12;
+  dots(y); y += 16;
+  // 六维：小雷达 + 两列等级
+  { const y0 = y; op(k => k.drawImage(radS, 17, 17, 66, 66, P, y0, 132, 132)); }
+  m.font = f10(20); const aw = Math.max(...T.axes.map(a => m.measureText(a).width)), colW = (CW - 148) / 2;
+  T.axes.forEach((a, i) => { const x = P + 148 + (i % 2) * colW, yy = y + 18 + Math.floor(i / 2) * 32; tx(a, x, yy + 22, f10(20), mute); tx(c.grades[i], x + Math.min(aw + 10, colW - 24), yy + 24, f12(24), c.grades[i] === 'S' ? '#ffcd38' : ink); });
+  y += 148;
+  // 稀有度
+  const od = '1 in ' + fmtN(c.N); let of = f12(48); m.font = of; if (m.measureText(od).width > CW) of = f12(36);
+  tx(od, W / 2, y + 46, of, rcol, 'center'); y += 60;
+  y += para($('ppl').textContent, P, y, CW, f10(20), mute, 30, 'center');
+  const cb = y + 16;
+  // 卡框外：二维码 + 网址
+  y = cb + 32;
+  const mod = q ? Math.max(2, Math.floor(140 / (q.n + 8))) : 0, B = q ? (q.n + 8) * mod : 0, fx = q ? P + B + 20 : P, fw = W - P - fx;
+  if (q) { const y0 = y; box(P, y0, B, B, '#ffffff'); op(k => { k.fillStyle = '#000'; for (let yy = 0; yy < q.n; yy++) for (let xx = 0; xx < q.n; xx++) if (q.at(xx, yy)) k.fillRect(P + (xx + 4) * mod, y0 + (yy + 4) * mod, mod, mod); }); }
+  let fy = y + 2;
+  fy += para(T.title, fx, fy, fw, f12(24), '#ffcd38', 36) + 4;
+  fy += para(q ? T.imgScan : T.imgTry, fx, fy, fw, f10(20), ink, 30);
+  if (q) fy += para(T.imgTry, fx, fy, fw, f10(20), ink, 30);
+  fy += para(site, fx, fy, fw, f10(20), mute, 30);
+  fy += para(T.code + ' ' + c.code, fx, fy, fw, f10(20), mute, 30);
+  const H = Math.max(y + B, fy) + 32, S = 2, cv = document.createElement('canvas');
+  cv.width = W * S; cv.height = H * S;
+  const k = cv.getContext('2d'); k.scale(S, S); k.imageSmoothingEnabled = false; k.textBaseline = 'alphabetic';
+  k.fillStyle = '#120d24'; k.fillRect(0, 0, W, H);
+  k.fillStyle = '#06040e'; k.fillRect(12, 12, W - 24, cb - 4); k.fillStyle = rcol; k.fillRect(16, 16, W - 32, cb - 12); k.fillStyle = '#1b1436'; k.fillRect(20, 20, W - 40, cb - 20);
+  for (const f of ops) f(k);
+  return cv;
+}
+async function saveImg() {
+  const c = cur, b = $('img'); if (!c || state !== 'done' || b.disabled) return;
+  b.disabled = true;
+  const done = t => { b.textContent = t; setTimeout(() => b.textContent = T.saveImg, 1600); };
+  try {
+    const cv = await cardImage(c), blob = await new Promise(r => cv.toBlob(r, 'image/png')), name = `8b-powers-${c.code}.png`;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    if (touch && blob && navigator.canShare) {
+      const file = new File([blob], name, {type: 'image/png'});
+      if (navigator.canShare({files: [file]})) { try { await navigator.share({files: [file]}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    }
+    if (touch || !blob) { $('imgo').src = cv.toDataURL('image/png'); $('imgv').hidden = false; $('imgx').focus(); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    done(T.saved);
+  } finally { b.disabled = false; }
+}
+$('img').onclick = saveImg;
+const closeImg = () => { $('imgv').hidden = true; $('imgo').removeAttribute('src'); $('img').focus({preventScroll: true}); };
+$('imgx').onclick = closeImg;
+$('imgv').addEventListener('click', e => { if (e.target.id === 'imgv') closeImg(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('imgv').hidden) closeImg(); });
 
 /* ================= 图鉴与存档 =================
    存档：hist 最近 60 次召唤；total 召唤总次数；best 最稀有的一张；
