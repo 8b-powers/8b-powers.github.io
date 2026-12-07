@@ -180,6 +180,13 @@ html.ldg .wrap{visibility:hidden}
 .clist.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
 .clist li.cnone{background:none;padding:0}
 .clist li{display:flex;gap:8px;justify-content:space-between;padding:4px 10px;background:var(--card)}
+.clist{align-items:start}
+.clist details{flex:1;min-width:0}
+.clist summary{display:flex;gap:8px;justify-content:space-between;cursor:pointer;list-style:none}
+.clist summary::-webkit-details-marker{display:none}
+.clist summary span::before{content:'▸ ';color:var(--mute)}
+.clist details[open] summary span::before{content:'▾ '}
+.clist details p{margin:6px 0 4px;color:var(--mute);line-height:1.6}
 .cmap{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 16px}
 .cmap i{width:9px;height:9px;background:#2c2350}
 .cmap i.on{background:var(--gold)}
@@ -685,7 +692,7 @@ function txt(c) {
   const D = c.X.D, cr = TR && TR.cores[D.cores.indexOf(c.core)];
   const pick = (kind, a, k, src) => { if (!a || !TR) return src; const e = TR[kind][D[kind].indexOf(a)]; return e && (e[k] || e[k % e.length]) || src; };
   const nm = cr && cr[0] || c.core.n;
-  return {name: c.nb ? fmt(T.boosted, nm) : nm, x: cr && cr[1] || c.core.x,
+  return {name: c.nb ? fmt(T.boosted, nm).replace(/^True The /, 'The True ') : nm, x: cr && cr[1] || c.core.x,
     trig: pick('trig', c.ta, c.tk, c.trig), cost: pick('cost', c.ca, c.ck, c.cost),
     boosts: c.ba.map((b, i) => pick('boost', b, c.bk[i], c.boosts[i])), quirk: pick('quirk', c.qa, c.qk, c.quirk),
     omen: c.omen && (TR && TR.omens[c.oi] || c.omen), fl: flavorL(c), title: c.title && T.titles[c.title], theme: TR && TR.themes[c.th] || c.T.n};
@@ -1921,7 +1928,11 @@ function renderCol() {
   // 进度图：每个条目一个方块；下面只列出收集到的
   $('cmap').innerHTML = c.idx.map(i => st.col[c.k][i] ? '<i class="on"></i>' : '<i></i>').join('');
   const have = c.idx.filter(i => st.col[c.k][i]);
-  $('clist').innerHTML = have.length ? have.map(i => `<li><span>${esc(colName(c.k, i))}</span><i>×${st.col[c.k][i]}</i></li>`).join('') : `<li class="cnone">${esc(T.colNone)}</li>`;
+  // 核心能力点开能看到描述；词条本身就是整句，不用展开
+  const row = i => c.k === 'cores'
+    ? `<li class="cc"><details><summary><span>${esc(colName('cores', i))}</span><i>×${st.col.cores[i]}</i></summary><p>${esc(TR && TR.cores[i] && TR.cores[i][1] || D.cores[i].x)}</p></details></li>`
+    : `<li><span>${esc(colName(c.k, i))}</span><i>×${st.col[c.k][i]}</i></li>`;
+  $('clist').innerHTML = have.length ? have.map(row).join('') : `<li class="cnone">${esc(T.colNone)}</li>`;
 }
 $('grid').addEventListener('click', e => {
   const b = e.target.closest('.mc[data-i]'); if (!b || !['idle', 'done'].includes(state)) return;

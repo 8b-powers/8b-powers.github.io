@@ -1723,6 +1723,61 @@ Hollow Projection|You can conjure a small knife from your imagination, but it's 
 Code Rain|You can see green characters raining down through the air, but you can't read any of them.
 Gate of Truth|You have seen the Truth. Without any transmutation circle, you can break down any matter and rebuild it into anything.
 Law of Cycles|Your wish rewrote the laws of the universe. From now on, every despair is erased by you before it is born, and you no longer exist in anyone's memory.
+Growing Nose|Every time you lie, your nose grows a little longer. It only shrinks back slowly when you tell the truth.
+Cold Water Switch|Whenever cold water touches you, you turn into the opposite sex. Only hot water turns you back.
+Hug Transformation|The moment someone of the opposite sex hugs you, you turn into a small animal. You change back after a while, but your clothes stay where they fell.
+Zero-Point Curse|No matter how hard you study, you always score zero on tests.
+Vacant Lot Concert|Every time you pass a vacant lot, a loud kid grabs you and makes you sit through his entire concert.
+No Spirit Root|You were born without a spirit root. Cultivate for ten thousand years and you'll still be mortal.
+Magnet for Weirdness|You're just an ordinary person, yet the kind of weirdness only aliens, time travelers, and espers should run into keeps happening around you.
+Squib|You were born into a family of wizards, but you can't do any magic at all.
+Scar Pain|You have a scar on your forehead. Whenever a certain dark being draws near or flies into a rage, it burns as if splitting open, and you dream what he sees.
+Full Moon Wolf|Every full moon, you turn into a wolf that has lost its mind, unable to recognize even the people closest to you.
+The Sea's Hatred|You can never learn to swim. The moment seawater touches you, all your strength drains away.
+Another Castle|Whatever you're looking for is always in the next place.
+Always Out of Reach|Whatever you want most always slips away one second before you reach for it.
+Disobedient Partner|Your pet never listens to you, and when it's in a bad mood it gives you a little shock.
+Captain's Height|No matter how much you eat or sleep, you never grow any taller.
+Future You Can See|You can see everything that will happen, yet you can only walk toward it step by step, unable to change a thing.
+Weird System|A system is bound to your mind, but all it does is assign bizarre quests, and it shocks you if you don't finish them.
+Villain's Aura|You are destined to be the villain. No matter how many good deeds you do, the hero will beat you in the end.
+Always Lose the 50/50|Whenever you draw for the thing you want, you always lose the 50/50 and get something else.
+Bad Teammate Magnet|Whoever you team up with, you always get stuck with the worst teammates.
+Shinigami Tagalong|A shinigami only you can see always follows you. It never hurts you; it just laughs out loud at your most awkward moments.
+Green Uninvited Guest|Whatever you painstakingly build always gets blown up by a green thing that sneaks up on it.
+Fifty Rejections|Every confession you make gets turned down. You've been rejected fifty times so far.
+Monk's Flesh|Every demon believes eating your flesh grants immortality. Wherever you go, something is trying to drag you off to the cooking pot.
+Golden Headband|You wear a golden headband that won't come off. Whenever someone recites a certain chant, your head feels like it's splitting.
+Life and Death Talisman|A life-and-death talisman has been planted in your body. Once a year it flares into unbearable itching and pain, and only the one who planted it can stop it.
+Jinchuriki|A giant beast is sealed inside your body, and everyone around you fears and avoids you.
+Witch's Scent|You carry a witch's scent only monsters can smell, and every monster comes after you.
+Soul Gem|Your soul has been taken out and placed in a gem. If the gem gets more than a hundred meters away, your body collapses.
+Chronal Disassociation|Your body has come unstuck in time. Without a special device strapped to you, you could vanish from this moment at any time.
+Steps on Knives|Every step you take feels like walking on knife points, and you can no longer speak.
+Ninety-Year Curse|A witch cursed you, turning you into a ninety-year-old overnight, and you can't tell anyone about it.
+Unspeakable Knowledge|You learned something no human should know, and every night since you've teetered on the edge of madness.
+Dream of the Sleeping God|An ancient god sleeping beneath the sea is slowly waking through your dreams. The longer you sleep, the faster it stirs.
+Undeletable App|An app you can't delete has appeared on your phone, and now every photo you take has a shadow in the corner, a little closer each time.
+Eyes That Won't Close|The moment you open your eyes, they fire beams that destroy everything, so you have to wear special glasses at all times.
+Draining Touch|Whoever your skin touches has their life force drained, so you can never touch anyone, skin to skin, for the rest of your life.
+Great Ape Under the Moon|You have a tail, and one look at the full moon turns you into a mindless giant ape that smashes everything around you.
+Soul in Empty Armor|Your soul is bound to an empty suit of armor. You can't feel warmth, and you can never eat or sleep again.
+Golden Touch|Everything you touch turns to gold, including food, water, and the people you love.
+Prophecy No One Believes|Every prophecy you speak comes true, but no one ever believes you.
+Endless Aging|You will never die, but you'll keep growing older, weaker every year, without end.
+My Precious|You can't part with a certain ring. The longer you wear it, the more you become a creature that can only hiss "my precious."
+Physics Doesn't Exist|Every scientific experiment near you produces nonsense results. Physicists who meet you start thinking about changing careers.
+Weakest Stand|Everyone near you turns irritable and violent, brawling bloody over trivial things. It's the weakest power in the world, and you can't turn it off.
+Never Making Port|You can never set foot on shore. Only one day every ten years may you walk on land.
+Converging Fate|The person you care about most is destined to die. Every time you go back in time, all you get is a different way for them to die.
+Vengeful Spirit Who Loves You|A vengeful spirit that loves you deeply clings to you. Whoever treats you badly, it lashes out at them, and you can't stop it.
+Sign of Witchhood|A witch factor lies dormant in you. The moment your despair peaks, you will become a witch and hurt everyone you love.
+Gaze from On High|An unspeakable being is always watching you from on high. Anyone you so much as glance at slowly goes mad.
+Endgame|You are destined to be dragged into one death game after another, and only one person walks out of each alive.
+Dark Forest|You are a signal that can't be put out. Every day you live, you broadcast Earth's coordinates to the entire universe.
+End in Ten Days|Your despair is vast enough to destroy the world. If you ever fall and become a witch, the whole world will be swallowed by you within ten days.
+The Last Seal|You are the last lock holding back something that devours worlds. The moment you die, the seal breaks and the world ends with you.
+When the Stars Are Right|You are the key to the Great Old Ones' return. The longer you live, the closer the stars come to being right.
 `,
 trig: `
 Only works on rainy days~Only usable when it's raining
