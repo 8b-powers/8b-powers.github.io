@@ -1,0 +1,55 @@
+name: 能力投稿 / Submit a power
+description: 投稿新的超能力、条件、代价、特效、异象或觉醒契机，不会写代码也可以 / Suggest new content, no coding needed
+title: "[投稿] "
+labels: ["投稿"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢投稿！把点子写下来就行，格式、等级和各语言翻译由维护者来补。会用 GitHub 的话，也可以按 [CONTRIBUTING.md](https://github.com/8b-powers/8b-powers.github.io/blob/main/CONTRIBUTING.md) 直接提 PR。
+        Thanks! Just describe your idea; the maintainer handles the format, grades, and translations. You can also open a PR directly, see [CONTRIBUTING.md](https://github.com/8b-powers/8b-powers.github.io/blob/main/CONTRIBUTING.md#english).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 种类 / Kind
+      multiple: true
+      options:
+        - 核心能力 / Core power
+        - 条件 / Trigger
+        - 代价 / Cost
+        - 强化 / Boost
+        - 特效 / Effect
+        - 异象 / Omen
+        - 觉醒契机 / Awakening moment
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 内容 / Content
+      description: 一行一条。核心能力写上名字和描述，觉得是几阶也可以写上（0 小本事 … 5 改写世界）/ One per line. For core powers, give a name and description, and a tier if you like (0 a small knack … 5 rewrites the world)
+      placeholder: |
+        核心能力：眼镜伪装——你只要戴上一副眼镜，熟人就完全认不出你。（1 阶）
+        代价：每次使用后，你都会掉一根头发
+    validations:
+      required: true
+  - type: input
+    id: work
+    attributes:
+      label: 致敬作品（如果有）/ Work it pays homage to (if any)
+      description: 只给维护者登记用，页面上不显示 / For the maintainer's records only; never shown in the game
+      placeholder: "DC 超人"
+  - type: input
+    id: credit
+    attributes:
+      label: 署名（可选）/ Credit as (optional)
+      description: 想被写进贡献者名单的话，写上名字或 B 站账号 / Name or Bilibili account if you'd like to be credited
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 确认 / Checklist
+      options:
+        - label: "不是真实人物的彩蛋 / It's not about a real person"
+          required: true
+        - label: "致敬内容忠于原作，没有使用原作名和角色名 / Homages stay faithful to the original and don't use the original names"
+          required: false

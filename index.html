@@ -63,10 +63,11 @@ html.ldg .wrap{visibility:hidden}
 .m-rand #ten{display:inline-block}
 #back10{display:none}
 #mine,.cta{display:none}
+.isD #dly{display:block}
 .fromS #mine{display:inline-block}
 .fromS .cta{display:block}
 .fromS #again{background:#3b2d70;color:var(--ink);box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b),inset -4px -4px 0 0 #2a1f52,inset 4px 4px 0 0 #5a49a0}
-.cta{font:var(--sm);color:var(--gold);text-align:center;margin:20px 0 -8px;visibility:hidden}
+.cta{font:var(--sm);color:var(--gold);text-align:center;margin:20px 0 -8px;visibility:hidden;white-space:pre-line}
 [data-s=done] .cta{visibility:visible}
 .imgv{position:fixed;inset:0;z-index:10;background:#06040ee6;display:flex;align-items:center;justify-content:center;padding:16px}
 .imgb{max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
@@ -155,6 +156,19 @@ html.ldg .wrap{visibility:hidden}
 .msg{position:absolute;bottom:24px;left:0;right:0;z-index:2;display:none;text-align:center;font:24px/36px var(--f12);text-shadow:4px 4px 0 var(--b);margin:0;padding:0 12px;pointer-events:none}
 [data-s=sealed] .msg{display:block}
 [hidden]{display:none!important}
+.dlg{position:fixed;inset:0;z-index:10;background:#06040ee6;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlgb{background:var(--card);width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 24px 12px;margin:4px}
+.dlgb h3{font:24px/36px var(--f12);color:var(--gold);margin:20px 0 8px}
+.dlgb p,.dlgb li{font:var(--sm);margin:0 0 8px}
+.dlgb ul{margin:0;padding-left:1.2em}
+.rtab{border-collapse:collapse;width:100%;font:var(--sm);margin:0 0 8px}
+.rtab th{color:var(--mute);font-weight:normal;text-align:left;padding:2px 12px 2px 0;border-bottom:2px solid #2c2350}
+.rtab td{padding:2px 12px 2px 0;border-bottom:2px dotted #2c2350}
+.rtab td:first-child{white-space:nowrap}
+.rtab td:not(:first-child),.rtab th:not(:first-child){text-align:right}
+.ft{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 4px 40px}
+.ft a{text-decoration:none;display:inline-flex;align-items:center}
+.ft a:hover,.ft button:hover{color:var(--ink)}
 .dex{margin:36px 4px 48px}
 .dtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .dtab{justify-content:flex-start;margin:8px 0}
@@ -192,6 +206,7 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
   <header>
     <h1 data-t="title">八十亿种超能力</h1>
     <div class="hbtn">
+      <button type="button" class="snd" id="rateB" data-t="rateBtn">概率公示</button>
       <select class="snd" id="lang" aria-label="语言 / Language"></select>
       <button type="button" class="snd" id="snd" aria-pressed="true">声音：开</button>
     </div>
@@ -232,6 +247,7 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
         <div class="sheet" id="sheet">
           <div class="radar" id="rad"><canvas id="radar" width="100" height="100"></canvas></div>
           <div class="odds"><div class="n" id="odds">1 in 1</div><p id="ppl"></p></div>
+          <p class="cta" id="dly"></p>
           <p class="cta" id="cta"></p>
           <div class="acts">
             <button type="button" class="btn" id="mine" data-t="mine">测测我的能力</button>
@@ -251,6 +267,7 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
           <button type="button" class="pb" data-m="rand" aria-pressed="true" data-t="mRand">随机地球人</button>
           <button type="button" class="pb" data-m="self" aria-pressed="false" data-t="mSelf">查看我的能力</button>
           <button type="button" class="pb" data-m="code" aria-pressed="false" data-t="mCode">觉醒码</button>
+          <button type="button" class="pb" data-m="daily" aria-pressed="false" data-t="mDaily">今日最强</button>
         </div>
         <div class="ins i-self">
           <input class="inp" id="nmin" maxlength="16" placeholder="名字" autocomplete="off" aria-label="名字" data-tp="name" data-tl="name">
@@ -272,6 +289,14 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
     </div>
   </div>
 
+  <div class="dlg" id="rates" hidden role="dialog" aria-modal="true" aria-labelledby="rateH">
+    <div class="dlgb pb">
+      <h2 id="rateH" data-t="rateH">概率公示</h2>
+      <div id="rateC"></div>
+      <div class="acts" style="visibility:visible"><button type="button" class="btn" id="rateX" data-t="close">关闭</button></div>
+    </div>
+  </div>
+
   <section class="dex">
     <div class="dtop">
       <h2 data-t="dex">能力者图鉴</h2>
@@ -289,6 +314,12 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
     <div class="grid" id="grid"></div>
     <div id="colv" hidden><div class="cats" id="cats"></div><div class="cmap" id="cmap" aria-hidden="true"></div><ul class="clist" id="clist"></ul></div>
   </section>
+
+  <footer class="ft">
+    <button type="button" class="snd" id="rateF" data-t="rateBtn">概率公示</button>
+    <a class="snd" href="https://github.com/8b-powers/8b-powers.github.io" target="_blank" rel="noopener" data-t="repo">开源代码</a>
+    <a class="snd" id="bili" href="#" target="_blank" rel="noopener" data-t="bili" hidden>B 站主页</a>
+  </footer>
 </div>
 
 <script src="powers.js"></script>
@@ -342,8 +373,8 @@ const XC = {};
 function ctxOf(v) {
   if (XC[v]) return XC[v];
   const V = VERS[v - 1], d = V ? lensView(D, V.d) : D, pp = V ? lensView(PP, V.p) : PP;
-  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT};
-  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
+  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT, W: PW, NG: PNG};
+  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, W: rl.W, NG: rl.NG, negS: new Set(rl.NG && d.neg || []), ds: V ? V.ds : null, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
 }
 // 新抽的卡用最新的已发布版本；还没生成任何版本时（开发中）用完整数据当版本 1
 const CUR_V = Math.max(1, VERS.length);
@@ -367,6 +398,10 @@ const AT = {
   trig: {p: [.65, .75, .8, .85, .88, .9], g: [[.75, .22, .03], [.6, .32, .08], [.42, .42, .16], [.25, .45, .3], [.12, .4, .48], [.06, .3, .64]]},
   cost: {p: [.7, .8, .85, .9, .92, .95], g: [[.8, .18, .02], [.65, .3, .05], [.45, .4, .15], [.25, .45, .3], [.12, .38, .5], [.05, .3, .65]]},
 };
+// 版本 4 起，尚未觉醒的那一成人从 2026-12-01 起的十年里均匀觉醒（之前是一年后才开始，导致头一年没人觉醒），见 person。也是「今日最强觉醒者」的基础
+const PW = 1;
+// 版本 4 起，powers.js 里 neg 名单上的负面能力（一直生效、关不掉）不配条件和代价，这两栏也不计入稀有度，见 gen
+const PNG = 1;
 const AXES = ['破坏力','速度','射程','持续力','精密度','成长性'];
 const GI = 'EDCBAS';
 // 按修正串调整六维：. 不变，+ 升，- 降，大写 = 至少，小写 = 最多。无害能力（破坏力 E）不会被抬高。
@@ -398,10 +433,12 @@ function pickG(X, r, k, t, th) {
   return {e: pickW(r, list, aff(th)), f: tail(ps, s)};
 }
 
-function gen(key, v = CUR_V) {
+// ft：指定核心能力的阶（只有「今日最强觉醒者」用）。照常消耗第一个随机数，后面的抽取和不指定时完全一样
+function gen(key, v = CUR_V, ft = null) {
   const X = ctxOf(v), {CT, P} = X, D = X.D, r = rngK(key);
   let x = r(), t = 0;
   while (t < CT.length - 1 && x >= CT[t]) { x -= CT[t]; t++; }
+  if (ft != null) t = ft;
   const pool = X.byTier[t], core = pool[Math.floor(r() * pool.length)], th = core.th;
   const f = [tail(CT.slice(t), CT.length)]; // 抽到这一阶或更高阶的概率
   // 条件和代价：版本 1 和阶无关，只看主题；版本 2 起见 AT 和 pickG
@@ -410,10 +447,14 @@ function gen(key, v = CUR_V) {
     const e = r() < P[pk] ? pickW(r, D[k], aff(th)) : null, q = sh(X, k, th);
     return {e, f: tail([1 - P[pk], P[pk] * q[1], P[pk] * q[2], P[pk] * q[3]], e ? e.s : 0)};
   };
-  const tg = pickTC('trig', 'trig'), ta = tg.e, tk = ta ? vi(r, ta) : 0, trig = ta && ta.v[tk];
-  f.push(tg.f);
-  const cg = pickTC('cost', 'cost'), ca = cg.e, ck = ca ? vi(r, ca) : 0, cost = ca && ca.v[ck];
-  f.push(cg.f);
+  // 负面能力（版本 4 起）：照常抽一遍再丢掉，条件和代价都没有，这两栏的稀有度因子记 1
+  const ng = !!(X.NG && X.negS.has(core.n));
+  const tg = pickTC('trig', 'trig'); let ta = tg.e, tk = ta ? vi(r, ta) : 0; if (ng) { ta = null; tk = 0; }
+  const trig = ta && ta.v[tk];
+  f.push(ng ? 1 : tg.f);
+  const cg = pickTC('cost', 'cost'); let ca = cg.e, ck = ca ? vi(r, ca) : 0; if (ng) { ca = null; ck = 0; }
+  const cost = ca && ca.v[ck];
+  f.push(ng ? 1 : cg.f);
   const bx = r(), nb = bx < P.b2 ? 2 : bx < P.b2 + P.b1 ? 1 : 0;
   const boosts = [], ba = [], bk = []; let bp = D.boost.slice();
   for (let i = 0; i < nb; i++) { const b = pickW(r, bp, aff(th)); bp = bp.filter(z => z !== b); ba.push(b); const k = vi(r, b); bk.push(k); boosts.push(b.v[k]); }
@@ -437,7 +478,7 @@ function gen(key, v = CUR_V) {
   const N = 1 / f.reduce((a, b) => a * b, 1);
   let ti = X.T.length - 1; while (N < X.T[ti][0] || t < X.T[ti][1]) ti--; const tier = TIERS[ti];
   // 文字字段是简体中文原文；ta/tk 这类是条目和写法的下标，显示其他语言时靠它们查翻译
-  const c = {key, v, X, t, core, th, T:D.themes[th], trig, cost, boosts, quirk, qa, pur, omen, fU, mU, grades, N, ti, tier, nb, ta, tk, ca, ck, ba, bk, qk, oi};
+  const c = {key, v, X, t, core, th, T:D.themes[th], trig, cost, boosts, quirk, qa, pur, omen, fU, mU, grades, N, ti, tier, nb, ta, tk, ca, ck, ba, bk, qk, oi, ng};
   c.fl = flavor(c, null, false);
   c.name = (nb ? '真·' : '') + core.n;
   c.title = titleOf(c);
@@ -457,9 +498,9 @@ function titleOf(c) {
   if (c.pur === 1000) return 'perfect';
   if (c.boosts.length === 2) return c.t === 0 ? 'underdog' : 'chosen';
   if (c.omen && c.X.D.omenS[c.oi] >= 2) return 'destiny';
-  if (c.th === '时' && !c.trig && !c.cost && c.t >= 3) return 'time';
-  if (c.th === '因' && !c.cost && c.t >= 3) return 'causal';
-  if (!c.trig && !c.cost && c.t >= 4) return 'flawless';
+  if (c.th === '时' && !c.trig && !c.cost && c.t >= 3 && !c.ng) return 'time';
+  if (c.th === '因' && !c.cost && c.t >= 3 && !c.ng) return 'causal';
+  if (!c.trig && !c.cost && c.t >= 4 && !c.ng) return 'flawless';
   if (c.th === '影' && c.trig && c.trig.includes('黄昏')) return 'dusk';
   if (c.th === '梦' && c.trig && c.trig.includes('睡着')) return 'dream';
   if (c.th === '生' && c.qa && c.qa.th && c.qa.th.includes('生')) return 'friend';
@@ -474,8 +515,9 @@ const HAIRC = ['#1a1410','#3b2416','#6a4528','#c9a050','#a33c1d'];
 const CLOTH = ['#d94a4a','#3f7fd9','#3fa66b','#e0a030','#8a5ad9','#e06aa0','#4a4a5a','#2fb3b3'];
 const BGC = ['#3a2f6e','#2f4a6e','#4a2f5e','#2f5e55','#5e3a2f','#2f3f5e'];
 const REF = Date.UTC(2026, 11, 1);
-function person(idx, v = CUR_V) {
-  const PP = ctxOf(v).PP, r = rngK(key64('person|' + idx));
+// o：{key, at} 时用指定的种子，并把觉醒日定在 at（「今日最强觉醒者」用）
+function person(idx, v = CUR_V, o = null) {
+  const X = ctxOf(v), PP = X.PP, r = rngK(o ? o.key : key64('person|' + idx));
   const reg = pickW(r, PP.regions, x => x[1]), ng = PP.names[reg[2]];
   // 顺序：性别（50/50）→ 年龄 → 按性别和年代挑名字 → 按频率挑姓氏
   const fem = r() < .5;
@@ -493,7 +535,8 @@ function person(idx, v = CUR_V) {
   // 觉醒日：约 10% 的人尚未觉醒（未来 1~10 年内），其余多数在最近几年觉醒，最早 13 岁（孩子则不早于出生）
   // 距今年数按均值 6 年的指数分布，截断在允许范围内，避免大量人堆在下限那一岁
   const Y = 365.25 * 864e5, cap = Math.max(.1, age0 - Math.min(13, age0));
-  const at = r() < .1 ? REF + (1 + r() * 9) * Y : Math.max(+bdt, REF - -6 * Math.log(1 - r() * (1 - Math.exp(-cap / 6))) * Y);
+  let at = r() < .1 ? REF + (X.W ? r() * 10 : 1 + r() * 9) * Y : Math.max(+bdt, REF - -6 * Math.log(1 - r() * (1 - Math.exp(-cap / 6))) * Y);
+  if (o) at = Math.max(o.at, +bdt);
   const aw = Math.floor((at - bdt) / Y), ad = ymd(new Date(at));
   // 头像画的是觉醒那天的样子
   const old = aw >= 62, kid = aw < 13, baby = aw < 3;
@@ -520,20 +563,54 @@ const future = d => { const n = new Date(); return d[0] * 1e4 + d[1] * 100 + d[2
 // 按名字查询的人：觉醒日一半在过去 12 年内，一半在未来 12 年内
 function wakeS(k) { const r = rngK(key64('wake|' + k)); return ymd(new Date(REF + (r() < .5 ? -1 : 1) * (30 + r() * 365.25 * 12) * 864e5)); }
 
+/* ================= 今日最强觉醒者 =================
+   全世界同一天（按世界标准时间 UTC）看到的是同一位。按 person 的设定，每天约有 8e9 × 10% ÷ 十年 ≈ 21.9 万人觉醒；
+   神话、奇迹只可能出在四阶、五阶，所以不用真的生成 21.9 万张：按泊松分布定出今天四阶、五阶各有几人（约 3200 / 110），
+   把这些人的卡生成出来，取最稀有的一张（先比稀有度档，再比 1 in N），和逐个生成 21.9 万张的结果分布一样。
+   用哪个版本：versions.js 里带 ds（开始日期）的版本中，ds 不晚于这一天的最新一个。觉醒码 D + 版本字母 + 日期，比如 DD20261207 */
+const DAY0 = Date.UTC(2026, 11, 7), PER_DAY = HUMANS * .1 / (10 * 365.25);
+const ymdU = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+const todayU = () => ymdU(new Date());
+const dayMs = ds => Date.UTC(+ds.slice(0, 4), +ds.slice(4, 6) - 1, +ds.slice(6, 8));
+const dayNo = ds => Math.round((dayMs(ds) - DAY0) / 864e5) + 1;
+function dailyV(ds) { let v = 0; VERS.forEach((V, i) => { if (V.ds && V.ds <= ds) v = i + 1; }); return v; }
+// 泊松分布：均值小时逐个乘，大时用正态近似
+function poisson(r, lam) {
+  if (lam < 30) { let k = 0, p = 1; const L = Math.exp(-lam); while ((p *= r()) > L) k++; return k; }
+  const z = Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.283185307 * r());
+  return Math.max(0, Math.round(lam + Math.sqrt(lam) * z));
+}
+const DC = {};
+function cardD(ds, v = dailyV(ds)) {
+  const id = v + ds; if (DC[id]) return DC[id];
+  const X = ctxOf(v), r = rngK(key64('daily|' + ds)), n = poisson(r, PER_DAY), k = [4, 5].map(t => poisson(r, n * X.CT[t]));
+  let best = null;
+  [4, 5].forEach((t, i) => { for (let j = 0; j < k[i]; j++) { const c = gen(key64(`daily|${ds}|${t}|${j}`), v, t); if (!best || c.ti > best.ti || (c.ti === best.ti && c.N > best.N)) best = c; } });
+  const c = best || gen(key64(`daily|${ds}|x`), v, 5);
+  const p = person(0, v, {key: key64('dailyp|' + ds), at: dayMs(ds) + 432e5});
+  c.who = {m: 'd', ds, day: dayNo(ds), n, k5: k[1], p};
+  c.fl = flavor(c, p.aw, false); c.code = 'D' + VCH[v - 1] + ds;
+  return DC[id] = c;
+}
+// 今天有没有可用的今日最强觉醒者（还没有带开始日期的版本时没有）
+const dailyOK = () => dailyV(todayU()) > 0;
+
 /* 三种来源的卡：随机地球人 / 名字 / 觉醒码。同一个名字在任何设备上结果都一样 */
 function cardH(idx, v = CUR_V) { const c = gen(key64('human|' + idx), v), p = person(idx, v); c.who = {m: 'h', i: idx, p}; c.fl = flavor(c, p.aw, future(p.ad)); c.code = 'H' + VCH[v - 1] + idx.toString(36).toUpperCase(); return c; }
 function cardS(nm, v = CUR_V) { const k = key64('self|' + norm(nm)); const c = cardK(k, v); c.who = {m: 's', nm, ad: wakeS(k)}; c.fl = flavor(c, null, future(c.who.ad)); return c; }
 function cardK(k, v = CUR_V) { const c = gen(k, v); c.who = {m: 'c'}; c.code = 'S' + VCH[v - 1] + k.toUpperCase(); return c; }
 function cardFromCode(str) {
   const s = str.normalize('NFKC').toUpperCase().replace(/[\s-]/g, '');
-  const m = s.match(/^([HS])([A-Z])([0-9A-Z]+)$/); if (!m) return null;
+  const m = s.match(/^([HSD])([A-Z])([0-9A-Z]+)$/); if (!m) return null;
   const v = VCH.indexOf(m[2]) + 1; if (v < 1 || v > CUR_V) return null;
+  // 今日最强觉醒者：日期要真实存在、不晚于今天（UTC），而且这个版本那天已经开始提供
+  if (m[1] === 'D') { const d = m[3]; if (!/^\d{8}$/.test(d) || ymdU(new Date(dayMs(d))) !== d || d > todayU() || !VERS[v - 1].ds || VERS[v - 1].ds > d) return null; return cardD(d, v); }
   if (m[1] === 'H' && m[3].length <= 7) { const i = parseInt(m[3], 36); if (i < HUMANS) return cardH(i, v); }
   if (m[1] === 'S' && /^[0-9A-F]{16}$/.test(m[3])) return cardK(m[3].toLowerCase(), v);
   return null;
 }
-const fromHist = h => { const v = Math.min(h.v || 1, CUR_V); if (h.m === 'h') return cardH(h.i, v); const c = cardK(h.k, v); if (h.m === 's') { c.who = {m: 's', nm: h.nm, ad: wakeS(h.k)}; c.fl = flavor(c, null, future(c.who.ad)); } return c; };
-const toHist = c => c.who.m === 'h' ? {m: 'h', i: c.who.i, v: c.v} : c.who.m === 's' ? {m: 's', k: c.key, nm: c.who.nm, v: c.v} : {m: 'c', k: c.key, v: c.v};
+const fromHist = h => { const v = Math.min(h.v || 1, CUR_V); if (h.m === 'h') return cardH(h.i, v); if (h.m === 'd') return cardD(h.d, v); const c = cardK(h.k, v); if (h.m === 's') { c.who = {m: 's', nm: h.nm, ad: wakeS(h.k)}; c.fl = flavor(c, null, future(c.who.ad)); } return c; };
+const toHist = c => c.who.m === 'h' ? {m: 'h', i: c.who.i, v: c.v} : c.who.m === 'd' ? {m: 'd', d: c.who.ds, v: c.v} : c.who.m === 's' ? {m: 's', k: c.key, nm: c.who.nm, v: c.v} : {m: 'c', k: c.key, v: c.v};
 /* ================= 语言 =================
    简体中文是原文：内容在 powers.js / people.js，界面文字在下面的 ZH。其他语言放在 i18n/<代码>.js，
    内容按原文列表的顺序逐行对应（原文只在末尾追加，翻译也跟着在末尾追加），缺的条目显示简体中文原文。
@@ -558,11 +635,24 @@ const ZH = {
   tenOn: '十连：开', tenOff: '十连：关', tenLock: '十连：再召唤 {n} 次解锁', tenSay: '按住法阵，一次召唤十位地球人', tenNew: '十连召唤已解锁！',
   tenH: '十连召唤', tenSum: '新收集 {n} 项 · 最稀有：「{name}」{k}', tenBack: '回到十连',
   saveImg: '保存图片', saved: '已保存', imgHint: '长按图片保存或分享', close: '关闭', imgScan: '扫码召唤这张卡', imgTry: '测测你的超能力是什么',
-  mine: '测测我的能力', mineQ: '这是 {who} 的超能力。你的呢？', mineQ0: '有人把这张能力卡分享给了你。你的超能力是什么？',
+  mDaily: '今日最强', sayDaily: '今日最强觉醒者 · 第 {n} 天：按住法阵召唤', dailyNone: '今日最强觉醒者还没有开始', dailyNo: '今日最强觉醒者 · 第 {n} 天',
+  dailyInfo: '今日最强觉醒者 · 第 {n} 天（{d}）\n今天全球约 {k}人觉醒，其中五阶能力者 {k5} 人，TA 是最强的一位', mineQD: '这是今天全世界最强的觉醒者。你的超能力是什么？',
+  mine: '测测我的能力',
+  rateBtn: '概率公示', rateH: '概率公示', repo: '开源代码', bili: 'B 站主页',
+  rateIntro: '每次召唤都独立计算，没有保底，也没有隐藏的概率调整。下面是当前版本（版本 {v}，觉醒码第二个字母为 {c}）的概率，由大量模拟统计得出。',
+  rateT1: '各稀有度的出现概率', rateCol: ['稀有度', '概率', '平均多少次出一张'], rateEvery: '{n} 次',
+  rateT2: '核心能力的阶', rateColT: ['阶', '概率'],
+  rateT3: '稀有度怎么定', rateRule: '每张卡会算出一个「1 in N」：把核心能力的阶、条件、代价、强化、特效、纯度、异象各自抽到这么好或更好的概率相乘，再取倒数。N 达到门槛、并且核心能力的阶达到要求，才能进这一档。卡面上的「1 in N」是按这个公式算的估计值，比实际出现频率夸张，实际出现概率以第一张表为准。',
+  rateColR: ['稀有度', 'N 至少', '阶至少'],
+  rateT4: '条件和代价', rateTC: '能力越强，条件越苛刻、代价越沉重。', rateColC: ['阶', '带条件', '其中苛刻', '带代价', '其中沉重'],
+  rateT5: '其他', rateBoost: '强化：{a} 的卡带一条，{b} 的卡带两条', rateFx: '特效：{p} 的卡带有特效', rateOmen: '异象：{p} 的卡带有异象', ratePerfect: '纯度满 100%：{p}',
+  rateTen: '十连召唤就是连续十次独立召唤，结果和单抽十次完全一样。', rateSelf: '「查看我的能力」：同一个名字，在任何设备上结果都一样。',
+  rateNeg: '少数负面作用大于正面作用、而且一直生效的能力（比如「蚊子磁铁」）不带条件和代价，这两栏也不计入它的稀有度。',
+  rateDaily: '「今日最强觉醒者」：每天（按世界标准时间）全世界同一位，从当天约 22 万名觉醒者中选出最强的一位，几乎都是奇迹级。', mineQ: '这是 {who} 的超能力。你的呢？', mineQ0: '有人把这张能力卡分享给了你。你的超能力是什么？',
   tiers: ['普通', '稀有', '史诗', '传说', '神话', '奇迹'], stamp: null, ct: ['零阶', '一阶', '二阶', '三阶', '四阶', '五阶'],
   axes: ['破坏力', '速度', '射程', '持续力', '精密度', '成长性'],
   q: '「{}」', tb: '【{}】', boosted: '真·{}', colon: '：', list: ' · ',
-  trig: '条件', cost: '代价', boost: '强化', fx: '特效', omen: '异象', noTrig: '无，随时可用', noCost: '无',
+  trig: '条件', cost: '代价', boost: '强化', fx: '特效', omen: '异象', noTrig: '无，随时可用', noCost: '无', noTrigN: '无，一直生效，关不掉', noCostN: '这个能力本身就是代价',
   holder: '持有者', code: '觉醒码',
   willY: '将于 {y} 年觉醒', ageAw: '{n} 岁觉醒', willD: '将于 {d} 觉醒', didD: '已于 {d} 觉醒', anon: '未署名的觉醒者', anonS: '未署名',
   pno: '第 {n} 号地球人', notYet: '（未到）', age: '{n} 岁', pur: '纯度 {p}%',
@@ -621,11 +711,12 @@ function pL(p) {
 function holderParts(c) {
   const w = c.who;
   if (w.m === 'h') { const p = pL(w.p); return [p.name, p.country, future(w.p.ad) ? fmt(T.willY, {y: w.p.ad[0]}) : fmt(T.ageAw, {n: w.p.aw})]; }
+  if (w.m === 'd') { const p = pL(w.p); return [p.name, p.country, fmt(T.ageAw, {n: w.p.aw})]; }
   if (w.m === 's') return [w.nm, fmt(future(w.ad) ? T.willD : T.didD, {d: fmtBd(w.ad)})];
   return [T.anon];
 }
 const holder = c => holderParts(c).join(T.list);
-const holderName = c => c.who.m === 'h' ? pL(c.who.p).name : c.who.m === 's' ? c.who.nm : T.anonS;
+const holderName = c => c.who.p ? pL(c.who.p).name : c.who.m === 's' ? c.who.nm : T.anonS;
 
 function detectLang() {
   try { const s = localStorage.getItem('pg-lang'); if (LANGS[s]) return s; } catch (e) {}
@@ -673,6 +764,7 @@ async function setLang(l, user) {
   applyUI(); setSnd(); renderDex(); updTen(); if (lastTen && state === 'ten') renderTen(false);
   if (state === 'idle') sayMode();
   if (cur && (state === 'done' || state === 'reveal')) showInstant(cur);
+  if (!$('rates').hidden) renderRates();
 }
 
 /* 分享链接：#觉醒码；名字查询的卡在后面加 -名字的 UTF-8 十六进制，打开时校验名字和码对得上才显示名字 */
@@ -1226,7 +1318,7 @@ requestAnimationFrame(frame);
 /* ================= 仪式流程 ================= */
 const say = (t, err) => { $('say').textContent = t; $('say').classList.toggle('err', !!err); };
 const tenOK = () => st.total >= TEN_AT, tenMode = () => mode === 'rand' && tenOn && tenOK();
-const sayMode = () => { updTen(); say(mode === 'code' && shared && $('cdin').value.trim().toUpperCase() === shared.code ? T.sayShared : tenMode() ? T.tenSay : {rand: T.sayRand, self: T.saySelf, code: T.sayCode}[mode]); };
+const sayMode = () => { updTen(); say(mode === 'code' && shared && $('cdin').value.trim().toUpperCase() === shared.code ? T.sayShared : tenMode() ? T.tenSay : mode === 'daily' ? (dailyOK() ? fmt(T.sayDaily, {n: dayNo(todayU())}) : T.dailyNone) : {rand: T.sayRand, self: T.saySelf, code: T.sayCode}[mode]); };
 function updTen() {
   const b = $('ten'), ok = tenOK();
   b.disabled = !ok; b.setAttribute('aria-pressed', tenMode());
@@ -1239,6 +1331,9 @@ function prepare() {
   if (mode === 'rand') {
     if (tenMode()) { if (!tenP) tenP = Array.from({length: 10}, randH); pending = bestOf(tenP); }
     else { tenP = null; if (!pending || pending.who.m !== 'h') pending = randH(); }
+  } else if (mode === 'daily') {
+    if (!dailyOK()) { say(T.dailyNone, true); return false; }
+    const c = cardD(todayU()); if (!pending || pending.code !== c.code) pending = c;
   } else if (mode === 'self') {
     const nm = $('nmin').value.trim();
     if (!nm) { say(T.needName, true); $('nmin').focus(); return false; }
@@ -1264,7 +1359,7 @@ function burst() {
   const c = pending; lvl = Math.min(c.ti, 2);
   flashA = 1.2; flashC = '#fff'; shock = 0; shakeB = 5;
   noise(.6, .15); tone(110, .5, 'triangle', .1, 40);
-  stage.classList.toggle('hasP', c.who.m === 'h');
+  stage.classList.toggle('hasP', !!c.who.p);
   if (c.ti >= 2 && !reduce) { startCine(c); return; }
   lvl = Math.min(c.ti, 5);
   if (tenP) { showTen(); return; }
@@ -1274,8 +1369,8 @@ function prepBack(c) { const col = c.ti >= 5 ? '#ffffff' : LV[c.ti]; stage.style
 // 人物档案：揭晓时和卡牌一起出现，头像快速逐像素浮现
 async function fillPerson(c, anim) {
   const p = c.who.p, pl = pL(p), nw = vw(pl.name);
-  $('pno').textContent = fmt(T.pno, {n: (c.who.i + 1).toLocaleString('en-US')}); $('pnm').textContent = pl.name; $('pnm').className = 'pnm' + (nw > 12 ? ' l3' : nw > 9 ? ' l2' : '');
-  $('p-reg').textContent = fmt(T.regJ, {c: pl.country, t: pl.city}); $('p-bd').textContent = fmtBd(p.ad) + (future(p.ad) ? T.notYet : ''); $('p-age').textContent = fmt(T.age, {n: p.aw});
+  $('pno').textContent = c.who.m === 'd' ? fmt(T.dailyNo, {n: c.who.day}) : fmt(T.pno, {n: (c.who.i + 1).toLocaleString('en-US')}); $('pnm').textContent = pl.name; $('pnm').className = 'pnm' + (nw > 12 ? ' l3' : nw > 9 ? ' l2' : '');
+  $('p-reg').textContent = fmt(T.regJ, {c: pl.country, t: pl.city}); $('p-bd').textContent = fmtBd(p.ad) + (c.who.m !== 'd' && future(p.ad) ? T.notYet : ''); $('p-age').textContent = fmt(T.age, {n: p.aw});
   document.querySelectorAll('.prow').forEach(e => e.classList.add('in'));
   if (!anim || reduce) { drawAvatar(avx, p.av, p.aw); return; }
   const prof = $('prof'); prof.classList.remove('drop'); void prof.offsetWidth; prof.classList.add('drop');
@@ -1334,7 +1429,7 @@ async function finishOpen() {
   if (c.ti >= 2) shock = 0;
   noise(.2, .1);
   c.nw = newOf(c); fill(c); setState('reveal');
-  if (c.who.m === 'h') fillPerson(c, true);
+  if (c.who.p) fillPerson(c, true);
   cw.classList.remove('drop'); void cw.offsetWidth; cw.classList.add('pop-in');
   save(c);
   await reveal(c);
@@ -1352,7 +1447,7 @@ function fill(c) {
   $('nm').classList.toggle('long', nw > 8 && nw <= 13); $('nm').classList.toggle('xl', nw > 13);
   $('meta').innerHTML = (L.title ? `<span class="ttl">${esc(L.title)}</span>` : '') + `<span>${esc(T.holder + T.colon)}${holderParts(c).map(x => `<span class="nw">${esc(x)}</span>`).join(esc(T.list))}</span>`;
   const li = (cls, tag, t, n = '') => `<li><span class="tag ${cls}">${esc(tag)}</span><span>${esc(t)}${n}</span></li>`;
-  $('afx').innerHTML = (L.trig ? li('t-trig', T.trig, L.trig, newT('trig', P.trig[0])) : li('t-boost', T.trig, T.noTrig)) + (L.cost ? li('t-cost', T.cost, L.cost, newT('cost', P.cost[0])) : li('t-boost', T.cost, T.noCost)) + L.boosts.map((b, i) => li('t-boost', T.boost, b, newT('boost', P.boost[i]))).join('') + (L.quirk ? li('t-fx', T.fx, L.quirk, newT('quirk', P.quirk[0])) : '') + (L.omen ? li('t-omen', T.omen, L.omen, newT('omens', P.omens[0])) : '');
+  $('afx').innerHTML = (L.trig ? li('t-trig', T.trig, L.trig, newT('trig', P.trig[0])) : c.ng ? li('t-trig', T.trig, T.noTrigN) : li('t-boost', T.trig, T.noTrig)) + (L.cost ? li('t-cost', T.cost, L.cost, newT('cost', P.cost[0])) : c.ng ? li('t-cost', T.cost, T.noCostN) : li('t-boost', T.cost, T.noCost)) + L.boosts.map((b, i) => li('t-boost', T.boost, b, newT('boost', P.boost[i]))).join('') + (L.quirk ? li('t-fx', T.fx, L.quirk, newT('quirk', P.quirk[0])) : '') + (L.omen ? li('t-omen', T.omen, L.omen, newT('omens', P.omens[0])) : '');
   $('flav').textContent = L.fl;
   $('foot').textContent = T.code + ' ' + c.code;
   const ppl = HUMANS / c.N;
@@ -1360,7 +1455,9 @@ function fill(c) {
   $('ta').style.display = 'none';
   // 从分享链接召唤出来的那张卡：下面加一句引导和「测测我的能力」按钮
   const fs = !!(shared && c.code === shared.code); stage.classList.toggle('fromS', fs);
-  if (fs) $('cta').textContent = c.who.m === 'c' ? T.mineQ0 : fmt(T.mineQ, {who: holderName(c)});
+  if (fs) $('cta').textContent = c.who.m === 'c' ? T.mineQ0 : c.who.m === 'd' ? T.mineQD : fmt(T.mineQ, {who: holderName(c)});
+  stage.classList.toggle('isD', c.who.m === 'd');
+  if (c.who.m === 'd') $('dly').textContent = fmt(T.dailyInfo, {n: c.who.day, d: fmtBd([c.who.ds.slice(0, 4), c.who.ds.slice(4, 6), c.who.ds.slice(6)].map(Number)), k: numL(c.who.n), k5: c.who.k5});
   setupArt(c);
   for (const el of ['rb', 'flav', 'ppl']) $(el).classList.remove('in');
   AXES.forEach((_, i) => { const g = $('g' + i); g.textContent = c.grades[i]; g.className = c.grades[i] === 'S' ? 'S' : ''; });
@@ -1434,8 +1531,8 @@ $('ten').onclick = () => { if (state !== 'idle' || !tenOK()) return; tenOn = !te
 function showInstant(c) {
   $('cw').classList.remove('drop', 'pop-in'); $('prof').classList.remove('drop');
   seal = null; pending = null; fxp = [];
-  stage.classList.toggle('hasP', c.who.m === 'h');
-  fill(c); if (c.who.m === 'h') fillPerson(c, false);
+  stage.classList.toggle('hasP', !!c.who.p);
+  fill(c); if (c.who.p) fillPerson(c, false);
   setState('reveal'); skip = true; reveal(c);
 }
 function again() {
@@ -1465,7 +1562,7 @@ si.addEventListener('pointerdown', e => {
 });
 bc.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); tapSeal(); } });
 document.addEventListener('keydown', e => {
-  if (/INPUT|TEXTAREA|BUTTON|CANVAS/.test(e.target.tagName)) return;
+  if (/INPUT|TEXTAREA|BUTTON|CANVAS/.test(e.target.tagName) || !$('rates').hidden || !$('imgv').hidden) return;
   if (e.code === 'Space' || e.key === 'Enter') {
     e.preventDefault(); if (e.repeat) return;
     if (state === 'idle' || state === 'charging') holdStart(); else if (state === 'done' || state === 'ten') again(); else advance();
@@ -1490,7 +1587,7 @@ $('again').onclick = again;
 $('share').onclick = () => {
   const c = cur; if (!c) return;
   const L = txt(c), K = s => s + T.colon;
-  const out = `${fmt(T.q, L.name)}${L.title ? fmt(T.tb, L.title) : ''}\n${L.x}\n${K(T.trig)}${L.trig || T.noTrig}\n${K(T.cost)}${L.cost || T.noCost}${L.boosts.map(b => '\n' + K(T.boost) + b).join('')}\n${T.axes.map((a, i) => a + ' ' + c.grades[i]).join(' / ')}\n${c.tier.k} ${T.tiers[c.ti]} · 1 in ${fmtN(c.N)}\n${K(T.holder)}${holder(c)}\n${K(T.code)}${c.code}\n${shareURL(c)}`;
+  const out = `${fmt(T.q, L.name)}${L.title ? fmt(T.tb, L.title) : ''}\n${L.x}\n${K(T.trig)}${L.trig || (c.ng ? T.noTrigN : T.noTrig)}\n${K(T.cost)}${L.cost || (c.ng ? T.noCostN : T.noCost)}${L.boosts.map(b => '\n' + K(T.boost) + b).join('')}\n${T.axes.map((a, i) => a + ' ' + c.grades[i]).join(' / ')}\n${c.tier.k} ${T.tiers[c.ti]} · 1 in ${fmtN(c.N)}\n${K(T.holder)}${holder(c)}\n${K(T.code)}${c.code}\n${shareURL(c)}`;
   const b = $('share'), done = m => { b.textContent = m; setTimeout(() => b.textContent = T.share, 1600); };
   const fb = () => { const ta = $('ta'); ta.value = out; ta.style.display = 'block'; ta.select(); done(T.manual); };
   try { navigator.clipboard.writeText(out).then(() => done(T.copied), fb); } catch (e) { fb(); }
@@ -1602,10 +1699,10 @@ function wrapT(k, s, w) {
 async function cardImage(c) {
   const L = txt(c), cs = getComputedStyle(document.documentElement), FF = z => cs.getPropertyValue('--f' + z).trim();
   const f10 = z => `${z}px ${FF(10)}`, f12 = z => `${z}px ${FF(12)}`, url = shareURL(c), q = qrMake(url);
-  const tags = [[T.trig, L.trig || T.noTrig, L.trig ? '#ff9f5a' : '#ffcd38'], [T.cost, L.cost || T.noCost, L.cost ? '#ff6b81' : '#ffcd38'],
+  const tags = [[T.trig, L.trig || (c.ng ? T.noTrigN : T.noTrig), L.trig || c.ng ? '#ff9f5a' : '#ffcd38'], [T.cost, L.cost || (c.ng ? T.noCostN : T.noCost), L.cost || c.ng ? '#ff6b81' : '#ffcd38'],
     ...L.boosts.map(b => [T.boost, b, '#ffcd38']), ...(L.quirk ? [[T.fx, L.quirk, '#a99fd0']] : []), ...(L.omen ? [[T.omen, L.omen, '#7fd0ff']] : [])];
   const site = url.replace(/^https?:\/\//, '').split('#')[0].replace(/\/$/, '');
-  const all = [L.name, L.x, L.fl, L.title || '', holder(c), T.title, T.imgScan, T.imgTry, T.code, c.code, site, T.tiers[c.ti], L.theme, T.ct[c.t], ...T.axes, ...tags.flat(), fmt(T.q, ''), fmt(T.pur, {p: '0123456789.'}), $('ppl').textContent, '1 in 0123456789,.SABCDE'].join('');
+  const all = [c.who.m === 'd' ? fmt(T.dailyNo, {n: c.who.day}) : '', L.name, L.x, L.fl, L.title || '', holder(c), T.title, T.imgScan, T.imgTry, T.code, c.code, site, T.tiers[c.ti], L.theme, T.ct[c.t], ...T.axes, ...tags.flat(), fmt(T.q, ''), fmt(T.pur, {p: '0123456789.'}), $('ppl').textContent, '1 in 0123456789,.SABCDE'].join('');
   try { await Promise.race([Promise.all([f10(20), f12(24), f12(36), f12(48)].map(f => document.fonts.load(f, all))), wait(4000)]); } catch (e) {}
   // 先把会动的插画和六维图定格
   const snap = (src, w, h) => { const o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(src, 0, 0); return o; };
@@ -1661,6 +1758,7 @@ async function cardImage(c) {
   if (q) { const y0 = y; box(P, y0, B, B, '#ffffff'); op(k => { k.fillStyle = '#000'; for (let yy = 0; yy < q.n; yy++) for (let xx = 0; xx < q.n; xx++) if (q.at(xx, yy)) k.fillRect(P + (xx + 4) * mod, y0 + (yy + 4) * mod, mod, mod); }); }
   let fy = y + 2;
   fy += para(T.title, fx, fy, fw, f12(24), '#ffcd38', 36) + 4;
+  if (c.who.m === 'd') fy += para(fmt(T.dailyNo, {n: c.who.day}), fx, fy, fw, f10(20), '#ffcd38', 30);
   fy += para(q ? T.imgScan : T.imgTry, fx, fy, fw, f10(20), ink, 30);
   if (q) fy += para(T.imgTry, fx, fy, fw, f10(20), ink, 30);
   fy += para(site, fx, fy, fw, f10(20), mute, 30);
@@ -1696,6 +1794,31 @@ $('imgx').onclick = closeImg;
 $('imgv').addEventListener('click', e => { if (e.target.id === 'imgv') closeImg(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('imgv').hidden) closeImg(); });
 
+/* ================= 概率公示 =================
+   各档真实概率来自 versions.js 里当前版本的 rt（tools/version.js new 时模拟算出），其余直接取当前版本的规则 */
+// B 站主页：填上链接后页脚会显示
+const BILI_URL = 'https://space.bilibili.com/3707008398134122';
+if (BILI_URL) { $('bili').href = BILI_URL; $('bili').hidden = false; }
+const pct = x => +(x * 100).toPrecision(3) + '%';
+function renderRates() {
+  const X = ctxOf(CUR_V), V = VERS[CUR_V - 1], rt = V && V.rt, h3 = t => `<h3>${esc(t)}</h3>`;
+  const tb = (head, rows) => `<table class="rtab"><tr>${head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  const tn = i => `<span style="color:${i === 5 ? '#fff' : TIERS[i].c}">${TIERS[i].k} ${esc(T.tiers[i])}</span>`;
+  let h = `<p>${esc(fmt(T.rateIntro, {v: CUR_V, c: VCH[CUR_V - 1]}))}</p>`;
+  if (rt) h += h3(T.rateT1) + tb(T.rateCol, rt.map((x, i) => [tn(i), pct(x), esc(fmt(T.rateEvery, {n: Math.round(1 / x).toLocaleString('en-US')}))]));
+  h += h3(T.rateT2) + tb(T.rateColT, X.CT.map((x, i) => [esc(T.ct[i]), pct(x)]));
+  h += h3(T.rateT3) + `<p>${esc(T.rateRule)}</p>` + tb(T.rateColR, X.T.map(([mn, nd], i) => [tn(i), mn.toLocaleString('en-US'), esc(T.ct[nd])]));
+  if (X.A) h += h3(T.rateT4) + `<p>${esc(T.rateTC)}</p>` + tb(T.rateColC, X.CT.map((_, t) => [esc(T.ct[t]), pct(X.A.trig.p[t]), pct(X.A.trig.g[t][2]), pct(X.A.cost.p[t]), pct(X.A.cost.g[t][2])]));
+  h += h3(T.rateT5) + '<ul>' + [fmt(T.rateBoost, {a: pct(X.P.b1), b: pct(X.P.b2)}), fmt(T.rateFx, {p: '60%'}), fmt(T.rateOmen, {p: pct(X.P.omen)}), fmt(T.ratePerfect, {p: pct(X.P.perfect)}), ...(X.NG ? [T.rateNeg] : []), T.rateTen, T.rateSelf, ...(dailyOK() ? [T.rateDaily] : [])].map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  $('rateC').innerHTML = h;
+}
+let rateFrom = null;
+const openRates = e => { rateFrom = e && e.currentTarget; renderRates(); $('rates').hidden = false; $('rateX').focus(); };
+const closeRates = () => { $('rates').hidden = true; if (rateFrom) rateFrom.focus({preventScroll: true}); };
+$('rateB').onclick = openRates; $('rateF').onclick = openRates; $('rateX').onclick = closeRates;
+$('rates').addEventListener('click', e => { if (e.target.id === 'rates') closeRates(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rates').hidden) closeRates(); });
+
 /* ================= 图鉴与存档 =================
    存档：hist 最近 60 次召唤；total 召唤总次数；best 最稀有的一张；
    col 收集册，记录抽到过的核心能力和各类词条，{编号: 次数}，编号就是 powers.js 里列表的顺序（只追加，所以永远有效） */
@@ -1728,6 +1851,7 @@ function cleanHist(h) {
   if (h.m === 'h' && Number.isInteger(h.i) && h.i >= 0 && h.i < HUMANS) return {m: 'h', i: h.i, v};
   if (h.m === 's' && /^[0-9a-f]{16}$/.test(h.k)) return {m: 's', k: h.k, nm: String(h.nm || '').slice(0, 16), v};
   if (h.m === 'c' && /^[0-9a-f]{16}$/.test(h.k)) return {m: 'c', k: h.k, v};
+  if (h.m === 'd' && /^\d{8}$/.test(h.d) && v <= CUR_V && VERS[v - 1] && VERS[v - 1].ds && VERS[v - 1].ds <= h.d && h.d <= todayU()) return {m: 'd', d: h.d, v};
   return null;
 }
 function mergeSave(o) {
@@ -1818,7 +1942,7 @@ function start(data) {
 }
 // 打开带 #觉醒码 的链接：切到觉醒码模式并填好，按住法阵就能召唤那张卡
 function readHash() {
-  const m = location.hash.match(/^#([hs][0-9a-z]+)(?:-([0-9a-f]{2,128}))?$/i); if (!m) return;
+  const m = location.hash.match(/^#([hsd][0-9a-z]+)(?:-([0-9a-f]{2,128}))?$/i); if (!m) return;
   const c = cardFromCode(m[1]); if (!c) return;
   let nm = null;
   if (m[2] && c.who.m === 'c') { const n = unhex(m[2]); if (n && key64('self|' + norm(n)) === c.key) nm = n; }
