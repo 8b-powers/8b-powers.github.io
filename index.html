@@ -32,6 +32,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--bg)}
 body{margin:0;color:var(--ink);font:20px/30px var(--f10);-webkit-font-smoothing:none;overflow-x:clip}
+/* 安全区：只有 B 站 App 会给 --sa* 赋值（见 TOY 那段），别处都是 0 */
+body{padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 4px 20px;flex-wrap:wrap}
@@ -69,7 +71,7 @@ html.ldg .wrap{visibility:hidden}
 .fromS #again{background:#3b2d70;color:var(--ink);box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b),inset -4px -4px 0 0 #2a1f52,inset 4px 4px 0 0 #5a49a0}
 .cta{font:var(--sm);color:var(--gold);text-align:center;margin:20px 0 -8px;visibility:hidden;white-space:pre-line}
 [data-s=done] .cta{visibility:visible}
-.imgv{position:fixed;inset:0;z-index:10;background:#06040ee6;display:flex;align-items:center;justify-content:center;padding:16px}
+.imgv{position:fixed;inset:0;z-index:10;background:#06040ee6;display:flex;align-items:center;justify-content:center;padding:calc(16px + var(--sat,0px)) calc(16px + var(--sar,0px)) calc(16px + var(--sab,0px)) calc(16px + var(--sal,0px))}
 .imgb{max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .imgb p{font:var(--sm);color:var(--ink);margin:0}
 .imgb img{display:block;max-width:min(540px,100%);max-height:calc(100vh - 160px);object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
@@ -156,7 +158,7 @@ html.ldg .wrap{visibility:hidden}
 .msg{position:absolute;bottom:24px;left:0;right:0;z-index:2;display:none;text-align:center;font:24px/36px var(--f12);text-shadow:4px 4px 0 var(--b);margin:0;padding:0 12px;pointer-events:none}
 [data-s=sealed] .msg{display:block}
 [hidden]{display:none!important}
-.dlg{position:fixed;inset:0;z-index:10;background:#06040ee6;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{position:fixed;inset:0;z-index:10;background:#06040ee6;display:flex;align-items:center;justify-content:center;padding:calc(16px + var(--sat,0px)) calc(16px + var(--sar,0px)) calc(16px + var(--sab,0px)) calc(16px + var(--sal,0px))}
 .dlgb{background:var(--card);width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 24px 12px;margin:4px}
 .dlgb h3{font:24px/36px var(--f12);color:var(--gold);margin:20px 0 8px}
 .dlgb p,.dlgb li{font:var(--sm);margin:0 0 8px}
@@ -204,6 +206,9 @@ h2{font:24px/36px var(--f12);margin:0;color:var(--gold)}
 .mc.lock{--c:#2c2350;cursor:default;color:#4a3f74}
 .mc.lock .k{color:#4a3f74}
 textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b0818;color:var(--ink);border:0;padding:8px}
+.dlgb textarea.svt{display:block;resize:vertical;word-break:break-all}
+.svm{min-height:30px;color:var(--gold)}
+.cloud{font:var(--sm);color:var(--mute);margin:4px 0 0}
 @media(max-width:600px){h1{font-size:36px}.si,.ov{min-height:620px}.odds .n{font-size:36px;line-height:48px}.hold{font-size:24px;line-height:36px;padding:10px 32px}.ov{padding:28px 8px 72px}.say{font-size:20px;line-height:30px}}
 @media(prefers-reduced-motion:reduce){#back,.drop,.pop-in,.rb.in,.afx li.in,.ax b.in{animation:none}}
 </style>
@@ -304,15 +309,30 @@ textarea{display:none;width:100%;margin-top:12px;font:var(--sm);background:#0b08
     </div>
   </div>
 
+  <div class="dlg" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="svH">
+    <div class="dlgb pb">
+      <h2 id="svH"></h2>
+      <p id="svP"></p>
+      <textarea id="svT" class="svt" rows="6" spellcheck="false" autocomplete="off" aria-labelledby="svH"></textarea>
+      <p id="svM" class="svm" aria-live="polite"></p>
+      <div class="acts" style="visibility:visible">
+        <button type="button" class="btn" id="svGo"></button>
+        <button type="button" class="btn alt" id="svF"></button>
+        <button type="button" class="btn alt" id="svX" data-t="close">关闭</button>
+      </div>
+    </div>
+  </div>
+
   <section class="dex">
     <div class="dtop">
       <h2 data-t="dex">能力者图鉴</h2>
       <div class="hbtn">
         <button type="button" class="snd" id="exp" data-t="exp">导出存档</button>
         <button type="button" class="snd" id="imp" data-t="imp">导入存档</button>
-        <input type="file" id="impf" accept=".json,application/json" hidden>
+        <input type="file" id="impf" accept=".json,.txt,application/json,text/plain" hidden>
       </div>
     </div>
+    <p class="cloud" id="cloud" hidden></p>
     <div class="seg dtab" role="group" aria-label="图鉴" data-tl="dex">
       <button type="button" class="pb" data-v="hist" aria-pressed="true" data-t="tabHist">召唤记录</button>
       <button type="button" class="pb" data-v="col" aria-pressed="false" data-t="tabCol">收集册</button>
@@ -642,6 +662,16 @@ const LANGS = {'zh-CN': '简体中文', 'zh-TW': '繁體中文', en: 'English', 
 const FONT = {'zh-CN': 'SC', 'zh-TW': 'TC', en: 'SC', ja: 'JP', ko: 'KR'};
 // 分享链接用页面自己的地址；页面被嵌在别的网页框里（拿不到外层地址）或从本地文件打开时，退回正式网址
 const SITE_URL = 'https://8b-powers.github.io/';
+// B 站 Toy 版（tools/toy.js 打包）会加载 B 站的 SDK，得到 window.toy；GitHub 上没有，下面这些都不生效
+const TOY = window.toy || null;
+const toyCan = a => TOY ? Promise.resolve().then(() => TOY.isSupport(a)).catch(() => false) : Promise.resolve(false);
+// App 内是全屏的，顶部胶囊和底部互动条会压住边缘：按 SDK 给的安全区留白，旋转或改尺寸后跟着更新
+toyCan('getContainerState').then(ok => {
+  if (!ok) return;
+  const rs = document.documentElement.style, put = st => { const a = st && st.safeArea; if (a) for (const k of ['top', 'right', 'bottom', 'left']) rs.setProperty('--sa' + k[0], (+a[k] || 0) + 'px'); };
+  TOY.getContainerState().then(put, () => {});
+  try { TOY.onContainerChange(put); } catch (e) {}
+});
 const ZH = {
   title: '八十亿种超能力', sndOn: '声音：开', sndOff: '声音：关',
   stage: '觉醒祭坛', profH: '地球居民档案', reg: '地区', awd: '觉醒日', awa: '觉醒时', plw: '3em', regJ: '{c}·{t}',
@@ -653,7 +683,11 @@ const ZH = {
   tapSeal: '点击卡牌，打破封印', oneMore: '再来一下！', loosening: '封印在松动',
   dex: '能力者图鉴', dexNone: '还没有召唤过任何能力者', locked: '未召唤', dexSum: '已召唤 {n} 次 · 最稀有：{who} 的「{name}」{k}',
   tabHist: '召唤记录', tabCol: '收集册', colSum: '核心能力 {a}/{b} · 词条 {c}/{d}', colNone: '这一类还没有收集到', newTag: 'NEW',
-  exp: '导出存档', imp: '导入存档', impOk: '已导入并合并', impBad: '不是有效的存档文件',
+  exp: '导出存档', imp: '导入存档', impOk: '已导入并合并', impBad: '不是有效的存档码或存档文件',
+  svExpP: '复制下面这串存档码，存进备忘录或发给自己。换手机、换浏览器时，在「导入存档」里粘贴就能接着玩。',
+  svImpP: '把存档码粘贴到下面。导入会和当前存档合并，已有的记录不会丢。',
+  svCopy: '复制存档码', svDown: '下载存档文件', svFile: '从文件导入', svGo: '导入', svWait: '生成中…',
+  cloudOk: '存档已同步到 B站 账号', cloudOff: '登录 B站 后，存档会自动保存到账号里',
   tenOn: '十连：开', tenOff: '十连：关', tenLock: '十连：再召唤 {n} 次解锁', tenSay: '按住法阵，一次召唤十位地球人', tenNew: '十连召唤已解锁！',
   tenH: '十连召唤', tenSum: '新收集 {n} 项 · 最稀有：「{name}」{k}', tenBack: '回到十连',
   saveImg: '保存图片', saved: '已保存', imgHint: '长按图片保存或分享', close: '关闭', imgScan: '扫码召唤这张卡', imgTry: '测测你的超能力是什么',
@@ -787,6 +821,7 @@ async function setLang(l, user) {
   if (state === 'idle') sayMode();
   if (cur && (state === 'done' || state === 'reveal')) showInstant(cur);
   if (!$('rates').hidden) renderRates();
+  if (!$('cloud').hidden) cloudMark(!!$('cloud').dataset.ok);
 }
 
 /* 分享链接：#觉醒码；名字查询的卡在后面加 -名字的 UTF-8 十六进制，打开时校验名字和码对得上才显示名字 */
@@ -1799,6 +1834,8 @@ async function saveImg() {
   const done = t => { b.textContent = t; setTimeout(() => b.textContent = T.saveImg, 1600); };
   try {
     const cv = await cardImage(c), blob = await new Promise(r => cv.toBlob(r, 'image/png')), name = `8b-powers-${c.code}.png`;
+    // B 站 App 里网页下载不了文件，用 SDK 直接存进相册
+    if (await toyCan('saveImageToAlbum')) { try { await TOY.saveImageToAlbum({base64Data: cv.toDataURL('image/png')}); done(T.saved); return; } catch (e) {} }
     const touch = matchMedia('(pointer: coarse)').matches;
     if (touch && blob && navigator.canShare) {
       const file = new File([blob], name, {type: 'image/png'});
@@ -1855,7 +1892,7 @@ function pieces(c) {
 const newOf = c => { const P = pieces(c), n = new Set(); for (const k of COLK) for (const i of P[k]) if (i >= 0 && !(st.col && st.col[k][i])) n.add(k + i); return n; };
 function record(c, col = st.col) { const P = pieces(c); for (const k of COLK) for (const i of P[k]) if (i >= 0) col[k][i] = (col[k][i] || 0) + 1; }
 const better = (a, b) => { if (!a) return b; if (!b) return a; const x = fromHist(a), y = fromHist(b); return y.ti > x.ti || (y.ti === x.ti && y.N > x.N) ? b : a; };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} cloudSoon(); };
 function save(c) {
   const h = toHist(c), same = x => JSON.stringify(x) === JSON.stringify(h);
   st.hist = [h, ...st.hist.filter(x => !same(x))].slice(0, 60);
@@ -1890,18 +1927,93 @@ function mergeSave(o) {
   }
   persist(); renderDex(); return true;
 }
-$('exp').onclick = () => {
+/* 存档码：存档 JSON 压缩后转成一串文字，复制粘贴就能搬家，手机上比存取文件方便。
+   8BP1. 开头是 deflate 压缩过的，8BP0. 是浏览器不支持压缩时的原样版本；导入也认旧的 JSON 文件和文本 */
+const b64u = u => { let x = ''; for (let i = 0; i < u.length; i += 32768) x += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), ch => ch.charCodeAt(0));
+const pipeU = async (u, tf) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(tf)).arrayBuffer());
+const saveObj = () => ({app: '8b-powers', v: 1, at: new Date().toISOString().slice(0, 10), st});
+async function saveCode() {
+  const j = new TextEncoder().encode(JSON.stringify(saveObj()));
+  if (window.CompressionStream) try { return '8BP1.' + b64u(await pipeU(j, new CompressionStream('deflate-raw'))); } catch (e) {}
+  return '8BP0.' + b64u(j);
+}
+async function readSave(text) {
+  const t = String(text || '').trim();
+  if (t.startsWith('{')) return JSON.parse(t);
+  const m = t.replace(/\s+/g, '').match(/8BP([01])\.([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  let u = unb64u(m[2]);
+  if (m[1] === '1') u = await pipeU(u, new DecompressionStream('deflate-raw'));
+  return JSON.parse(new TextDecoder().decode(u));
+}
+async function importText(text) { try { return mergeSave(await readSave(text)); } catch (e) { return false; } }
+
+// 导出 / 导入共用一个弹窗：导出时文本框里是存档码，导入时粘贴进去
+let svMode = 'exp', svFrom = null, svCode = '';
+const svMsg = t => { $('svM').textContent = t || ''; };
+async function openSv(m, e) {
+  svMode = m; svFrom = e && e.currentTarget; svMsg('');
+  const ex = m === 'exp', ta = $('svT');
+  $('svH').textContent = ex ? T.exp : T.imp; $('svP').textContent = ex ? T.svExpP : T.svImpP;
+  $('svGo').textContent = ex ? T.svCopy : T.svGo; $('svF').textContent = ex ? T.svDown : T.svFile;
+  $('svF').hidden = ex && !!TOY;  // B 站 App 里下载不了文件
+  ta.readOnly = ex; ta.value = ex ? T.svWait : ''; ta.placeholder = ex ? '' : '8BP1.…';
+  $('sv').hidden = false; (ex ? $('svGo') : ta).focus();
+  if (ex) { svCode = await saveCode(); ta.value = svCode; }
+}
+const closeSv = () => { $('sv').hidden = true; $('svT').value = ''; if (svFrom) svFrom.focus({preventScroll: true}); };
+$('exp').onclick = e => openSv('exp', e);
+$('imp').onclick = e => openSv('imp', e);
+$('svX').onclick = closeSv;
+$('sv').addEventListener('click', e => { if (e.target.id === 'sv') closeSv(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sv').hidden) closeSv(); });
+$('svGo').onclick = async () => {
+  const ta = $('svT');
+  if (svMode === 'imp') { svMsg(await importText(ta.value) ? T.impOk : T.impBad); return; }
+  if (!svCode) return;
+  const fb = () => { ta.focus(); ta.select(); svMsg(T.manual); };
+  try { navigator.clipboard.writeText(svCode).then(() => svMsg(T.copied), fb); } catch (e) { fb(); }
+};
+$('svF').onclick = () => {
+  if (svMode === 'imp') { $('impf').click(); return; }
   const day = new Date().toISOString().slice(0, 10), a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({app: '8b-powers', v: 1, at: day, st})], {type: 'application/json'}));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(saveObj())], {type: 'application/json'}));
   a.download = '8b-powers-' + day + '.json'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
-$('imp').onclick = () => $('impf').click();
 $('impf').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  let ok = false; try { ok = mergeSave(JSON.parse(await f.text())); } catch (x) {}
-  const b = $('imp'); b.textContent = ok ? T.impOk : T.impBad; setTimeout(() => b.textContent = T.imp, 2000);
+  svMsg(await importText(await f.text()) ? T.impOk : T.impBad);
 };
+
+/* B 站 Toy 的云存档：App 里的网页存储会被清掉，登录 B 站时把存档码分段存进 SDK 的云存储（按用户和本 Toy 隔离，每段不超过 1KB）。
+   打开时先拉下来和本机合并；之后有变化最多 30 秒同步一次，切到后台或关闭时立即同步。平台按 Toy 限频，所以不要每次召唤都写 */
+let cloudOn = false, cloudDirty = false, cloudT = 0;
+const cloudMark = ok => { const p = $('cloud'); p.hidden = false; p.textContent = ok ? T.cloudOk : T.cloudOff; p.dataset.ok = ok ? 1 : ''; };
+function cloudSoon(ms = 30000) { if (!cloudOn) return; cloudDirty = true; if (!cloudT) cloudT = setTimeout(cloudPush, ms); }
+async function cloudPush() {
+  clearTimeout(cloudT); cloudT = 0;
+  if (!cloudOn || !cloudDirty) return;
+  cloudDirty = false;
+  try {
+    const parts = (await saveCode()).match(/.{1,1000}/g), items = {n: String(parts.length)};
+    if (parts.length > 120) return;
+    parts.forEach((x, i) => { items['s' + i] = x; });
+    await TOY.setCloudStorage(items); cloudMark(true);
+  } catch (e) { cloudSoon(e && e.code === 307044 ? 120000 : 60000); }
+}
+async function cloudPull() {
+  if (!await toyCan('getCloudStorage')) return;
+  try {
+    const all = await TOY.getCloudStorage(), n = +all.n || 0;
+    cloudOn = true;
+    if (n) await importText(Array.from({length: n}, (_, i) => all['s' + i] || '').join(''));
+    cloudMark(true); cloudSoon(1000);
+  } catch (e) { cloudMark(false); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cloudPush(); });
+toyCan('onPageClose').then(ok => { if (ok) try { TOY.onPageClose(cloudPush); } catch (e) {} });
 
 /* 图鉴：召唤记录 / 收集册两个页签 */
 document.querySelectorAll('.dtab button').forEach(b => b.onclick = () => { dexV = b.dataset.v; renderDex(); });
@@ -1964,7 +2076,7 @@ function start(data) {
   $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('lang').onchange = e => setLang(e.target.value, true);
   setTimeout(() => document.documentElement.classList.remove('ldg'), 3000);
-  setLang(detectLang()).then(readHash);
+  setLang(detectLang()).then(readHash).then(cloudPull);
 }
 // 打开带 #觉醒码 的链接：切到觉醒码模式并填好，按住法阵就能召唤那张卡
 function readHash() {
