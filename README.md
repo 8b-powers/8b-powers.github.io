@@ -54,6 +54,7 @@
 | `tools/homage.js` | 检查和查询出处登记表 |
 | `tools/compat.js` | 词条搭配标签：检查、推荐、按规则抽样 |
 | `tools/toy.js` | 打包 B站 Toy 版（产出 `toy.zip`） |
+| `fonts/` | 像素字体文件和许可证 |
 | `tools/opencc/` | 简繁转换用的 OpenCC 词典 |
 | `media/` | README 截图和链接分享卡片 `og.png` |
 
@@ -83,5 +84,5 @@ node tools/i18n.js tw         # 由简体重新生成繁体中文
 - 许多能力致敬了其他作品，只描述能力本身，不使用原作名称；相关作品的版权归原作者所有。本作是非商业的同人小游戏。
 - 代码（`index.html`、`tools/`）以 [MIT](LICENSE) 许可开源。
 - 能力、人物、故事等文本内容和各语言译文（`powers.js`、`people.js`、`i18n/`、`media/`）以 [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) 许可发布：可以转载和改编，但要署名、不能商用、改编后以相同许可发布。
-- 像素字体：[缝合像素字体 Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)，SIL Open Font License 1.1，经 [Fontsource](https://fontsource.org) 由 jsDelivr 加载。
+- 像素字体：[缝合像素字体 Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)，SIL Open Font License 1.1，字体文件取自 [Fontsource](https://fontsource.org)，放在 `fonts/` 里随网站一起发布（许可证见 `fonts/OFL.txt`）。
 - 简繁转换词典来自 [OpenCC](https://github.com/BYVoid/OpenCC)，Apache License 2.0。

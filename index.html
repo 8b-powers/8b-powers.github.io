@@ -14,9 +14,13 @@
 <meta property="og:image:width" content="1095">
 <meta property="og:image:height" content="573">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-12px-proportional-sc@5.3.0/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-10px-proportional-sc@5.3.0/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-8px-proportional-sc@5.3.0/index.css">
+<style>
+/* 像素字体放在本站 fonts/ 里（国内连不上外部 CDN 时也能用）。简中写在这里，其他字形切换语言时按需加载 fonts/<字号>-<字形>.css，见 setFont。
+   font-display:swap：字体没到之前先用系统字体显示，不会白屏 */
+@font-face{font-family:'Fusion Pixel 12px Proportional SC';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/fusion-pixel-12px-proportional-sc-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fusion Pixel 10px Proportional SC';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/fusion-pixel-10px-proportional-sc-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fusion Pixel 8px Proportional SC';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/fusion-pixel-8px-proportional-sc-latin-400-normal.woff2) format('woff2')}
+</style>
 <style>
 /* VOICE  复古像素 RPG 的召唤仪式：神秘、热闹、有点好笑
    IDEA   夜空下的石砌祭坛，按住法阵召唤一位地球人和 TA 的能力卡
@@ -862,7 +866,7 @@ function loadLang(l) {
 const fontsOn = {SC: true};
 function setFont(l) {
   const F = FONT[l] || 'SC';
-  if (!fontsOn[F]) { fontsOn[F] = true; for (const z of [12, 10, 8]) { const k = document.createElement('link'); k.rel = 'stylesheet'; k.href = `https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-${z}px-proportional-${F.toLowerCase()}@5.3.0/index.css`; document.head.appendChild(k); } }
+  if (!fontsOn[F]) { fontsOn[F] = true; for (const z of [12, 10, 8]) { const k = document.createElement('link'); k.rel = 'stylesheet'; k.href = `fonts/${z}-${F.toLowerCase()}.css`; document.head.appendChild(k); } }
   const rs = document.documentElement.style;
   for (const z of [8, 10, 12]) rs.setProperty('--f' + z, `"Fusion Pixel ${z}px Proportional ${F}","Fusion Pixel ${z}px Proportional SC",monospace`);
 }

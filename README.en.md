@@ -54,6 +54,7 @@ The trade-off: content can only be appended to the end of each list; existing en
 | `tools/homage.js` | Checks and queries the homage registry |
 | `tools/compat.js` | Pairing tags for traits: check, suggest, sample cards under the rules |
 | `tools/toy.js` | Packages the bilibili Toy build (outputs `toy.zip`) |
+| `fonts/` | Pixel font files and license |
 | `tools/opencc/` | OpenCC dictionaries for Simplified-to-Traditional conversion |
 | `media/` | README screenshots and the link preview card `og.png` |
 
@@ -83,5 +84,5 @@ Two hard rules: content is append-only and existing entries never change (so awa
 - Many powers pay homage to other works. They describe the power only and don't use the original names; those works belong to their creators. This is a non-commercial fan game.
 - Code (`index.html`, `tools/`) is released under the [MIT](LICENSE) license.
 - Text content and translations (`powers.js`, `people.js`, `i18n/`, `media/`) are released under [CC BY-NC-SA 4.0](LICENSE-CONTENT.md): share and adapt with attribution, non-commercially, under the same license.
-- Pixel font: [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font), SIL Open Font License 1.1, loaded from jsDelivr via [Fontsource](https://fontsource.org).
+- Pixel font: [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font), SIL Open Font License 1.1, font files from [Fontsource](https://fontsource.org), served from `fonts/` with the site (license in `fonts/OFL.txt`).
 - Simplified-to-Traditional dictionaries from [OpenCC](https://github.com/BYVoid/OpenCC), Apache License 2.0.
