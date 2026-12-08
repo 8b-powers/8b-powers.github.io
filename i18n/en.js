@@ -2881,6 +2881,71 @@ After each use, you have to stay up all night working through a mountain of pape
 Each use burns through a huge amount of aura, leaving you too exhausted to move
 After each use, a group of people in black suits shows up to add another page to your file
 Each use brings you one step closer to losing control
+As long as you have this power, you sneeze three times in a row every morning
+One of your socks mysteriously vanishes every day
+Every photo you take comes out slightly blurry
+Your bubble tea is always a few pearls short
+As long as you have this power, a stubborn tuft of hair sticks up on your head and won't stay down
+You never manage to guess how a TV show ends
+As long as you have this power, once a day you walk into a room and forget why
+Whatever line you join is always the slowest
+As long as you have this power, you hiccup whenever you get nervous
+Your shoelaces come undone once a day
+Your takeout always arrives five minutes late
+As long as you have this power, the same song gets stuck in your head every day
+You never grab the biggest share when red envelopes go around
+You can never find the tear notch on a seasoning packet
+As long as you have this power, your TV remote goes missing once a day
+There's always a fingerprint on your phone screen that won't wipe off
+As long as you have this power, once a week you step barefoot on a toy brick
+You will never pull the secret figure from a blind box
+As long as you have this power, your earphone cord ties itself in knots every day
+Every sneeze you let out is startlingly loud
+You can never remember which floor you parked on
+As long as you have this power, every time you look in a mirror there's something on your face
+Your phone battery is always at 20 percent
+As long as you have this power, you keep tripping on the same floor tile
+The first bite of every meal always burns your tongue
+Vending machines always swallow the first coin you put in
+As long as you have this power, whenever you offer to pay, you find you forgot your wallet
+People always mispronounce your name
+Whoever sits next to you starts jiggling their leg
+As long as you have this power, you always end up at the edge of group photos, half cropped out
+As long as you have this power, you can't taste sweetness anymore
+You can sleep at most four hours a night
+As long as you have this power, your eyes are closed in every photo
+You slowly forget your childhood
+As long as you have this power, every cat hisses at you
+You can no longer cry in front of anyone
+As long as you have this power, you run a fever once a month
+As long as you have this power, your nose bleeds whenever you lie
+Your shadow grows fainter every day
+As long as you have this power, you can't remember anyone's birthday
+For ten minutes after waking each day, you can't remember who you are
+As long as you have this power, you wake at five every morning and can't fall back asleep
+You always feel a bit colder than everyone else and need a jacket even in summer
+As long as you have this power, you look ten years older in the mirror
+You can never win a single game again
+As long as you have this power, one appliance near you breaks every week
+You must drink ten glasses of water a day, or you get a headache
+As long as you have this power, you can't sit still for ten minutes
+You forget every promise you make
+As long as you have this power, every night you dream of an exam where you can't answer a single question
+Every year, you lose your most precious memory
+As long as you have this power, you can never dream again
+Your lifespan is half that of an ordinary person
+As long as you have this power, you can't feel warmth, not even in a hug
+The people closest to you forget you, one after another
+As long as you have this power, you can no longer feel joy, only calm
+All music sounds like noise to you
+As long as you have this power, every night you relive the worst day of your life in your dreams
+You can never leave the city where you were born
+As long as you have this power, you slowly turn transparent, until one day no one can see you
+On your thirtieth birthday, you will completely forget who you are now
+As long as you have this power, you can never fall in love with anyone
+You must spend twelve hours alone every day, or the power runs wild
+As long as you have this power, you feel no pain at all, not even from a serious injury
+Your heartbeat slows a little each year, and one day it will stop
 `,
 boost: `
 Double the effect~The power's strength is doubled

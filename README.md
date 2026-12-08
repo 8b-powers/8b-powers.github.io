@@ -52,6 +52,8 @@
 | `tools/i18n.js` | 多语言工具：检查对齐、生成繁体、导出原文 |
 | `tools/homage.txt` | 致敬出处登记表：每个致敬能力和词条对应的作品（只给维护者看，页面不加载） |
 | `tools/homage.js` | 检查和查询出处登记表 |
+| `tools/compat.js` | 词条搭配标签：检查、推荐、按规则抽样 |
+| `tools/toy.js` | 打包 B站 Toy 版（产出 `toy.zip`） |
 | `tools/opencc/` | 简繁转换用的 OpenCC 词典 |
 | `media/` | README 截图和链接分享卡片 `og.png` |
 
@@ -71,7 +73,7 @@ node tools/i18n.js tw         # 由简体重新生成繁体中文
 最欢迎的是新内容：新的超能力、条件、代价、强化、特效、异象和觉醒契机，尤其是致敬你喜欢的作品的。
 
 - **不会用 GitHub**：[开一个能力投稿 issue](https://github.com/8b-powers/8b-powers.github.io/issues/new?template=power.yml)，把点子写进表格就行，格式、等级和翻译由维护者来补。
-- **会用 GitHub**：fork 之后在 `powers.js` 对应列表的末尾追加，补上能补的翻译，在 `tools/homage.txt` 登记致敬出处，跑完四条检查再提 PR。每种内容怎么写、有哪些规矩，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- **会用 GitHub**：fork 之后在 `powers.js` 对应列表的末尾追加，补上能补的翻译，在 `tools/homage.txt` 登记致敬出处，跑完五条检查再提 PR。每种内容怎么写、有哪些规矩，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 两条底线：内容只能追加、不能改动已有条目（觉醒码要永远有效）；不做真实人物的彩蛋。
 

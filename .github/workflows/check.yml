@@ -16,3 +16,5 @@ jobs:
         run: node tools/i18n.js check
       - name: 致敬出处登记表有效
         run: node tools/homage.js
+      - name: 搭配标签有效
+        run: node tools/compat.js check

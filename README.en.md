@@ -52,6 +52,8 @@ The trade-off: content can only be appended to the end of each list; existing en
 | `tools/i18n.js` | Translation tool: alignment checks, Traditional Chinese generation, source dumps |
 | `tools/homage.txt` | Homage registry: the source work of every homage power and trait (maintainers only; the page never loads it) |
 | `tools/homage.js` | Checks and queries the homage registry |
+| `tools/compat.js` | Pairing tags for traits: check, suggest, sample cards under the rules |
+| `tools/toy.js` | Packages the bilibili Toy build (outputs `toy.zip`) |
 | `tools/opencc/` | OpenCC dictionaries for Simplified-to-Traditional conversion |
 | `media/` | README screenshots and the link preview card `og.png` |
 
@@ -71,7 +73,7 @@ node tools/i18n.js tw         # regenerate Traditional Chinese from Simplified
 New content is the most welcome contribution: superpowers, triggers, costs, boosts, effects, omens, and awakening moments, especially homages to works you love.
 
 - **Not a GitHub user?** [Open a power submission issue](https://github.com/8b-powers/8b-powers.github.io/issues/new?template=power.yml) and describe your idea. The maintainer handles the format, grades, and translations.
-- **Comfortable with GitHub?** Fork, append your entries to the end of the right list in `powers.js`, add the translations you can, record homage sources in `tools/homage.txt`, run the four checks, and open a PR. [CONTRIBUTING.md](CONTRIBUTING.md#english) explains every format and rule.
+- **Comfortable with GitHub?** Fork, append your entries to the end of the right list in `powers.js`, add the translations you can, record homage sources in `tools/homage.txt`, run the five checks, and open a PR. [CONTRIBUTING.md](CONTRIBUTING.md#english) explains every format and rule.
 
 Two hard rules: content is append-only and existing entries never change (so awakening codes stay valid forever), and no easter eggs about real people.
 

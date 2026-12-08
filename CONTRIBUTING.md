@@ -59,11 +59,11 @@ node tools/homage.js find 呼吸      # 查某个能力或词条致敬的是哪�
 
 | 列表 | 格式 | 例子 |
 |---|---|---|
-| `cores` 核心能力 | `阶\|主题\|能力名\|描述\|六维` | `1\|物\|眼镜修复\|你能把一副摔坏的眼镜修得完好如初，只限眼镜。\|EBDEAD` |
-| `trig` 条件 | `等级\|主题\|写法` | `1\|*\|只在你围着那条红围巾的时候生效` |
-| `cost` 代价 | `等级\|主题\|写法` | `1\|*\|每次使用后，你都会掉一根头发` |
-| `boost` 强化 | `等级\|主题\|写法` | `2\|*\|吃饱了肉之后，效果翻倍` |
-| `quirk` 特效 | `等级\|主题\|写法` | `1\|*\|发动时，你会高高跳起，大喊一声"呀呼！"` |
+| `cores` 核心能力 | `阶\|主题\|能力名\|描述\|六维\|标签` | `1\|物\|眼镜修复\|你能把一副摔坏的眼镜修得完好如初，只限眼镜。\|EBDEAD\|-` |
+| `trig` 条件 | `等级\|主题\|写法\|\|标签` | `1\|*\|只在你围着那条红围巾的时候生效\|\|-` |
+| `cost` 代价 | `等级\|主题\|写法\|\|标签` | `1\|*\|每次使用后，你都会掉一根头发\|\|a` |
+| `boost` 强化 | `等级\|主题\|写法\|\|标签` | `2\|*\|吃饱了肉之后，效果翻倍\|\|-` |
+| `quirk` 特效 | `等级\|主题\|写法\|\|标签` | `1\|*\|发动时，你会高高跳起，大喊一声"呀呼！"\|\|-` |
 | `omens` 异象 | `'等级\|文字',` | `'3\|觉醒那天，月亮上浮现出一只布满波纹的眼睛。',` |
 | `moments` 觉醒契机 | `'年龄段\|文字',` 或 `'文字',` | `'10-10\|你十岁生日的早上',` |
 
@@ -73,6 +73,7 @@ node tools/homage.js find 呼吸      # 查某个能力或词条致敬的是哪�
 - **等级**（1-3）：条件 1 宽松 / 2 一般 / 3 苛刻；代价 1 轻微 / 2 一般 / 3 沉重；强化 1 鸡肋 / 2 实用 / 3 强力；特效和异象 1 没面子 / 2 普通 / 3 帅。等级会影响稀有度，请按实际感觉填，不要为了让卡更稀有而虚标。
 - **负面能力**：写的是负面作用大于正面作用、而且一直生效、关不掉的能力（比如"方圆一公里的蚊子都只咬你"），就把能力名加到 `powers.js` 里 `neg` 名单的末尾。这类能力不会配条件和代价，否则一个条件就能把诅咒关掉。
 - 一个词条可以有几种说法，用 `~` 隔开，抽到时随机选一种。
+- **标签**（最后一栏）决定词条能配哪些核心能力，比如"每次使用后……"的代价标 `a`，就不会配给一直生效的能力。没有标签写 `-`。写完运行 `node tools/compat.js suggest` 看推荐的标签，标签的含义见 `powers.js` 开头的注释。拿不准就写 `-`，维护者会补。
 - **觉醒契机**会被填进"你第一次发现这个能力，是在{契机}。"这样的句子里，所以要写成时间短语，比如"……的时候""……的那天"。只适合某个年龄的，在开头写年龄段，比如 `6-12|`、`55-|`。
 - 文字里不要用单引号 `'` 和反引号。
 
@@ -105,9 +106,10 @@ node tools/version.js check   # 旧觉醒码的结果没有变
 node tools/i18n.js tw         # 重新生成繁体中文
 node tools/i18n.js check      # 译文和原文对齐
 node tools/homage.js          # 出处登记表里每一条都找得到
+node tools/compat.js check    # 每条都有搭配标签，致敬词条的作品号和登记表一致
 ```
 
-四条都通过再提交。GitHub Actions 会在 PR 上自动跑同样的检查。
+五条都通过再提交。GitHub Actions 会在 PR 上自动跑同样的检查。
 
 ### 7. 本地看一眼（可选）
 
@@ -171,11 +173,11 @@ Every card is computed from its awakening code, and codes must stay valid foreve
 
    | List | Format | Example |
    |---|---|---|
-   | `cores` | `tier\|theme\|name\|description\|stats` | `1\|物\|眼镜修复\|你能把一副摔坏的眼镜修得完好如初，只限眼镜。\|EBDEAD` |
-   | `trig` triggers | `grade\|theme\|text` | `1\|*\|只在你围着那条红围巾的时候生效` |
-   | `cost` costs | `grade\|theme\|text` | `1\|*\|每次使用后，你都会掉一根头发` |
-   | `boost` boosts | `grade\|theme\|text` | `2\|*\|吃饱了肉之后，效果翻倍` |
-   | `quirk` effects | `grade\|theme\|text` | `1\|*\|发动时，你会高高跳起，大喊一声"呀呼！"` |
+   | `cores` | `tier\|theme\|name\|description\|stats\|tags` | `1\|物\|眼镜修复\|你能把一副摔坏的眼镜修得完好如初，只限眼镜。\|EBDEAD\|-` |
+   | `trig` triggers | `grade\|theme\|text\|\|tags` | `1\|*\|只在你围着那条红围巾的时候生效\|\|-` |
+   | `cost` costs | `grade\|theme\|text\|\|tags` | `1\|*\|每次使用后，你都会掉一根头发\|\|a` |
+   | `boost` boosts | `grade\|theme\|text\|\|tags` | `2\|*\|吃饱了肉之后，效果翻倍\|\|-` |
+   | `quirk` effects | `grade\|theme\|text\|\|tags` | `1\|*\|发动时，你会高高跳起，大喊一声"呀呼！"\|\|-` |
    | `omens` | `'grade\|text',` | `'3\|觉醒那天，月亮上浮现出一只布满波纹的眼睛。',` |
    | `moments` | `'ages\|text',` or `'text',` | `'10-10\|你十岁生日的早上',` |
 
@@ -185,6 +187,7 @@ Every card is computed from its awakening code, and codes must stay valid foreve
    - **Grade** (1-3): triggers 1 easy / 2 normal / 3 harsh; costs 1 light / 2 normal / 3 heavy; boosts 1 weak / 2 useful / 3 strong; effects and omens 1 lame / 2 normal / 3 cool. Grades feed into rarity, so grade honestly.
    - **Negative powers**: if the downside outweighs the upside and it's always on (e.g. "every mosquito within a kilometer bites only you"), also add its name to the end of the `neg` list in `powers.js`. These powers never get a trigger or cost, since a trigger would let you switch the curse off.
    - Separate alternative wordings with `~`; one is picked at random.
+   - **Tags** (last field) decide which core powers an entry can pair with; e.g. a cost that says "after each use…" is tagged `a` so it never lands on an always-on power. Write `-` for no tags. Run `node tools/compat.js suggest` for suggestions; the tags are explained at the top of `powers.js`. If unsure, write `-` and the maintainer will fix it.
    - **Moments** fill in sentences like "You first discovered this power {moment}", so write them as time phrases. Put an age range in front if only some ages fit, e.g. `6-12|` or `55-|`.
    - Don't use single quotes `'` or backticks in the text.
 
@@ -201,6 +204,7 @@ Every card is computed from its awakening code, and codes must stay valid foreve
    node tools/i18n.js tw
    node tools/i18n.js check
    node tools/homage.js
+   node tools/compat.js check
    ```
 
    GitHub Actions runs the same checks on every PR.

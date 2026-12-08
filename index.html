@@ -400,8 +400,8 @@ const XC = {};
 function ctxOf(v) {
   if (XC[v]) return XC[v];
   const V = VERS[v - 1], d = V ? lensView(D, V.d) : D, pp = V ? lensView(PP, V.p) : PP;
-  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT, W: PW, NG: PNG, SS: PSS};
-  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, W: rl.W, NG: rl.NG, SS: rl.SS, negS: new Set(rl.NG && d.neg || []), ds: V ? V.ds : null, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
+  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT, W: PW, NG: PNG, SS: PSS, CM: PCM};
+  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, W: rl.W, NG: rl.NG, SS: rl.SS, CM: rl.CM, negS: new Set(rl.NG && d.neg || []), ds: V ? V.ds : null, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
 }
 // 新抽的卡用最新的已发布版本；还没生成任何版本时（开发中）用完整数据当版本 1
 const CUR_V = Math.max(1, VERS.length);
@@ -431,6 +431,9 @@ const PW = 1;
 const PNG = 1;
 // 版本 6 起，自查模式的结果稳定扩展：发新版本时，只有一部分名字换到这个版本新增的核心能力，其余名字沿用上一个版本的整张卡，见 selfK
 const PSS = 1;
+// 版本 7 起，条件、代价、强化、特效按标签和核心能力搭配：排除说不通的组合（比如一直生效的能力配"每次使用后"），同一部作品的致敬词条优先，见 cmW。
+// 自查模式沿用的旧卡里有说不通的词条时，只把那几栏换成同一等级、说得通的词条，其余（核心能力、稀有度、六维……）都不变，见 cmFix
+const PCM = 1;
 const AXES = ['破坏力','速度','射程','持续力','精密度','成长性'];
 const GI = 'EDCBAS';
 // 按修正串调整六维：. 不变，+ 升，- 降，大写 = 至少，小写 = 最多。无害能力（破坏力 E）不会被抬高。
@@ -444,22 +447,54 @@ const GV = {E:1,D:2,C:3,B:4,A:5,S:5.4};
 const pickW = (r, items, wf) => { const ws = items.map(wf); let x = r() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < items.length; i++) { x -= ws[i]; if (x < 0) return items[i]; } return items[items.length - 1]; };
 const aff = th => a => a.th ? (a.th.includes(th) ? 6 : .08) : 1;
 const vi = (r, a) => Math.floor(r() * a.v.length);
+// 版本 7 起的词条权重（标签写法见 powers.js 开头）：说不通的组合为 0；同一部作品的致敬词条 12；专属梗配别的能力为 0；其余照旧按主题亲和
+const tagOf = e => { const k = e.k || '', i = k.indexOf('@'); return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 1)]; };
+function cmW(core, t) {
+  const [cf, cw] = tagOf(core), th = core.th, P = cf.includes('P'), O = cf.includes('O'), L = cf.includes('L'), B = cf.includes('B');
+  return a => {
+    const [f, w] = tagOf(a);
+    if (f && (P && f.includes('a') || !O && f.includes('o') || L && f.includes('l') || !B && f.includes('b') || t < 2 && f.includes('2'))) return 0;
+    if (w) { if (w === cw) return 12; if (f.includes('x')) return 0; }
+    return a.th ? (a.th.includes(th) ? 6 : .08) : 1;
+  };
+}
+// 沿用的旧卡里有没有按版本 7 的规则说不通的词条
+const cmBad = c => { const w = cmW(c.core, c.t); return [c.ta, c.ca, ...c.ba, c.qa].some(a => a && !w(a)); };
+// 把旧卡搬到版本 v：词条按编号换成版本 v 里的同一条；说不通的换成同一等级（稀有度因子相同）、说得通的另一条
+function cmFix(c, k, v) {
+  const X = ctxOf(v), w = cmW(c.core, c.t), r = rngK('cm|' + k), n = {...c, X, v, code: 'S' + VCH[v - 1] + k.toUpperCase()};
+  const fix = (sec, a, i, skip = []) => {
+    if (!a) return [null, 0, null];
+    const e = X.D[sec][c.X.D[sec].indexOf(a)]; if (w(e)) return [e, i, null];
+    const L = X.D[sec].filter(z => z.s === e.s && w(z) && !skip.includes(z)); if (!L.length) return [e, i, null];
+    const z = pickW(r, L, w), j = vi(r, z); return [z, j, z.v[j]];
+  };
+  let f = fix('trig', c.ta, c.tk); n.ta = f[0]; n.tk = f[1]; if (f[2]) n.trig = f[2];
+  f = fix('cost', c.ca, c.ck); n.ca = f[0]; n.ck = f[1]; if (f[2]) n.cost = f[2];
+  n.ba = []; n.bk = []; n.boosts = c.boosts.slice();
+  const bo = c.ba.map(b => X.D.boost[c.X.D.boost.indexOf(b)]);
+  c.ba.forEach((b, i) => { f = fix('boost', b, c.bk[i], [...bo, ...n.ba]); n.ba.push(f[0]); n.bk.push(f[1]); if (f[2]) n.boosts[i] = f[2]; });
+  f = fix('quirk', c.qa, c.qk); n.qa = f[0]; n.qk = f[1]; if (f[2]) n.quirk = f[2];
+  return n;
+}
+// 宣传片里展示过的自查结果，不做版本 7 的调整（观众会去试）
+const CM_KEEP = ['五条悟'];
 // 稀有度按"每一栏至少抽到这么好的概率"相乘：各栏的结果从好到差排好，取命中的那个及更好的概率之和。
 // 词条的等级（s：1-3）见 powers.js 开头；sh 是某个主题下抽到各等级的概率（按主题亲和权重算）
 const tail = (ps, i) => ps.slice(0, i + 1).reduce((a, b) => a + b, 0);
-function sh(X, k, th) {
-  const C = X.sh || (X.sh = {}), id = k + th; if (C[id]) return C[id];
-  const list = k === 'omens' ? X.D.omenS.slice(0, X.D.omens.length).map(s => ({s})) : X.D[k], w = k === 'omens' ? () => 1 : aff(th), o = [0, 0, 0, 0];
+function sh(X, k, th, wf, sid) {
+  const C = X.sh || (X.sh = {}), id = k + (sid || th); if (C[id]) return C[id];
+  const list = k === 'omens' ? X.D.omenS.slice(0, X.D.omens.length).map(s => ({s})) : X.D[k], w = k === 'omens' ? () => 1 : wf || aff(th), o = [0, 0, 0, 0];
   list.forEach(a => o[a.s] += w(a)); const sum = o[1] + o[2] + o[3];
   return C[id] = o.map(x => x / sum);
 }
 // 版本 2 起的条件/代价：先按阶抽有没有、抽等级，再在这个等级里按主题亲和抽具体词条。f 是这一栏的稀有度因子
-function pickG(X, r, k, t, th) {
+function pickG(X, r, k, t, th, pw) {
   const a = X.A[k], ps = [1 - a.p[t], ...a.g[t].map(x => a.p[t] * x)];
   if (r() >= a.p[t]) return {e: null, f: ps[0]};
   let x = r(), s = 1; while (s < 3 && x >= a.g[t][s - 1]) { x -= a.g[t][s - 1]; s++; }
   const L = X.bs || (X.bs = {}), list = L[k + s] || (L[k + s] = X.D[k].filter(e => e.s === s));
-  return {e: pickW(r, list, aff(th)), f: tail(ps, s)};
+  return {e: pickW(r, ...(pw ? pw(list) : [list, aff(th)])), f: tail(ps, s)};
 }
 
 // ft：指定核心能力的阶（只有「今日最强觉醒者」用）。照常消耗第一个随机数，后面的抽取和不指定时完全一样
@@ -469,10 +504,13 @@ function gen(key, v = CUR_V, ft = null, fp = null) {
   while (t < CT.length - 1 && x >= CT[t]) { x -= CT[t]; t++; }
   if (ft != null) t = ft;
   const pool = fp || X.byTier[t], core = pool[Math.floor(r() * pool.length)], th = core.th;
+  // 版本 7 起按标签搭配：pw 把候选词条筛成说得通的（一条都没有时退回旧规则），sid 是稀有度缓存的键
+  const wf = X.CM ? cmW(core, t) : null, sid = wf ? th + (core.k || '') + (t < 2 ? 0 : 1) : th;
+  const pw = wf ? list => { const ok = list.filter(wf); return ok.length ? [ok, wf] : [list, aff(th)]; } : null;
   const f = [tail(CT.slice(t), CT.length)]; // 抽到这一阶或更高阶的概率
   // 条件和代价：版本 1 和阶无关，只看主题；版本 2 起见 AT 和 pickG
   const pickTC = (k, pk) => {
-    if (X.A) return pickG(X, r, k, t, th);
+    if (X.A) return pickG(X, r, k, t, th, pw);
     const e = r() < P[pk] ? pickW(r, D[k], aff(th)) : null, q = sh(X, k, th);
     return {e, f: tail([1 - P[pk], P[pk] * q[1], P[pk] * q[2], P[pk] * q[3]], e ? e.s : 0)};
   };
@@ -486,12 +524,12 @@ function gen(key, v = CUR_V, ft = null, fp = null) {
   f.push(ng ? 1 : cg.f);
   const bx = r(), nb = bx < P.b2 ? 2 : bx < P.b2 + P.b1 ? 1 : 0;
   const boosts = [], ba = [], bk = []; let bp = D.boost.slice();
-  for (let i = 0; i < nb; i++) { const b = pickW(r, bp, aff(th)); bp = bp.filter(z => z !== b); ba.push(b); const k = vi(r, b); bk.push(k); boosts.push(b.v[k]); }
+  for (let i = 0; i < nb; i++) { const b = pickW(r, ...(pw ? pw(bp) : [bp, aff(th)])); bp = bp.filter(z => z !== b); ba.push(b); const k = vi(r, b); bk.push(k); boosts.push(b.v[k]); }
   f.push(nb === 2 ? P.b2 : nb ? P.b1 + P.b2 : 1);
-  { const q = sh(X, 'boost', th); ba.forEach(b => f.push(tail([q[3], q[2], q[1]], 3 - b.s))); }
-  const qa = r() < .6 ? pickW(r, D.quirk, aff(th)) : null, qk = qa ? vi(r, qa) : 0, quirk = qa && qa.v[qk];
+  { const q = sh(X, 'boost', th, wf, sid); ba.forEach(b => f.push(tail([q[3], q[2], q[1]], 3 - b.s))); }
+  const qa = r() < .6 ? pickW(r, ...(pw ? pw(D.quirk) : [D.quirk, aff(th)])) : null, qk = qa ? vi(r, qa) : 0, quirk = qa && qa.v[qk];
   // 特效：帅 > 普通 > 没有 > 没面子
-  { const q = sh(X, 'quirk', th); f.push(tail([.6 * q[3], .6 * q[2], .4, .6 * q[1]], qa ? [3, 1, 0][qa.s - 1] : 2)); }
+  { const q = sh(X, 'quirk', th, wf, sid); f.push(tail([.6 * q[3], .6 * q[2], .4, .6 * q[1]], qa ? [3, 1, 0][qa.s - 1] : 2)); }
   const perfect = r() < P.perfect, pur = perfect ? 1000 : 1 + Math.floor(r() ** .55 * 998);
   if (perfect) f.push(P.perfect);
   const oi = r() < P.omen ? Math.floor(r() * D.omens.length) : -1, omen = oi >= 0 ? D.omens[oi] : null;
@@ -636,7 +674,10 @@ function selfK(k, v = CUR_V) {
   while (t < X.CT.length - 1 && x >= X.CT[t]) { x -= X.CT[t]; t++; }
   const prev = selfK(k, v - 1), now = X.byTier[t], old = new Set(ctxOf(v - 1).byTier[t].map(c => c.n));
   const fresh = now.filter(c => !old.has(c.n)), u = parseInt(key64('self-up|' + k + '|' + v).slice(0, 8), 16) / 2 ** 32;
-  if (prev.core.t === t && now.includes(prev.core) && u >= fresh.length / now.length) return prev;
+  if (prev.core.t === t && now.includes(prev.core) && u >= fresh.length / now.length) {
+    if (!X.CM || prev.X.CM || !cmBad(prev) || CM_KEEP.some(nm => key64('self|' + norm(nm)) === k)) return prev;
+    return cmFix(prev, k, v);
+  }
   const c = gen(k, v, t, fresh.length ? fresh : now); c.who = {m: 'c'}; c.code = 'S' + VCH[v - 1] + k.toUpperCase(); return c;
 }
 function cardS(nm, v = CUR_V) { const k = key64('self|' + norm(nm)); const c = selfK(k, v); c.who = {m: 's', nm, ad: wakeS(k)}; c.fl = flavor(c, null, future(c.who.ad)); return c; }

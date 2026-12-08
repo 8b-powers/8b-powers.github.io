@@ -12,4 +12,4 @@ Thanks for the PR! Please read CONTRIBUTING.md first: https://github.com/8b-powe
 - [ ] 新内容都加在列表末尾，没有删改已有条目的阶、主题、六维、等级和顺序 / New entries are appended; no existing tier, theme, stats, grade, or order changed
 - [ ] 致敬内容忠于原作，并登记在 `tools/homage.txt` / Homage entries are faithful and recorded in `tools/homage.txt`
 - [ ] 没有运行 `node tools/version.js new` / I didn't run `node tools/version.js new`
-- [ ] 四条检查都通过 / All four checks pass: `node tools/version.js check`, `node tools/i18n.js tw`, `node tools/i18n.js check`, `node tools/homage.js`
+- [ ] 五条检查都通过 / All five checks pass: `node tools/version.js check`, `node tools/i18n.js tw`, `node tools/i18n.js check`, `node tools/homage.js`, `node tools/compat.js check`
