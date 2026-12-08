@@ -708,7 +708,7 @@ const ZH = {
   tiers: ['普通', '稀有', '史诗', '传说', '神话', '奇迹'], stamp: null, ct: ['零阶', '一阶', '二阶', '三阶', '四阶', '五阶'],
   axes: ['破坏力', '速度', '射程', '持续力', '精密度', '成长性'],
   q: '「{}」', tb: '【{}】', boosted: '真·{}', colon: '：', list: ' · ',
-  trig: '条件', cost: '代价', boost: '强化', fx: '特效', omen: '异象', noTrig: '无，随时可用', noCost: '无', noTrigN: '无，一直生效，关不掉', noCostN: '这个能力本身就是代价',
+  trig: '条件', cost: '代价', boost: '强化', fx: '特效', omen: '异象', noTrig: '无，随时可用', noCost: '无', noTrigN: '无，一直生效', noCostN: '无',
   holder: '持有者', code: '觉醒码',
   willY: '将于 {y} 年觉醒', ageAw: '{n} 岁觉醒', willD: '将于 {d} 觉醒', didD: '已于 {d} 觉醒', anon: '未署名的觉醒者', anonS: '未署名',
   pno: '第 {n} 号地球人', notYet: '（未到）', age: '{n} 岁', pur: '纯度 {p}%',
@@ -1504,7 +1504,7 @@ function fill(c) {
   $('nm').classList.toggle('long', nw > 8 && nw <= 13); $('nm').classList.toggle('xl', nw > 13);
   $('meta').innerHTML = (L.title ? `<span class="ttl">${esc(L.title)}</span>` : '') + `<span>${esc(T.holder + T.colon)}${holderParts(c).map(x => `<span class="nw">${esc(x)}</span>`).join(esc(T.list))}</span>`;
   const li = (cls, tag, t, n = '') => `<li><span class="tag ${cls}">${esc(tag)}</span><span>${esc(t)}${n}</span></li>`;
-  $('afx').innerHTML = (L.trig ? li('t-trig', T.trig, L.trig, newT('trig', P.trig[0])) : c.ng ? li('t-trig', T.trig, T.noTrigN) : li('t-boost', T.trig, T.noTrig)) + (L.cost ? li('t-cost', T.cost, L.cost, newT('cost', P.cost[0])) : c.ng ? li('t-cost', T.cost, T.noCostN) : li('t-boost', T.cost, T.noCost)) + L.boosts.map((b, i) => li('t-boost', T.boost, b, newT('boost', P.boost[i]))).join('') + (L.quirk ? li('t-fx', T.fx, L.quirk, newT('quirk', P.quirk[0])) : '') + (L.omen ? li('t-omen', T.omen, L.omen, newT('omens', P.omens[0])) : '');
+  $('afx').innerHTML = (L.trig ? li('t-trig', T.trig, L.trig, newT('trig', P.trig[0])) : c.ng ? li('t-boost', T.trig, T.noTrigN) : li('t-boost', T.trig, T.noTrig)) + (L.cost ? li('t-cost', T.cost, L.cost, newT('cost', P.cost[0])) : c.ng ? li('t-boost', T.cost, T.noCostN) : li('t-boost', T.cost, T.noCost)) + L.boosts.map((b, i) => li('t-boost', T.boost, b, newT('boost', P.boost[i]))).join('') + (L.quirk ? li('t-fx', T.fx, L.quirk, newT('quirk', P.quirk[0])) : '') + (L.omen ? li('t-omen', T.omen, L.omen, newT('omens', P.omens[0])) : '');
   $('flav').textContent = L.fl;
   $('foot').textContent = T.code + ' ' + c.code;
   const ppl = HUMANS / c.N;
@@ -1756,7 +1756,7 @@ function wrapT(k, s, w) {
 async function cardImage(c) {
   const L = txt(c), cs = getComputedStyle(document.documentElement), FF = z => cs.getPropertyValue('--f' + z).trim();
   const f10 = z => `${z}px ${FF(10)}`, f12 = z => `${z}px ${FF(12)}`, url = shareURL(c), q = qrMake(url);
-  const tags = [[T.trig, L.trig || (c.ng ? T.noTrigN : T.noTrig), L.trig || c.ng ? '#ff9f5a' : '#ffcd38'], [T.cost, L.cost || (c.ng ? T.noCostN : T.noCost), L.cost || c.ng ? '#ff6b81' : '#ffcd38'],
+  const tags = [[T.trig, L.trig || (c.ng ? T.noTrigN : T.noTrig), L.trig ? '#ff9f5a' : '#ffcd38'], [T.cost, L.cost || (c.ng ? T.noCostN : T.noCost), L.cost ? '#ff6b81' : '#ffcd38'],
     ...L.boosts.map(b => [T.boost, b, '#ffcd38']), ...(L.quirk ? [[T.fx, L.quirk, '#a99fd0']] : []), ...(L.omen ? [[T.omen, L.omen, '#7fd0ff']] : [])];
   const site = url.replace(/^https?:\/\//, '').split('#')[0].replace(/\/$/, '');
   const all = [c.who.m === 'd' ? fmt(T.dailyNo, {n: c.who.day}) : '', L.name, L.x, L.fl, L.title || '', holder(c), T.title, T.imgScan, T.imgTry, T.code, c.code, site, T.tiers[c.ti], L.theme, T.ct[c.t], ...T.axes, ...tags.flat(), fmt(T.q, ''), fmt(T.pur, {p: '0123456789.'}), $('ppl').textContent, '1 in 0123456789,.SABCDE'].join('');
