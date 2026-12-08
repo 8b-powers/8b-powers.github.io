@@ -400,8 +400,8 @@ const XC = {};
 function ctxOf(v) {
   if (XC[v]) return XC[v];
   const V = VERS[v - 1], d = V ? lensView(D, V.d) : D, pp = V ? lensView(PP, V.p) : PP;
-  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT, W: PW, NG: PNG, SS: PSS, CM: PCM};
-  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, W: rl.W, NG: rl.NG, SS: rl.SS, CM: rl.CM, negS: new Set(rl.NG && d.neg || []), ds: V ? V.ds : null, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
+  const rl = V ? V.r : {CT, P, T: TIERS.map(z => [z.min, z.need]), A: AT, W: PW, NG: PNG, SS: PSS, CM: PCM, RM: PRM};
+  return XC[v] = {v, D: d, PP: pp, CT: rl.CT, P: rl.P, T: rl.T, A: rl.A, W: rl.W, NG: rl.NG, SS: rl.SS, CM: rl.CM, RM: rl.RM, negS: new Set(rl.NG && d.neg || []), ds: V ? V.ds : null, byTier: [0,1,2,3,4,5].map(t => d.cores.filter(c => c.t === t && !(c.rm && v >= c.rm)))};
 }
 // 新抽的卡用最新的已发布版本；还没生成任何版本时（开发中）用完整数据当版本 1
 const CUR_V = Math.max(1, VERS.length);
@@ -434,6 +434,9 @@ const PSS = 1;
 // 版本 7 起，条件、代价、强化、特效按标签和核心能力搭配：排除说不通的组合（比如一直生效的能力配"每次使用后"），同一部作品的致敬词条优先，见 cmW。
 // 自查模式沿用的旧卡里有说不通的词条时，只把那几栏换成同一等级、说得通的词条，其余（核心能力、稀有度、六维……）都不变，见 cmFix
 const PCM = 1;
+// 版本 8 起，powers.js 里标了下架版本的词条、异象、故事也会下架（核心能力一直都可以）：照常抽，抽到下架的就在同一等级里另抽一条
+//（用另一串随机数，其余各栏和稀有度都不变），见 dead 和 gen；自查沿用的旧卡同样只换掉那几栏，见 cmFix
+const PRM = 1;
 const AXES = ['破坏力','速度','射程','持续力','精密度','成长性'];
 const GI = 'EDCBAS';
 // 按修正串调整六维：. 不变，+ 升，- 降，大写 = 至少，小写 = 最多。无害能力（破坏力 E）不会被抬高。
@@ -458,15 +461,20 @@ function cmW(core, t) {
     return a.th ? (a.th.includes(th) ? 6 : .08) : 1;
   };
 }
-// 沿用的旧卡里有没有按版本 7 的规则说不通的词条
-const cmBad = c => { const w = cmW(c.core, c.t); return [c.ta, c.ca, ...c.ba, c.qa].some(a => a && !w(a)); };
+// 在版本 X 里已经下架的条目（e 是词缀、故事，或者异象的下架版本号）
+const dead = (X, e) => !!(X.RM && e && (typeof e === 'number' ? e : e.rm) && X.v >= (typeof e === 'number' ? e : e.rm));
+// 沿用的旧卡在版本 X 里有没有要换掉的东西：按版本 7 的规则说不通的词条（cm 为真时才查），或者已经下架的词条、异象、故事
+const cmBad = (c, X, cm = true) => {
+  const w = cmW(c.core, c.t);
+  return [c.ta, c.ca, ...c.ba, c.qa].some(a => a && (cm && !w(a) || dead(X, a))) || c.oi >= 0 && dead(X, X.D.omenM[c.oi]) || dead(X, momentOf(c, null));
+};
 // 把旧卡搬到版本 v：词条按编号换成版本 v 里的同一条；说不通的换成同一等级（稀有度因子相同）、说得通的另一条
-function cmFix(c, k, v) {
-  const X = ctxOf(v), w = cmW(c.core, c.t), r = rngK('cm|' + k), n = {...c, X, v, code: 'S' + VCH[v - 1] + k.toUpperCase()};
+function cmFix(c, k, v, cm = true) {
+  const X = ctxOf(v), w0 = cmW(c.core, c.t), w = cm ? w0 : () => 1, r = rngK('cm|' + k), n = {...c, X, v, code: 'S' + VCH[v - 1] + k.toUpperCase()};
   const fix = (sec, a, i, skip = []) => {
     if (!a) return [null, 0, null];
-    const e = X.D[sec][c.X.D[sec].indexOf(a)]; if (w(e)) return [e, i, null];
-    const L = X.D[sec].filter(z => z.s === e.s && w(z) && !skip.includes(z)); if (!L.length) return [e, i, null];
+    const e = X.D[sec][c.X.D[sec].indexOf(a)]; if (w(e) && !dead(X, e)) return [e, i, null];
+    const L = X.D[sec].filter(z => z.s === e.s && w(z) && !dead(X, z) && !skip.includes(z)); if (!L.length) return [e, i, null];
     const z = pickW(r, L, w), j = vi(r, z); return [z, j, z.v[j]];
   };
   let f = fix('trig', c.ta, c.tk); n.ta = f[0]; n.tk = f[1]; if (f[2]) n.trig = f[2];
@@ -475,6 +483,8 @@ function cmFix(c, k, v) {
   const bo = c.ba.map(b => X.D.boost[c.X.D.boost.indexOf(b)]);
   c.ba.forEach((b, i) => { f = fix('boost', b, c.bk[i], [...bo, ...n.ba]); n.ba.push(f[0]); n.bk.push(f[1]); if (f[2]) n.boosts[i] = f[2]; });
   f = fix('quirk', c.qa, c.qk); n.qa = f[0]; n.qk = f[1]; if (f[2]) n.quirk = f[2];
+  if (c.oi >= 0 && dead(X, X.D.omenM[c.oi])) { const L = X.D.omens.map((o, i) => i).filter(i => X.D.omenS[i] === X.D.omenS[c.oi] && !dead(X, X.D.omenM[i])); if (L.length) { n.oi = L[Math.floor(r() * L.length)]; n.omen = X.D.omens[n.oi]; } }
+  n.fl = flavor(n, null, false);
   return n;
 }
 // 宣传片里展示过的自查结果，不做版本 7 的调整（观众会去试）
@@ -507,6 +517,9 @@ function gen(key, v = CUR_V, ft = null, fp = null) {
   // 版本 7 起按标签搭配：pw 把候选词条筛成说得通的（一条都没有时退回旧规则），sid 是稀有度缓存的键
   const wf = X.CM ? cmW(core, t) : null, sid = wf ? th + (core.k || '') + (t < 2 ? 0 : 1) : th;
   const pw = wf ? list => { const ok = list.filter(wf); return ok.length ? [ok, wf] : [list, aff(th)]; } : null;
+  // 版本 8 起：抽到已下架的，用另一串随机数在同一等级里另抽一条（不动主随机数，其余各栏不变）
+  const rr = X.RM ? rngK('rm|' + key) : null;
+  const alive = (sec, e, skip = []) => { if (!dead(X, e)) return null; const L = D[sec].filter(z => z.s === e.s && !dead(X, z) && !skip.includes(z) && (!wf || wf(z))); return L.length ? pickW(rr, L, wf || aff(th)) : null; };
   const f = [tail(CT.slice(t), CT.length)]; // 抽到这一阶或更高阶的概率
   // 条件和代价：版本 1 和阶无关，只看主题；版本 2 起见 AT 和 pickG
   const pickTC = (k, pk) => {
@@ -517,22 +530,28 @@ function gen(key, v = CUR_V, ft = null, fp = null) {
   // 负面能力（版本 4 起）：照常抽一遍再丢掉，条件和代价都没有，这两栏的稀有度因子记 1
   const ng = !!(X.NG && X.negS.has(core.n));
   const tg = pickTC('trig', 'trig'); let ta = tg.e, tk = ta ? vi(r, ta) : 0; if (ng) { ta = null; tk = 0; }
+  { const z = alive('trig', ta); if (z) { ta = z; tk = vi(rr, z); } }
   const trig = ta && ta.v[tk];
   f.push(ng ? 1 : tg.f);
   const cg = pickTC('cost', 'cost'); let ca = cg.e, ck = ca ? vi(r, ca) : 0; if (ng) { ca = null; ck = 0; }
+  { const z = alive('cost', ca); if (z) { ca = z; ck = vi(rr, z); } }
   const cost = ca && ca.v[ck];
   f.push(ng ? 1 : cg.f);
   const bx = r(), nb = bx < P.b2 ? 2 : bx < P.b2 + P.b1 ? 1 : 0;
   const boosts = [], ba = [], bk = []; let bp = D.boost.slice();
-  for (let i = 0; i < nb; i++) { const b = pickW(r, ...(pw ? pw(bp) : [bp, aff(th)])); bp = bp.filter(z => z !== b); ba.push(b); const k = vi(r, b); bk.push(k); boosts.push(b.v[k]); }
+  for (let i = 0; i < nb; i++) { const b = pickW(r, ...(pw ? pw(bp) : [bp, aff(th)])); bp = bp.filter(z => z !== b); const k = vi(r, b), z = alive('boost', b, ba); if (z) { const k2 = vi(rr, z); ba.push(z); bk.push(k2); boosts.push(z.v[k2]); } else { ba.push(b); bk.push(k); boosts.push(b.v[k]); } }
   f.push(nb === 2 ? P.b2 : nb ? P.b1 + P.b2 : 1);
   { const q = sh(X, 'boost', th, wf, sid); ba.forEach(b => f.push(tail([q[3], q[2], q[1]], 3 - b.s))); }
-  const qa = r() < .6 ? pickW(r, ...(pw ? pw(D.quirk) : [D.quirk, aff(th)])) : null, qk = qa ? vi(r, qa) : 0, quirk = qa && qa.v[qk];
+  let qa = r() < .6 ? pickW(r, ...(pw ? pw(D.quirk) : [D.quirk, aff(th)])) : null, qk = qa ? vi(r, qa) : 0;
+  { const z = alive('quirk', qa); if (z) { qa = z; qk = vi(rr, z); } }
+  const quirk = qa && qa.v[qk];
   // 特效：帅 > 普通 > 没有 > 没面子
   { const q = sh(X, 'quirk', th, wf, sid); f.push(tail([.6 * q[3], .6 * q[2], .4, .6 * q[1]], qa ? [3, 1, 0][qa.s - 1] : 2)); }
   const perfect = r() < P.perfect, pur = perfect ? 1000 : 1 + Math.floor(r() ** .55 * 998);
   if (perfect) f.push(P.perfect);
-  const oi = r() < P.omen ? Math.floor(r() * D.omens.length) : -1, omen = oi >= 0 ? D.omens[oi] : null;
+  let oi = r() < P.omen ? Math.floor(r() * D.omens.length) : -1;
+  if (oi >= 0 && dead(X, D.omenM[oi])) { const L = D.omens.map((o, i) => i).filter(i => D.omenS[i] === D.omenS[oi] && !dead(X, D.omenM[i])); if (L.length) oi = L[Math.floor(rr() * L.length)]; }
+  const omen = oi >= 0 ? D.omens[oi] : null;
   // 异象：震撼 > 普通 > 没有 > 平淡
   { const q = sh(X, 'omens', th), os = omen ? D.omenS[oi] : 0; f.push(tail([P.omen * q[3], P.omen * q[2], 1 - P.omen, P.omen * q[1]], omen ? [3, 1, 0][os - 1] : 2)); }
   const fU = r(), mU = r();
@@ -552,10 +571,15 @@ function gen(key, v = CUR_V, ft = null, fp = null) {
   return c;
 }
 // 背景故事：age 为觉醒时的年龄（不知道时为 null，只用不限年龄的场景），fut 表示觉醒日还没到
+// 背景故事用哪个觉醒契机：版本 8 起抽到已下架的，在同一批里另取一个（其余人的故事不变）
+function momentOf(c, age) {
+  const ms = c.X.D.moments.filter(m => age == null ? m.a == null : m.a == null || (age >= m.a && age <= m.b));
+  const m = ms[Math.floor(c.mU * ms.length)]; if (!dead(c.X, m)) return m;
+  const ok = ms.filter(z => !dead(c.X, z)); return ok[Math.floor(c.mU * 7919 % 1 * ok.length)] || m;
+}
 function flavor(c, age, fut) {
   const fs = fut ? c.X.D.framesF : c.X.D.frames;
-  const ms = c.X.D.moments.filter(m => age == null ? m.a == null : m.a == null || (age >= m.a && age <= m.b));
-  const fi = Math.floor(c.fU * fs.length), m = ms[Math.floor(c.mU * ms.length)];
+  const fi = Math.floor(c.fU * fs.length), m = momentOf(c, age);
   c.fli = {fut, fi, mi: c.X.D.moments.indexOf(m)};
   return fs[fi].replace('{m}', m.t);
 }
@@ -675,8 +699,8 @@ function selfK(k, v = CUR_V) {
   const prev = selfK(k, v - 1), now = X.byTier[t], old = new Set(ctxOf(v - 1).byTier[t].map(c => c.n));
   const fresh = now.filter(c => !old.has(c.n)), u = parseInt(key64('self-up|' + k + '|' + v).slice(0, 8), 16) / 2 ** 32;
   if (prev.core.t === t && now.includes(prev.core) && u >= fresh.length / now.length) {
-    if (!X.CM || prev.X.CM || !cmBad(prev) || CM_KEEP.some(nm => key64('self|' + norm(nm)) === k)) return prev;
-    return cmFix(prev, k, v);
+    const cm = !CM_KEEP.some(nm => key64('self|' + norm(nm)) === k);
+    return X.CM && cmBad(prev, X, cm) ? cmFix(prev, k, v, cm) : prev;
   }
   const c = gen(k, v, t, fresh.length ? fresh : now); c.who = {m: 'c'}; c.code = 'S' + VCH[v - 1] + k.toUpperCase(); return c;
 }
@@ -2063,9 +2087,8 @@ $('cats').addEventListener('click', e => { const b = e.target.closest('button[da
 function colCats() {
   const X = ctxOf(CUR_V), all = n => Array.from({length: n}, (_, i) => i);
   return [...X.byTier.map((p, t) => ({id: 'c' + t, k: 'cores', label: T.ct[t], idx: p.map(c => X.D.cores.indexOf(c))})),
-    {id: 'trig', k: 'trig', label: T.trig, idx: all(X.D.trig.length)}, {id: 'cost', k: 'cost', label: T.cost, idx: all(X.D.cost.length)},
-    {id: 'boost', k: 'boost', label: T.boost, idx: all(X.D.boost.length)}, {id: 'quirk', k: 'quirk', label: T.fx, idx: all(X.D.quirk.length)},
-    {id: 'omens', k: 'omens', label: T.omen, idx: all(X.D.omens.length)}];
+    ...['trig', 'cost', 'boost', 'quirk'].map(k => ({id: k, k, label: T[{boost: 'boost', quirk: 'fx'}[k] || k], idx: all(X.D[k].length).filter(i => !dead(X, X.D[k][i]))})),
+    {id: 'omens', k: 'omens', label: T.omen, idx: all(X.D.omens.length).filter(i => !dead(X, X.D.omenM[i]))}];
 }
 // 列表里一条的文字（当前语言，取第一种写法）
 function colName(k, i) {

@@ -1629,12 +1629,12 @@ Wind-Wielding Boy|When you read by the river at sunset, a passing literary girl 
 The Wind Is Restless|Say "The wind is restless today," and a gust really does blow.
 Motionless Shot|After two years of practice, you can shoot a ball while standing perfectly still.
 Rubber Band Hero|Your rubber band shots never miss, and the local kids think you're a hero.
-Pointless Glasses|Your vision is perfect, yet you always wear glasses, and nobody knows why.
+Pointless Glasses|Your vision is perfect, but the moment you put on plain-glass spectacles, everyone thinks you look smarter.
 Always Misunderstood|Whenever a girl is anywhere near you, everyone assumes you've got a girlfriend.
 Pure Momentum|You charge through everything on sheer momentum. When you're on a roll, no one has time to say no.
 Apple Cheeks|You're tiny, your cheeks are red as apples, and you lash out when you're angry, but you always get smacked right back.
-Archdemon Past|As a kid you were the "Archdemon" every child in the neighborhood feared. Now you'd rather nobody brought it up.
-Daily Nonsense|Your daily life is utterly ordinary, yet every day brings a few pieces of nonsense that make people laugh out loud.
+Archdemon Past|Put on a stern face and every kid nearby lines up obediently—you were once the "Archdemon" this whole neighborhood feared.
+Daily Nonsense|Tell anyone about some dumb thing that happened today, and however boring it is, the whole room bursts out laughing.
 Nickname Master|Every nickname you give hits the nail on the head, and once you've said it, it sticks forever.
 Interesting Woman|No matter how outrageous the thing you say, handsome guys just think you're "kind of interesting."
 Pet Microbes|The microbes you culture at home are very obedient and grow into whatever shape you want.
@@ -1644,8 +1644,8 @@ Stammering Fortune|Your fortune-telling is frighteningly accurate, but you're so
 Makeup Transformation|Once your makeup is on, you're a different person. Even people who've known you since childhood don't recognize you.
 Sealed Right Arm|Your right arm is wrapped in bandages. Whatever is sealed inside, even you can't say.
 Frail Honor Student|Your grades are excellent, but two steps into gym class you faint.
-Low-Income Producer|You teach by day, and at night your songs are sung by a virtual singer. You're a little famous, but the pay is still terrible.
-Cats Over People|Cats adore you, but you keep every human at arm's length.
+Low-Income Producer|Any song you write goes a little viral the day after a virtual singer sings it—but the money is only ever enough to treat yourself to one nice meal.
+Cats Over People|You can read every emotion in a cat's meow, yet you never catch the hint behind a single human sentence.
 Test Summon|You can summon an 80-centimeter mini-you to fight for you. How strong it is depends entirely on your last test score.
 Under Observation|Your summoned mini-you can touch real objects and haul books and desks for you, but you feel every hit it takes.
 400-Point Bracelet|Score over 400 in any subject and you earn a bracelet that fires a searing beam.
@@ -1938,9 +1938,9 @@ Prestige|You can reset everything to zero and start over, and each time you do, 
 Strain of Ascent|Climbing up from any depth makes you dizzy and nauseous. The deeper you've gone, the worse it gets—go deep enough and climbing back up will cost you your humanity, or your life.
 Incinerator|You can fire a beam from your palm that melts anything—but every use knocks you out for two hours.
 Extending Arms|You have an invulnerable mechanical body, and your arms can stretch very, very far.
-Seeing the Force Field|You can see the currents of the force field in the depths, and know ahead of time where curses and danger will come from.
+Seeing the Force Field|You can see invisible force fields flowing through the air, and know ahead of time where curses and danger will come from.
 Dialogue Choices|At every turning point in your life, two or three options appear before your eyes. Pick right and you head for a good ending; pick wrong and it's a bad one.
-Childhood Friend Next Door|Ever since you were little, you've had a childhood friend who lives next door and comes to wake you up every morning.
+Childhood Friend Next Door|No matter how deeply you sleep, the childhood friend next door wakes you right on time every morning. You've never once been late.
 Full Route Clear|Trigger every event tied to a person, and they're guaranteed to fall for you.
 Confession Under the Cherry Tree|You've never once been turned down when confessing beneath the ancient cherry tree behind the school.
 Backlog|You can scroll back through any conversation you've just had and reread it line by line.
@@ -1951,11 +1951,11 @@ Five Jokers|You can carry up to five joker cards, and each one multiplies your r
 Flush Hand|Whenever you play cards, you can always put together a flush.
 Score Overflow|Once your score climbs too high to calculate, it just displays as garbled nonsense—and you win.
 Suit-Changing Tarot|Draw a tarot card and you can change the suit of a few cards in your hand.
-The Blind|Every so often a "blind" blocks your way, and if your score falls short, you lose everything.
-The Hook|Every time you make a play, two random cards are discarded from your hand.
-Three Energy|Each turn you get three energy to play the cards in your hand. When the turn ends, you discard them all and draw five new ones.
-Block|Every turn you can stack up block to soak damage—but when the turn ends, your block disappears.
-Stacking Poison|The poison you stack on an enemy triggers every turn, and the more you stack, the deadlier it gets.
+The Blind|Every so often, life sets you a test with a score you must hit. Fall even slightly short, and everything you've built up is wiped out.
+The Hook|Every time you're about to make your move, two things somehow slip out of your hands and fall to the floor.
+Three Energy|Every morning you draw five cards with small spells on them and can play up to three. By nightfall, the unused ones are gone.
+Block|Each day you can build up a layer of invisible armor that blocks one hit—but it never lasts past midnight.
+Stacking Poison|The poison you inflict flares up once an hour, and the more you stack on, the harder it hits.
 Orbs|Several orbs float around you—some discharge lightning, some freeze, some devour darkness.
 Wrath Stance|In your wrath stance, you deal double damage—and take double damage too.
 Rest or Smith|Whenever you sit down at a campfire, you must choose one: recover your strength, or get stronger.
@@ -1970,23 +1970,23 @@ One More Run|The moment you say "just one more run," time flies by, and when you
 Tear Shots|The tears you cry fly out like bullets that can take down monsters.
 Rise from the Blood Pool|Every time you die, you climb back out of a pool of blood in the underworld and try to escape again.
 Oripathy|Black crystals have begun growing on your body. They'll slowly spread inside you, and after you die, your corpse becomes a new source of infection.
-Originium Arts|You can cast spells through the Originium in your body, and the stronger the spell, the more Originium it burns.
+Originium Arts|You can cast spells through the black crystals inside your body, and the stronger the spell, the more crystal it burns.
 Mobile City|Your city sits on giant treads, and the whole thing can drive away to escape catastrophes.
 Catastrophe Forecast|You can sense, days in advance, where a catastrophe is going to strike.
 Block Count Three|Stand in the middle of the road and you can hold back three enemies at once; not one gets past.
-Grid Deployment|You can deploy yourself onto any tile on the ground—but once you're placed, you can't move a single step.
-Summon Catastrophe|You can call a catastrophe down anywhere, bringing Originium crashing down like a rainstorm.
+Grid Deployment|You can appear instantly on any floor tile in sight—but once you land, you can't move a single step.
+Summon Catastrophe|You can call a catastrophe down anywhere, unleashing a torrential rain laced with black crystals.
 Halo Overhead|A halo floats above your head, and getting shot only stings a little.
-Always Armed|You carry a gun everywhere you go, and everyone around you thinks that's perfectly normal.
+Always Armed|Whatever strange thing you carry around, everyone treats it as perfectly normal—even a gun.
 Blue Stones|Every day you find a few blue stones. Collect a hundred and twenty and you can make one wish.
-Sensei|Every student calls you "Sensei" and comes to you with whatever's troubling them.
+Sensei|Whenever a student is troubled, you're the first person they think to go to—and you always help them find a way through.
 The Adult Card|You hold an "adult card" that can fix almost any problem. As for what each swipe really costs you, nobody dares to ask.
 The Talking Tablet|You carry a tablet with a little girl living inside it, and she can raise a barrier to stop a fatal bullet meant for you.
 Cradle of Desire|You swallowed a relic that grants wishes. You wanted children, so it let you bear them one after another—but none of them live for long.
 Becoming the Village|Your body slowly turns into a village. Its residents trade in "value" and fulfill their wishes upon you, and you never wake up again.
 Cartridge|When you climb with a small "cartridge" strapped to your back, every bit of the Abyss's curse falls on the child inside it, and you come through unharmed.
 The Undying Flesh|A curse has turned your body into a lump of flesh that cannot die. It can't be burned, can't be crushed—but the pain never stops.
-The Fluffy Survivor|The curse of the sixth layer took your human form and left you a fluffy creature—yet by some miracle you kept your human mind, and you never fall ill again.
+The Fluffy Survivor|A curse took your human form and left you a fluffy creature—yet by some miracle you kept your human mind, and you never fall ill again.
 Trading in Value|You can buy and sell anything with "value"—an eye, a memory, even someone else's whole life.
 White Whistle|The whistle you blow was made from a person's life, and you are the only one in the world who can sound it.
 Certain Death|You've descended to the very bottom of the Abyss. From now on, a single step upward means certain death.
@@ -2084,7 +2084,7 @@ Harden|You know exactly one move: Harden.
 Psychic|You can lift a truck into the air with your mind and hurl it.
 Rest|Take a nap and you recover all your strength, and any poison, burns, or paralysis are cured too.
 Master Ball|The ball you throw catches any creature with a hundred percent certainty—too bad you only get one in your whole life.
-Shiny|You were born a different color from the rest of your family, a one-in-several-thousand chance.
+Shiny|In every photo you appear in, a sparkly little glimmer shows up around you—a one-in-several-thousand trait.
 Super-Soldier Serum|One injection of serum pushed your body to the very peak of human potential.
 Rebounding Shield|You own a shield that absorbs every impact, and when you throw it, it ricochets off walls and comes back to your hand.
 Suit Built in a Cave|Locked in a cave with a box of scrap parts, you can build a suit of armor that flies and fights.

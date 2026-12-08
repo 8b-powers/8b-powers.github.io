@@ -14,7 +14,7 @@ function load() {
   const h = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const a = h.indexOf('const D = window.POWERS'), b = h.indexOf('/* ================= 语言');
   if (a < 0 || b < 0) throw new Error('index.html 里找不到逻辑段的起止标记');
-  return new Function(h.slice(a, b) + '; return {gen, cardH, cardS, cardD: typeof cardD === "undefined" ? null : cardD, ctxOf, key64, VERS, CT, P, TIERS, AT: typeof AT === "undefined" ? null : AT, PW: typeof PW === "undefined" ? null : PW, PNG: typeof PNG === "undefined" ? null : PNG, PSS: typeof PSS === "undefined" ? null : PSS, PCM: typeof PCM === "undefined" ? null : PCM, D, PP};')();
+  return new Function(h.slice(a, b) + '; return {gen, cardH, cardS, cardD: typeof cardD === "undefined" ? null : cardD, ctxOf, key64, VERS, CT, P, TIERS, AT: typeof AT === "undefined" ? null : AT, PW: typeof PW === "undefined" ? null : PW, PNG: typeof PNG === "undefined" ? null : PNG, PSS: typeof PSS === "undefined" ? null : PSS, PCM: typeof PCM === "undefined" ? null : PCM, PRM: typeof PRM === "undefined" ? null : PRM, D, PP};')();
 }
 // 记录每个数组的长度（嵌套数组也记）
 function lens(x) {
@@ -23,7 +23,8 @@ function lens(x) {
   return null;
 }
 // 内容指纹：忽略能力名、描述、词缀和故事的文字（允许改错字），其余（阶、主题、六维、修正串、权重、人名地名……）都算；搭配标签从版本 7 起才算
-const fpOf = (L, X) => L.key64(JSON.stringify({d: X.NG ? X.D : {...X.D, neg: undefined}, p: X.PP, r: X.A ? [X.CT, X.P, X.T, X.A, ...(X.W ? [X.W] : []), ...(X.NG ? ['NG'] : []), ...(X.SS ? ['SS'] : []), ...(X.CM ? ['CM'] : [])] : [X.CT, X.P, X.T]}, (k, v) => k === 'k' && !X.CM ? undefined : k === 'n' || k === 'x' || k === 't' && typeof v === 'string' ? '' : k === 'v' && Array.isArray(v) ? v.length : typeof v === 'string' && v.length > 12 ? '' : v));
+// 下架标记 rm 只在生效的版本里算（核心能力没下架时记 0，其他条目不记）
+const fpOf = (L, X) => L.key64(JSON.stringify({d: {...X.D, neg: X.NG ? X.D.neg : undefined, omenM: X.RM ? X.D.omenM : undefined}, p: X.PP, r: X.A ? [X.CT, X.P, X.T, X.A, ...(X.W ? [X.W] : []), ...(X.NG ? ['NG'] : []), ...(X.SS ? ['SS'] : []), ...(X.CM ? ['CM'] : []), ...(X.RM ? ['RM'] : [])] : [X.CT, X.P, X.T]}, function (k, v) { return k === 'rm' ? (v && v <= X.v ? v : 'g' in this ? 0 : undefined) : k === 'k' && !X.CM ? undefined : k === 'n' || k === 'x' || k === 't' && typeof v === 'string' ? '' : k === 'v' && Array.isArray(v) ? v.length : typeof v === 'string' && v.length > 12 ? '' : v; }));
 // 结果指纹：300 个随机地球人 + 50 个名字在这个版本下生成的完整结果
 function goldOf(L, v) {
   const X = L.ctxOf(v), id = (list, o) => o ? list.indexOf(o) : -1, rows = [];
@@ -62,7 +63,7 @@ if (cmd === 'check') {
   const ai = process.argv.indexOf('--daily-from'), tm = new Date(Date.now() + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
   const ds = ai > 0 ? process.argv[ai + 1] : tm;
   if (!/^\d{8}$/.test(ds)) { console.log('--daily-from 要写成 20261208 这样的日期'); process.exit(1); }
-  vers.push({d: lens(L.D), p: lens(L.PP), r: {CT: L.CT, P: L.P, T: L.TIERS.map(z => [z.min, z.need]), ...(L.AT ? {A: L.AT} : {}), ...(L.PW ? {W: L.PW} : {}), ...(L.PNG ? {NG: L.PNG} : {}), ...(L.PSS ? {SS: L.PSS} : {}), ...(L.PCM ? {CM: L.PCM} : {})}, ...(L.cardD ? {ds} : {})});
+  vers.push({d: lens(L.D), p: lens(L.PP), r: {CT: L.CT, P: L.P, T: L.TIERS.map(z => [z.min, z.need]), ...(L.AT ? {A: L.AT} : {}), ...(L.PW ? {W: L.PW} : {}), ...(L.PNG ? {NG: L.PNG} : {}), ...(L.PSS ? {SS: L.PSS} : {}), ...(L.PCM ? {CM: L.PCM} : {}), ...(L.PRM ? {RM: L.PRM} : {})}, ...(L.cardD ? {ds} : {})});
   fs.writeFileSync(VF, '// 由 tools/version.js new 生成，不要手改。每一项是一个已发布的版本，觉醒码靠它保持不变。\nwindow.VERSIONS = [\n' + vers.map(x => JSON.stringify(x)).join(',\n') + '\n];\n');
   let L2 = load(), X = L2.ctxOf(v);
   vers[v - 1].rt = ratesOf(L2, v);
